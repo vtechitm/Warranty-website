@@ -80,7 +80,7 @@ export function VerifyPanel({ code, gold, otpEnabled = false }: { code: string; 
             key={m}
             type="button"
             onClick={() => { setMethod(m); setValue(""); setError(null); setInfo(null); setOtpSent(null); }}
-            className={cn("flex h-10 items-center justify-center gap-1.5 rounded-xl font-semibold", method === m ? "bg-white text-[#07111f]" : "text-white/70")}
+            className={cn("flex h-10 items-center justify-center gap-1.5 rounded-xl font-semibold", method === m ? "bg-white text-navy-925" : "text-white/70 transition-colors hover:text-white")}
           >
             <Icon className="size-4" /> {label}
           </button>
@@ -102,9 +102,9 @@ export function VerifyPanel({ code, gold, otpEnabled = false }: { code: string; 
           maxLength={method === "PHONE_OTP" ? 6 : undefined}
         />
       )}
-      {info && <p className="text-sm text-emerald-300">{info}</p>}
-      {error && <p className="text-sm font-medium text-red-300">{error}</p>}
-      <button disabled={loading} className="h-12 w-full rounded-2xl font-bold text-[#07111f] disabled:opacity-60" style={{ background: gold }}>
+      {info && <p className="text-sm text-ok-soft">{info}</p>}
+      {error && <p className="text-sm font-medium text-bad-soft">{error}</p>}
+      <button disabled={loading} className="h-12 w-full rounded-2xl font-bold text-navy-925 transition-opacity hover:opacity-90 disabled:opacity-60" style={{ background: gold }}>
         {loading ? "Đang xử lý…" : method === "PHONE_OTP" && !otpSent ? "Gửi mã OTP" : "Xác thực"}
       </button>
       {method === "PHONE_OTP" && otpSent && (
@@ -112,7 +112,7 @@ export function VerifyPanel({ code, gold, otpEnabled = false }: { code: string; 
           Gửi lại mã
         </button>
       )}
-      <p className="text-[11px] text-white/40">Phiên xem hồ sơ tự hết hạn sau 30 phút. Nhập sai quá 5 lần sẽ bị tạm khóa.</p>
+      <p className="text-xs text-white/60">Phiên xem hồ sơ tự hết hạn sau 30 phút. Nhập sai quá 5 lần sẽ bị tạm khóa.</p>
     </form>
   );
 }

@@ -1,4 +1,4 @@
-import { AlertOctagon, BadgeCheck, Building2, CalendarClock, Clock, Download, Factory, Globe, Hourglass, Mail, Phone, ShieldAlert, ShieldCheck, Sparkles } from "lucide-react";
+import { AlertOctagon, BadgeCheck, Building2, CalendarClock, Clock, Download, Factory, Globe, Hash, Hourglass, Mail, Phone, ShieldAlert, ShieldCheck } from "lucide-react";
 import type { PrivatePassport, PublicPassport } from "@/server/services/passport";
 import { fmtDate, fmtDateVN, fmtDuration, lastCoveredDay } from "@/lib/format";
 import { ToothChart } from "@/components/tooth-chart";
@@ -13,10 +13,10 @@ const DEFAULT_CARE = [
 ];
 
 const HEADLINE: Record<PublicPassport["state"], { title: string; sub: string; tone: "ok" | "warn" | "bad" | "muted" }> = {
-  ACTIVE: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng — phục hình được chế tác bởi labo được ủy quyền", tone: "ok" },
-  PENDING_INSTALLATION: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng — bảo hành của labo bắt đầu khi ngày lắp được xác nhận", tone: "warn" },
+  ACTIVE: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng, phục hình được chế tác bởi labo được ủy quyền", tone: "ok" },
+  PENDING_INSTALLATION: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng. Bảo hành của labo bắt đầu khi ngày lắp được xác nhận", tone: "warn" },
   NOT_ACTIVATED: { title: "MÃ CHƯA ĐƯỢC KÍCH HOẠT", sub: "Mã hợp lệ do Vtech phát hành nhưng chưa được labo kích hoạt cho ca phục hình nào", tone: "muted" },
-  EXPIRED: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng — thời hạn bảo hành do labo cung cấp đã kết thúc", tone: "ok" },
+  EXPIRED: { title: "CHỨNG NHẬN NGUỒN GỐC XUẤT XỨ", sub: "Phôi chính hãng. Thời hạn bảo hành do labo cung cấp đã kết thúc", tone: "ok" },
   SUSPENDED: { title: "BẢO HÀNH ĐANG TẠM NGƯNG", sub: "Vui lòng liên hệ labo hoặc phòng khám để biết thêm chi tiết", tone: "warn" },
   REVOKED: { title: "CẢNH BÁO: MÃ ĐÃ BỊ THU HỒI", sub: "Mã này không còn hiệu lực và KHÔNG xác nhận được nguồn gốc sản phẩm", tone: "bad" },
 };
@@ -48,7 +48,7 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
   const care = p.policy?.careInstructions?.split(/\r?\n/).filter(Boolean) ?? DEFAULT_CARE;
 
   return (
-    <main className="min-h-dvh pb-16 text-white" style={{ background: `linear-gradient(180deg, ${primary} 0%, #050b16 55%, #050b16 100%)` }}>
+    <main className="min-h-dvh pb-16 text-white" style={{ background: `linear-gradient(180deg, ${primary} 0%, var(--color-navy-975) 55%, var(--color-navy-975) 100%)` }}>
       <div className="mx-auto max-w-md px-4 pt-6 sm:max-w-lg">
         {/* Brand bar */}
         <header className="flex items-center justify-between">
@@ -58,18 +58,16 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
           ) : (
             <div className="text-lg font-bold tracking-[0.3em]" style={{ color: gold }}>{p.brand.name.toUpperCase()}</div>
           )}
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/50">Truy xuất nguồn gốc</span>
+          <span className="text-xs font-medium text-white/60">Truy xuất nguồn gốc</span>
         </header>
 
         {/* Certificate card */}
         <section className="relative mt-6 overflow-hidden rounded-[28px] p-[1px]" style={{ background: `linear-gradient(140deg, ${gold}, ${gold}22 40%, ${gold}88)` }}>
-          <div className="relative overflow-hidden rounded-[27px] px-5 pb-6 pt-6" style={{ background: `radial-gradient(120% 70% at 100% 0%, ${primary} 0%, #07111f 65%)` }}>
-            <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full opacity-20 blur-2xl" style={{ background: gold }} />
-
+          <div className="relative overflow-hidden rounded-[27px] px-5 pb-6 pt-6" style={{ background: `radial-gradient(120% 70% at 100% 0%, ${primary} 0%, var(--color-navy-925) 65%)` }}>
             <StateBanner tone={h.tone} title={h.title} sub={h.sub} gold={gold} />
 
             <div className="mt-6">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Sản phẩm</div>
+              <div className="text-xs font-medium text-white/60">Sản phẩm</div>
               <div className="mt-1 text-2xl font-bold leading-tight">{p.product.name}</div>
               {p.product.materialType && <div className="mt-0.5 text-sm text-white/60">{p.product.materialType}</div>}
               {p.product.origin && (
@@ -79,8 +77,8 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
               )}
             </div>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Số chứng nhận</div>
+            <div className="mt-5 border-t border-white/10 pt-4">
+              <div className="text-xs font-medium text-white/60">Số chứng nhận</div>
               <div className="mono mt-1 text-xl font-bold" style={{ color: gold }}>{p.code}</div>
             </div>
 
@@ -91,7 +89,7 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
                   <span>{lastDay ? fmtDate(lastDay) : "—"}</span>
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full rounded-full" style={{ width: `${progress}%`, background: p.state === "ACTIVE" ? `linear-gradient(90deg, ${gold}, #f3e3bf)` : "#64748b" }} />
+                  <div className="h-full rounded-full" style={{ width: `${progress}%`, background: p.state === "ACTIVE" ? `linear-gradient(90deg, ${gold}, var(--color-gold-100))` : "var(--color-calm-deep)" }} />
                 </div>
                 {p.state === "ACTIVE" && (
                   <div className="mt-2 text-right text-xs text-white/70">
@@ -106,7 +104,7 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
                 <>
                   <Fact icon={<Building2 />} label="Labo chế tác" value={p.authorizedLaboratory ?? "—"} />
                   <Fact icon={<CalendarClock />} label="Ngày kích hoạt" value={fmtDateVN(p.activatedAt)} />
-                  <Fact icon={<Sparkles />} label="Số đơn vị" value={p.unitCount ? `${p.unitCount} răng` : "—"} />
+                  <Fact icon={<Hash />} label="Số đơn vị" value={p.unitCount ? `${p.unitCount} răng` : "—"} />
                   <Fact icon={<BadgeCheck />} label="Thương hiệu" value={p.brand.name} />
                 </>
               ) : (
@@ -117,22 +115,22 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
               )}
             </dl>
             {activated && (
-              <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">Bảo hành do labo cung cấp</div>
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <div className="text-xs font-medium text-white/60">Bảo hành do labo cung cấp</div>
                 <div className="mt-1 grid grid-cols-2 gap-3 text-sm">
-                  <div><div className="text-white/50">Thời hạn</div><div className="font-semibold">{fmtDuration(p.durationMonths)}</div></div>
-                  <div><div className="text-white/50">Hiệu lực đến hết</div><div className="font-semibold">{lastDay ? fmtDate(lastDay) : "Chờ xác nhận ngày lắp"}</div></div>
+                  <div><div className="text-white/60">Thời hạn</div><div className="font-semibold">{fmtDuration(p.durationMonths)}</div></div>
+                  <div><div className="text-white/60">Hiệu lực đến hết</div><div className="font-semibold">{lastDay ? fmtDate(lastDay) : "Chờ xác nhận ngày lắp"}</div></div>
                 </div>
-                {p.authorizedLaboratory && <div className="mt-2 text-xs text-white/50"><Clock className="mr-1 inline size-3" />Bảo hành thuộc trách nhiệm của {p.authorizedLaboratory}. Vtech xác nhận nguồn gốc phôi.</div>}
+                {p.authorizedLaboratory && <div className="mt-2 text-xs text-white/60"><Clock className="mr-1 inline size-3" />Bảo hành thuộc trách nhiệm của {p.authorizedLaboratory}. Vtech xác nhận nguồn gốc phôi.</div>}
               </div>
             )}
           </div>
         </section>
 
         {p.state === "REVOKED" && (
-          <div className="mt-5 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-100">
+          <div className="mt-5 rounded-2xl border border-bad/40 bg-bad/10 p-4 text-sm text-bad-mist">
             <div className="flex items-center gap-2 font-semibold"><ShieldAlert className="size-5" /> Không sử dụng chứng nhận này</div>
-            <p className="mt-2 text-red-100/80">
+            <p className="mt-2 text-bad-mist/80">
               Mã đã bị Vtech thu hồi (có thể do thẻ bị thất lạc, sao chép hoặc phát hành sai) nên không xác nhận được nguồn gốc. Vui lòng liên hệ phòng khám hoặc hotline thương hiệu để được hỗ trợ.
             </p>
           </div>
@@ -141,7 +139,7 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
         {p.state === "NOT_ACTIVATED" && (
           <Panel title="Thẻ bảo hành chưa được kích hoạt">
             <p className="text-sm text-white/70">
-              Nếu bạn đã được lắp phục hình, vui lòng liên hệ phòng khám để labo kích hoạt mã. Sau khi kích hoạt, bạn có thể quét lại chính mã QR này để xem nguồn gốc phôi và bảo hành của labo — mã không thay đổi.
+              Nếu bạn đã được lắp phục hình, vui lòng liên hệ phòng khám để labo kích hoạt mã. Sau khi kích hoạt, bạn có thể quét lại chính mã QR này để xem nguồn gốc phôi và bảo hành của labo (mã không thay đổi).
             </p>
           </Panel>
         )}
@@ -176,8 +174,8 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
             <a
               href={`/api/v1/passports/${encodeURIComponent(p.code)}/certificate`}
               target="_blank"
-              className="flex h-14 items-center justify-center gap-2 rounded-2xl text-base font-bold text-[#07111f] shadow-lg"
-              style={{ background: `linear-gradient(90deg, ${gold}, #f0dcb2)` }}
+              className="flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-2xl text-[15px] font-bold text-navy-925 sm:text-base shadow-lg transition-opacity hover:opacity-90"
+              style={{ background: `linear-gradient(90deg, ${gold}, var(--color-gold-200))` }}
             >
               <Download className="size-5" /> TẢI CHỨNG NHẬN NGUỒN GỐC (PDF)
             </a>
@@ -189,7 +187,7 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
             <ol className="space-y-2.5 text-sm text-white/80">
               {care.map((c, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[#07111f]" style={{ background: gold }}>{i + 1}</span>
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-navy-925" style={{ background: gold }}>{i + 1}</span>
                   <span>{c}</span>
                 </li>
               ))}
@@ -206,9 +204,9 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
           </div>
         </Panel>
 
-        <p className="mt-8 text-center text-[11px] leading-relaxed text-white/35">
+        <p className="mt-8 text-center text-xs leading-relaxed text-white/60">
           Mã QR là định danh chứng nhận nguồn gốc xuất xứ điện tử do Vtech phát hành. Thông tin luôn được xác thực trực tiếp tại trang này.
-          <br />© Vtech Dental Supply · {p.brand.name}
+          <br />© Vtech Dental Supply, {p.brand.name}
         </p>
       </div>
     </main>
@@ -217,17 +215,17 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
 
 function StateBanner({ tone, title, sub, gold }: { tone: "ok" | "warn" | "bad" | "muted"; title: string; sub: string; gold: string }) {
   const Icon = tone === "ok" ? ShieldCheck : tone === "bad" ? AlertOctagon : tone === "warn" ? Clock : BadgeCheck;
-  const color = tone === "ok" ? "#4ade80" : tone === "bad" ? "#f87171" : tone === "warn" ? "#fbbf24" : "#94a3b8";
+  const color = tone === "ok" ? "var(--color-ok)" : tone === "bad" ? "var(--color-bad)" : tone === "warn" ? "var(--color-warn)" : "var(--color-calm)";
   return (
     <div className="flex gap-3">
-      <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: `${color}1f`, color }}>
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: `color-mix(in srgb, ${color} 12%, transparent)`, color }}>
         <Icon className="size-6" />
       </div>
       <div>
-        <div className="text-[15px] font-bold leading-snug tracking-wide" style={{ color: tone === "ok" ? gold : tone === "bad" ? "#fca5a5" : "white" }}>{title}</div>
-        <div className="mt-0.5 text-xs text-white/60">{sub}</div>
+        <div className="text-[15px] font-bold leading-snug tracking-wide" style={{ color: tone === "ok" ? gold : tone === "bad" ? "var(--color-bad-soft)" : "var(--color-white)" }}>{title}</div>
+        <div className="mt-0.5 text-xs text-white/70">{sub}</div>
         {tone === "ok" && (
-          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-ok/15 px-2 py-0.5 text-xs font-semibold text-ok-soft">
             <BadgeCheck className="size-3.5" /> Nguồn gốc đã xác thực bởi Vtech
           </div>
         )}
@@ -239,7 +237,7 @@ function StateBanner({ tone, title, sub, gold }: { tone: "ok" | "warn" | "bad" |
 function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/50 [&_svg]:size-3.5">{icon} {label}</dt>
+      <dt className="flex items-center gap-1.5 text-xs text-white/60 [&_svg]:size-3.5">{icon} {label}</dt>
       <dd className="mt-1 font-semibold text-white">{value}</dd>
     </div>
   );
@@ -248,7 +246,7 @@ function Fact({ icon, label, value }: { icon: React.ReactNode; label: string; va
 function PrivFact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[11px] uppercase tracking-wider text-white/50">{label}</dt>
+      <dt className="text-xs text-white/60">{label}</dt>
       <dd className="mt-0.5 font-semibold">{value}</dd>
     </div>
   );
@@ -256,8 +254,8 @@ function PrivFact({ label, value }: { label: string; value: string }) {
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
-      <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">{title}</h2>
+    <section className="mt-5 rounded-3xl border border-white/10 bg-navy-925/60 p-5">
+      <h2 className="mb-4 text-base font-semibold text-white">{title}</h2>
       {children}
     </section>
   );

@@ -6,11 +6,11 @@ import { z } from "zod";
  * sections are hidden, and the verification steps fall back to platform defaults.
  */
 
-const text = (max: number) => z.string().trim().max(max, `Tối đa ${max} ký tự`).optional().nullable().transform((v) => (v ? v : null));
-const requiredText = (max: number) => z.string().trim().min(1, "Bắt buộc").max(max, `Tối đa ${max} ký tự`);
+export const text = (max: number) => z.string().trim().max(max, `Tối đa ${max} ký tự`).optional().nullable().transform((v) => (v ? v : null));
+export const requiredText = (max: number) => z.string().trim().min(1, "Bắt buộc").max(max, `Tối đa ${max} ký tự`);
 
 /** Uploaded asset (/api/v1/brand-assets/…) or an absolute https URL. */
-const imageUrl = z
+export const imageUrl = z
   .string()
   .trim()
   .max(500)
@@ -28,11 +28,17 @@ const httpsUrl = z
   .transform((v) => (v ? v : null));
 
 export const LANDING_LIMITS = {
-  products: 6, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12,
+  products: 8, gallery: 12, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12,
 } as const;
 
+export const LANDING_PALETTES = ["atelier", "brand"] as const;
+
 export const landingSchema = z.object({
+  /** atelier: limewash paper with the brand colour as a small signal. brand: white page in the brand's own colours. */
+  palette: z.enum(LANDING_PALETTES).default("atelier"),
   seo: z.object({ title: text(70), description: text(160), ogImageUrl: imageUrl }).default({}),
+  /** Heading over the product rail. */
+  range: z.object({ title: text(90), lead: text(220) }).default({}),
   hero: z.object({ logoUrl: imageUrl, eyebrow: text(40), title: text(90), subtitle: text(220), imageUrl, mobileImageUrl: imageUrl }).default({}),
   story: z.object({ title: text(90), body: text(1500), imageUrl }).default({}),
   origin: z
@@ -45,13 +51,16 @@ export const landingSchema = z.object({
     })
     .default({}),
   products: z.array(z.object({ name: requiredText(60), tagline: text(80), description: text(300), imageUrl })).max(LANDING_LIMITS.products).default([]),
+  gallery: z
+    .object({ title: text(90), items: z.array(z.object({ imageUrl, caption: text(80) })).max(LANDING_LIMITS.gallery).default([]) })
+    .default({}),
   warranty: z.object({ title: text(90), body: text(3000) }).default({}),
   steps: z.array(z.object({ title: requiredText(60), body: text(200) })).max(LANDING_LIMITS.steps).default([]),
   care: z.array(requiredText(200)).max(LANDING_LIMITS.care).default([]),
   testimonials: z.array(z.object({ quote: requiredText(300), name: requiredText(60), meta: text(60), avatarUrl: imageUrl })).max(LANDING_LIMITS.testimonials).default([]),
   partners: z.array(z.object({ name: requiredText(60), logoUrl: imageUrl, url: httpsUrl })).max(LANDING_LIMITS.partners).default([]),
   faq: z.array(z.object({ q: requiredText(150), a: requiredText(1000) })).max(LANDING_LIMITS.faq).default([]),
-  contact: z.object({ ctaTitle: text(90), ctaBody: text(200), address: text(200), zaloUrl: httpsUrl, facebookUrl: httpsUrl }).default({}),
+  contact: z.object({ ctaTitle: text(90), ctaBody: text(200), address: text(200), zaloUrl: httpsUrl, facebookUrl: httpsUrl, credit: text(160) }).default({}),
 });
 
 export type LandingContent = z.infer<typeof landingSchema>;

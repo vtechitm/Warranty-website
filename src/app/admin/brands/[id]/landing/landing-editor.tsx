@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ExternalLink, ImagePlus, Loader2, Plus, Save, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, ImagePlus, Images, Loader2, Plus, Save, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input, Textarea } from "@/components/ui/field";
 import { apiFetch, ApiError } from "@/lib/api-client";
@@ -19,7 +19,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
   const [msg, setMsg] = useState<{ tone: "green" | "red"; text: string; details?: string[] } | null>(null);
 
   const patch = <K extends keyof LandingContent>(k: K, v: LandingContent[K]) => setC((p) => ({ ...p, [k]: v }));
-  const patchObj = <K extends "seo" | "hero" | "story" | "origin" | "warranty" | "contact">(k: K, v: Partial<LandingContent[K]>) =>
+  const patchObj = <K extends "seo" | "hero" | "range" | "story" | "origin" | "gallery" | "warranty" | "contact">(k: K, v: Partial<LandingContent[K]>) =>
     setC((p) => ({ ...p, [k]: { ...p[k], ...v } }));
 
   async function save() {
@@ -39,15 +39,39 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
 
   return (
     <div className="space-y-6 pb-24">
-      <Section n={1} title="Banner đầu trang" hint="Ảnh ngang 1920×900 px (máy tính) và ảnh dọc 1080×1350 px (điện thoại). Ô tra cứu mã luôn nằm trên banner.">
+      <fieldset className="rounded-xl border border-line bg-white p-5">
+        <legend className="px-1 text-sm font-semibold text-navy-900">Bảng màu của trang</legend>
+        <div className="mt-1 grid gap-3 md:grid-cols-2">
+          {([
+            ["atelier", "Giấy kem (mặc định)", "Nền giấy kem, chữ nâu đậm, màu chính của thương hiệu chỉ dùng điểm xuyết."],
+            ["brand", "Theo màu thương hiệu", "Nền trắng, nút và dải màu theo Màu chính, Màu phụ, Màu nhấn đã khai báo ở trang thông tin thương hiệu."],
+          ] as const).map(([value, label, hint]) => (
+            <label key={value} className={`flex cursor-pointer gap-3 rounded-lg border p-3 text-sm ${c.palette === value ? "border-navy-900 bg-cream" : "border-line"}`}>
+              <input type="radio" name="palette" value={value} checked={c.palette === value} onChange={() => patch("palette", value)} className="mt-1" />
+              <span>
+                <span className="block font-medium text-navy-900">{label}</span>
+                <span className="text-copy/70">{hint}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <nav aria-label="Các mục" className="sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto [scrollbar-width:none] bg-surface/95 px-1 py-2 backdrop-blur">
+        {SECTIONS.map(([n, t]) => (
+          <a key={n} href={`#muc-${n}`} className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-xs text-navy-900 hover:border-navy-700">{n}. {t}</a>
+        ))}
+      </nav>
+
+      <Section n={1} title="Đầu trang" hint="Ảnh chính là ảnh dọc 4:5 (≥ 1200×1500 px), đặt trong khung như một bức tranh; ô tra cứu mã nằm đè lên góc khung. Tiêu đề nên ≤ 7 từ, mô tả 1 câu.">
         <div className="grid gap-4 md:grid-cols-2">
-          <Text label="Dòng nhỏ phía trên tiêu đề" max={40} value={c.hero.eyebrow} onChange={(v) => patchObj("hero", { eyebrow: v })} placeholder="Truy xuất nguồn gốc xuất xứ" />
+          <Text label="Chú thích dưới ảnh chính" max={40} value={c.hero.eyebrow} onChange={(v) => patchObj("hero", { eyebrow: v })} placeholder="Zolid Lunaris, sản xuất tại Áo" />
           <Text label="Tiêu đề lớn" max={90} value={c.hero.title} onChange={(v) => patchObj("hero", { title: v })} placeholder="Răng sứ Origin — tinh hoa công nghệ Mỹ" />
           <Text label="Mô tả ngắn" max={220} value={c.hero.subtitle} onChange={(v) => patchObj("hero", { subtitle: v })} area className="md:col-span-2" />
           <ImageField brandId={brandId} label="Logo (PNG nền trong suốt, cao ≥ 120 px)" value={c.hero.logoUrl} onChange={(v) => patchObj("hero", { logoUrl: v })} compact />
           <div />
-          <ImageField brandId={brandId} label="Ảnh banner — máy tính (1920×900)" value={c.hero.imageUrl} onChange={(v) => patchObj("hero", { imageUrl: v })} />
-          <ImageField brandId={brandId} label="Ảnh banner — điện thoại (1080×1350)" value={c.hero.mobileImageUrl} onChange={(v) => patchObj("hero", { mobileImageUrl: v })} />
+          <ImageField brandId={brandId} label="Ảnh chính, dọc 4:5 (1200×1500)" value={c.hero.imageUrl} onChange={(v) => patchObj("hero", { imageUrl: v })} />
+          <ImageField brandId={brandId} label="Ảnh chính cho điện thoại (tuỳ chọn, 1080×1350)" value={c.hero.mobileImageUrl} onChange={(v) => patchObj("hero", { mobileImageUrl: v })} />
         </div>
       </Section>
 
@@ -97,7 +121,11 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={5} title="Dòng sản phẩm" hint={`Tối đa ${LANDING_LIMITS.products} sản phẩm. Ảnh vuông 1200×1200 px, sản phẩm nằm giữa, nền trong suốt hoặc nền sáng.`}>
+      <Section n={5} title="Dòng sản phẩm" hint={`Tối đa ${LANDING_LIMITS.products} sản phẩm, hiển thị thành dãy cuộn ngang. Ảnh PNG nền trong suốt (≥ 1200 px), sản phẩm nằm giữa. Dòng phụ dùng cho thông số ngắn, ví dụ "1.100 MPa, trong mờ 45–49%".`}>
+        <div className="mb-4 grid gap-4 md:grid-cols-2">
+          <Text label="Tiêu đề mục" max={90} value={c.range.title} onChange={(v) => patchObj("range", { title: v })} placeholder="Răng sứ Ceramill Zolid" />
+          <Text label="Câu giới thiệu" max={220} value={c.range.lead} onChange={(v) => patchObj("range", { lead: v })} area rows={2} />
+        </div>
         <List items={c.products} max={LANDING_LIMITS.products} onChange={(v) => patch("products", v)} empty={{ name: "", tagline: null, description: null, imageUrl: null }} addLabel="Thêm sản phẩm"
           render={(p, set) => (
             <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
@@ -113,7 +141,24 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={6} title="Thông tin bảo hành & chăm sóc" hint="Hệ thống luôn ghi rõ: thời hạn bảo hành do labo chế tác cung cấp. Phần này là thông tin chung của thương hiệu.">
+      <Section n={6} title="Ca phục hình thật" hint={`Tối đa ${LANDING_LIMITS.gallery} ảnh dọc 2:3 (800×1200 px trở lên), nên cùng một kiểu nền. 5 ảnh đầu hiển thị lớn (ảnh số 1 lớn nhất), các ảnh sau xếp lưới bên dưới. Dùng mũi tên để đổi thứ tự.`}>
+        <Text label="Tiêu đề mục" max={90} value={c.gallery.title} onChange={(v) => patchObj("gallery", { title: v })} placeholder="Phục hình thật, ánh sáng thật" />
+        <SubTitle>Ảnh</SubTitle>
+        <BulkUpload
+          brandId={brandId}
+          room={LANDING_LIMITS.gallery - c.gallery.items.length}
+          onUploaded={(urls) => setC((p) => ({ ...p, gallery: { ...p.gallery, items: [...p.gallery.items, ...urls.map((imageUrl) => ({ imageUrl, caption: null }))].slice(0, LANDING_LIMITS.gallery) } }))}
+        />
+        <List items={c.gallery.items} max={LANDING_LIMITS.gallery} onChange={(v) => patchObj("gallery", { items: v })} empty={{ imageUrl: null, caption: null }} addLabel="Thêm ảnh"
+          render={(g, set) => (
+            <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
+              <Text label="Chú thích (chất liệu, vị trí…)" max={80} value={g.caption} onChange={(v) => set({ ...g, caption: v })} placeholder="Zolid Lunaris, răng cửa đơn lẻ" />
+              <ImageField brandId={brandId} label="Ảnh (800×1200)" value={g.imageUrl} onChange={(v) => set({ ...g, imageUrl: v })} compact />
+            </div>
+          )} />
+      </Section>
+
+      <Section n={7} title="Thông tin bảo hành & chăm sóc" hint="Hệ thống luôn ghi rõ: thời hạn bảo hành do labo chế tác cung cấp. Phần này là thông tin chung của thương hiệu.">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="space-y-4">
             <Text label="Tiêu đề" max={90} value={c.warranty.title} onChange={(v) => patchObj("warranty", { title: v })} placeholder="Thông tin bảo hành" />
@@ -127,7 +172,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
         </div>
       </Section>
 
-      <Section n={7} title="Cảm nhận khách hàng" hint={`Tối đa ${LANDING_LIMITS.testimonials}. Ảnh đại diện vuông 400×400 px — chỉ dùng khi có sự đồng ý của khách hàng.`}>
+      <Section n={8} title="Cảm nhận khách hàng" hint={`Tối đa ${LANDING_LIMITS.testimonials}. Ảnh đại diện vuông 400×400 px — chỉ dùng khi có sự đồng ý của khách hàng.`}>
         <List items={c.testimonials} max={LANDING_LIMITS.testimonials} onChange={(v) => patch("testimonials", v)} empty={{ quote: "", name: "", meta: null, avatarUrl: null }} addLabel="Thêm cảm nhận"
           render={(t, set) => (
             <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
@@ -143,7 +188,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={8} title="Đối tác" hint={`Tối đa ${LANDING_LIMITS.partners}. Logo PNG nền trong suốt, 400×200 px.`}>
+      <Section n={9} title="Đối tác" hint={`Tối đa ${LANDING_LIMITS.partners}. Logo PNG nền trong suốt, 400×200 px.`}>
         <List items={c.partners} max={LANDING_LIMITS.partners} onChange={(v) => patch("partners", v)} empty={{ name: "", logoUrl: null, url: null }} addLabel="Thêm đối tác"
           render={(p, set) => (
             <div className="grid gap-3 md:grid-cols-3">
@@ -154,7 +199,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={9} title="Hỏi đáp" hint={`Tối đa ${LANDING_LIMITS.faq} câu.`}>
+      <Section n={10} title="Hỏi đáp" hint={`Tối đa ${LANDING_LIMITS.faq} câu.`}>
         <List items={c.faq} max={LANDING_LIMITS.faq} onChange={(v) => patch("faq", v)} empty={{ q: "", a: "" }} addLabel="Thêm câu hỏi"
           render={(f, set) => (
             <div className="space-y-3">
@@ -164,17 +209,18 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={10} title="Liên hệ" hint="Hotline, email, website lấy từ thông tin thương hiệu (nút Sửa ở trang Thương hiệu).">
+      <Section n={11} title="Liên hệ" hint="Hotline, email, website lấy từ thông tin thương hiệu (nút Sửa ở trang Thương hiệu).">
         <div className="grid gap-4 md:grid-cols-2">
           <Text label="Tiêu đề kêu gọi" max={90} value={c.contact.ctaTitle} onChange={(v) => patchObj("contact", { ctaTitle: v })} placeholder="Bạn cần tư vấn thêm về răng sứ?" />
           <Text label="Mô tả" max={200} value={c.contact.ctaBody} onChange={(v) => patchObj("contact", { ctaBody: v })} />
           <Text label="Địa chỉ" max={200} value={c.contact.address} onChange={(v) => patchObj("contact", { address: v })} />
           <Text label="Link Zalo OA (https://zalo.me/…)" max={500} value={c.contact.zaloUrl} onChange={(v) => patchObj("contact", { zaloUrl: v })} />
           <Text label="Link Facebook (https://…)" max={500} value={c.contact.facebookUrl} onChange={(v) => patchObj("contact", { facebookUrl: v })} />
+          <Text label="Ghi nguồn ảnh (chân trang)" max={160} value={c.contact.credit} onChange={(v) => patchObj("contact", { credit: v })} placeholder="Ảnh sản phẩm: Amann Girrbach AG" className="md:col-span-2" />
         </div>
       </Section>
 
-      <Section n={11} title="SEO & chia sẻ" hint="Hiển thị trên Google và khi chia sẻ link qua Zalo/Facebook. Ảnh chia sẻ 1200×630 px.">
+      <Section n={12} title="SEO & chia sẻ" hint="Hiển thị trên Google và khi chia sẻ link qua Zalo/Facebook. Ảnh chia sẻ 1200×630 px.">
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           <div className="space-y-4">
             <Text label="Tiêu đề trang" max={70} value={c.seo.title} onChange={(v) => patchObj("seo", { title: v })} />
@@ -202,9 +248,11 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
   );
 }
 
+const SECTIONS: [number, string][] = [[1, "Đầu trang"], [2, "Các bước xác thực"], [3, "Câu chuyện thương hiệu"], [4, "Nguồn gốc xuất xứ & chứng nhận"], [5, "Dòng sản phẩm"], [6, "Ca phục hình thật"], [7, "Thông tin bảo hành & chăm sóc"], [8, "Cảm nhận khách hàng"], [9, "Đối tác"], [10, "Hỏi đáp"], [11, "Liên hệ"], [12, "SEO & chia sẻ"]];
+
 const SECTION_LABELS: Record<string, string> = {
   seo: "SEO", hero: "Banner", story: "Câu chuyện", origin: "Nguồn gốc", products: "Sản phẩm", warranty: "Bảo hành", steps: "Các bước",
-  care: "Chăm sóc", testimonials: "Cảm nhận", partners: "Đối tác", faq: "Hỏi đáp", contact: "Liên hệ", highlights: "Số liệu", certificates: "Chứng nhận",
+  care: "Chăm sóc", gallery: "Ca phục hình", range: "Tiêu đề sản phẩm", items: "Ảnh", testimonials: "Cảm nhận", partners: "Đối tác", faq: "Hỏi đáp", contact: "Liên hệ", highlights: "Số liệu", certificates: "Chứng nhận",
 };
 function labelOf(path: string) {
   return path.split(".").map((p) => (/^\d+$/.test(p) ? `#${Number(p) + 1}` : SECTION_LABELS[p] ?? p)).join(" › ");
@@ -212,7 +260,7 @@ function labelOf(path: string) {
 
 function Section({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="card p-5">
+    <section id={`muc-${n}`} className="card scroll-mt-20 p-5">
       <div className="mb-4 flex items-start gap-3">
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-sm font-bold text-white">{n}</span>
         <div>
@@ -253,9 +301,21 @@ function List<T>({ items, max, onChange, empty, addLabel, render }: {
       {items.map((item, i) => (
         <div key={i} className="relative rounded-2xl border border-line bg-surface/50 p-4 pr-12">
           <span className="absolute left-3 top-2 text-[10px] font-semibold text-muted">#{i + 1}</span>
-          <button type="button" aria-label="Xoá mục" onClick={() => onChange(items.filter((_, j) => j !== i))} className="absolute right-3 top-3 rounded-lg p-1.5 text-red-600 hover:bg-red-50">
-            <Trash2 className="size-4" />
-          </button>
+          <div className="absolute right-2 top-2 flex flex-col items-center gap-0.5">
+            <button type="button" aria-label="Xoá mục" onClick={() => onChange(items.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50">
+              <Trash2 className="size-4" />
+            </button>
+            {i > 0 && (
+              <button type="button" aria-label="Chuyển lên trên" onClick={() => onChange(swap(items, i, i - 1))} className="rounded-lg p-1.5 text-muted hover:bg-white hover:text-navy-900">
+                <ArrowUp className="size-4" />
+              </button>
+            )}
+            {i < items.length - 1 && (
+              <button type="button" aria-label="Chuyển xuống dưới" onClick={() => onChange(swap(items, i, i + 1))} className="rounded-lg p-1.5 text-muted hover:bg-white hover:text-navy-900">
+                <ArrowDown className="size-4" />
+              </button>
+            )}
+          </div>
           <div className="pt-2">{render(item, (v) => onChange(items.map((x, j) => (j === i ? v : x))))}</div>
         </div>
       ))}
@@ -266,7 +326,7 @@ function List<T>({ items, max, onChange, empty, addLabel, render }: {
   );
 }
 
-function ImageField({ brandId, label, value, onChange, compact }: { brandId: string; label: string; value: Img; onChange: (v: Img) => void; compact?: boolean }) {
+export function ImageField({ brandId, label, value, onChange, compact }: { brandId: string; label: string; value: Img; onChange: (v: Img) => void; compact?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -305,6 +365,69 @@ function ImageField({ brandId, label, value, onChange, compact }: { brandId: str
       </div>
       {value && <button type="button" onClick={() => input.current?.click()} className="mt-1 text-xs text-navy-700 underline">Đổi ảnh</button>}
       {error && <Alert tone="red">{error}</Alert>}
+    </div>
+  );
+}
+
+function swap<T>(items: T[], a: number, b: number) {
+  const next = items.slice();
+  [next[a], next[b]] = [next[b], next[a]];
+  return next;
+}
+
+/** Uploads several images at once (picked or dropped), in order, and hands back their URLs. */
+export function BulkUpload({ brandId, room, onUploaded, label = "Kéo thả nhiều ảnh vào đây, hoặc bấm để chọn" }: {
+  brandId: string; room: number; onUploaded: (urls: string[]) => void; label?: string;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [over, setOver] = useState(false);
+
+  async function uploadAll(list: FileList | File[]) {
+    const files = Array.from(list).filter((f) => f.type.startsWith("image/"));
+    if (!files.length) return;
+    const take = files.slice(0, Math.max(room, 0));
+    const errs: string[] = [];
+    if (files.length > take.length) errs.push(`Chỉ còn chỗ cho ${Math.max(room, 0)} ảnh, ${files.length - take.length} ảnh không được tải.`);
+    const urls: string[] = [];
+    setProgress({ done: 0, total: take.length });
+    for (const f of take) {
+      try {
+        const fd = new FormData();
+        fd.append("file", f);
+        urls.push((await apiFetch<{ url: string }>(`/brands/${brandId}/assets`, { body: fd })).url);
+      } catch (e) {
+        errs.push(`${f.name}: ${(e as Error).message}`);
+      }
+      setProgress((p) => (p ? { ...p, done: p.done + 1 } : p));
+    }
+    if (urls.length) onUploaded(urls);
+    setErrors(errs);
+    setProgress(null);
+    if (input.current) input.current.value = "";
+  }
+
+  const disabled = room <= 0 || progress !== null;
+  return (
+    <div className="mb-4">
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => input.current?.click()}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); setOver(false); if (!disabled) uploadAll(e.dataTransfer.files); }}
+        className={`flex w-full flex-col items-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-6 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${over ? "border-navy-700 bg-navy-700/5" : "border-line bg-surface hover:border-navy-700"}`}
+      >
+        {progress ? <Loader2 className="size-6 animate-spin text-navy-700" /> : <Images className="size-6 text-navy-700" />}
+        <span className="font-medium text-navy-900">
+          {progress ? `Đang tải ${progress.done}/${progress.total} ảnh…` : room <= 0 ? "Đã đủ số ảnh tối đa" : label}
+        </span>
+        <span className="text-xs text-muted">JPG, PNG hoặc WebP, tối đa 5 MB mỗi ảnh. Còn chỗ cho {Math.max(room, 0)} ảnh.</span>
+      </button>
+      <input ref={input} type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => e.target.files && uploadAll(e.target.files)} />
+      {errors.length > 0 && <Alert tone="amber"><ul className="list-disc pl-4">{errors.map((er) => <li key={er}>{er}</li>)}</ul></Alert>}
     </div>
   );
 }

@@ -12,6 +12,13 @@ const vietnam = localFont({
   display: "swap",
 });
 
+// Display serif for public brand pages (OFL, full Vietnamese coverage).
+const newsreader = localFont({
+  src: [{ path: "../../assets/fonts/Newsreader-Variable.ttf", weight: "200 800", style: "normal" }],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: { default: "Vtech – Truy xuất nguồn gốc", template: "%s · Vtech – Truy xuất nguồn gốc" },
   description: "Nền tảng truy xuất nguồn gốc xuất xứ phôi răng sứ chính hãng — Vtech Dental Supply",
@@ -22,7 +29,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={vietnam.variable}>
+    <html lang="vi" className={`${vietnam.variable} ${newsreader.variable}`}>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );

@@ -1,32 +1,79 @@
+/* Hallmark · checked: 2026-11-16 · genre: editorial (inferred)
+ * floor: public pages polished · fixed: 7a, 10, 19, 26a, 26b, 27, 29, 34, 48, 54, 63, 67, 74, 4 · structural: 2 printed (8, 58)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · dismissed 49 · the PDF download button already sets whitespace-nowrap and the label fits one line at 375px */
 @import "tailwindcss";
 
 @theme {
   --font-sans: var(--font-vietnam), ui-sans-serif, system-ui, sans-serif;
   --color-navy-950: #050f1f;
+  --color-navy-975: #050b16;
+  --color-navy-925: #07111f;
   --color-navy-900: #0b1f3a;
   --color-navy-800: #12305a;
   --color-navy-700: #1b4277;
+  --color-gold-100: #f3e3bf;
+  --color-gold-200: #f0dcb2;
   --color-gold-300: #e6d3ad;
   --color-gold-400: #d8bf8c;
   --color-gold-500: #c9a96e;
   --color-gold-600: #a98a52;
   --color-ink: #1f2430;
+  --color-copy: #1b2433;
   --color-muted: #6b7280;
   --color-line: #e5e7eb;
   --color-surface: #f6f7f9;
+  --color-paper: #fdfcfa;
+  --color-cream: #f7f2ea;
+  --color-ok: #4ade80;
+  --color-ok-soft: #6ee7b7;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+  --color-bad-soft: #fca5a5;
+  --color-bad-mist: #fee2e2;
+  --color-calm: #94a3b8;
+  --color-calm-deep: #5d6878;
 }
 
 :root {
   --brand-primary: #0b1f3a;
   --brand-secondary: #c9a96e;
   --brand-accent: #f5f5f7;
+  --focus-ring: #c9a96e;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
 html {
   -webkit-tap-highlight-color: transparent;
 }
 body {
   @apply bg-surface text-ink antialiased;
+}
+
+/* One focus ring for every control, shown instantly for keyboard users. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  transition: none;
+}
+:where(a, button, summary):active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  :where(a, button, summary):active {
+    transform: none;
+  }
 }
 
 @layer components {
@@ -37,7 +84,7 @@ body {
     @apply w-full text-sm;
   }
   .table-base th {
-    @apply bg-surface px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-muted whitespace-nowrap;
+    @apply bg-surface px-4 py-2.5 text-left text-[13px] font-semibold text-muted whitespace-nowrap;
   }
   .table-base td {
     @apply border-t border-line px-4 py-3 align-middle;
@@ -62,6 +109,6 @@ body {
     display: none !important;
   }
   body {
-    background: white;
+    background: var(--color-paper);
   }
 }

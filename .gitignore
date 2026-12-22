@@ -12,3 +12,6 @@ samples/
 .next-e2e
 test-results/
 playwright-report/
+
+# Hallmark design tool output (screenshots, local salt)
+.hallmark/

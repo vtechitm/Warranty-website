@@ -39,7 +39,10 @@ describe("brand page content", () => {
     expect(landingSchema.parse({}).products).toEqual([]);
     expect(landingSchema.parse(DEMO_LANDING).products).toHaveLength(3);
     expect(landingSchema.safeParse({ hero: { title: "x".repeat(91) } }).success).toBe(false);
-    expect(landingSchema.safeParse({ products: Array.from({ length: 7 }, (_, i) => ({ name: `P${i}` })) }).success).toBe(false);
+    expect(landingSchema.safeParse({ products: Array.from({ length: 8 }, (_, i) => ({ name: `P${i}` })) }).success).toBe(true);
+    expect(landingSchema.safeParse({ products: Array.from({ length: 9 }, (_, i) => ({ name: `P${i}` })) }).success).toBe(false);
+    expect(landingSchema.safeParse({ gallery: { items: Array.from({ length: 13 }, () => ({ caption: "x" })) } }).success).toBe(false);
+    expect(landingSchema.safeParse({ gallery: { items: [{ imageUrl: "javascript:alert(1)" }] } }).success).toBe(false);
     expect(landingSchema.safeParse({ hero: { imageUrl: "javascript:alert(1)" } }).success).toBe(false);
     expect(landingSchema.safeParse({ hero: { imageUrl: "http://insecure.example/a.jpg" } }).success).toBe(false);
     expect(landingSchema.safeParse({ partners: [{ name: "A", url: "javascript:alert(1)" }] }).success).toBe(false);

@@ -103,6 +103,11 @@ enum VerificationMethod {
   PHONE_OTP
 }
 
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
 enum CertificateLayout {
   CLASSIC
   PREMIUM
@@ -224,6 +229,7 @@ model Brand {
   codes        WarrantyCode[]
   admins       UserBrand[]
   templates    CertificateTemplate[]
+  articles     BrandArticle[]
 }
 
 model BrandDomain {
@@ -722,4 +728,28 @@ model AuditLog {
   @@index([actorId, createdAt])
   @@index([createdAt])
   @@index([action])
+}
+
+/// Brand page articles (news, patient guides), written by the brand's marketing team.
+model BrandArticle {
+  id          String        @id @default(uuid()) @db.Uuid
+  brandId     String        @db.Uuid
+  /// URL part, unique within the brand: /bai-viet/{slug}
+  slug        String
+  title       String
+  excerpt     String?
+  coverUrl    String?
+  /// Plain text with light markup: blank line = new paragraph, "## " heading, "- " list item, "![caption](url)" image.
+  body        String        @default("")
+  status      ArticleStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdById String?       @db.Uuid
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  brand Brand @relation(fields: [brandId], references: [id])
+
+  @@unique([brandId, slug])
+  @@index([brandId, status, publishedAt])
 }

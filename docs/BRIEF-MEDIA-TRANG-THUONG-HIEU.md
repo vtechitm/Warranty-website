@@ -15,3 +15,21 @@ thông tin thương hiệu chung, cách bàn giao và checklist.
 - Ảnh: `POST /api/v1/brands/{id}/assets` (JPG/PNG/WebP ≤ 5 MB, kiểm tra theo nội dung tệp) → phục vụ công khai tại
   `/api/v1/brand-assets/{brandId}/{uuid}.{ext}` (cache 1 năm).
 - Nội dung mẫu cho Origin (demo): `prisma/demo-landing.ts`.
+- Nội dung Ceramill (Amann Girrbach) và script nạp ảnh: `prisma/ceramill-landing.ts`,
+  `npx tsx --env-file=.env scripts/seed-ceramill.ts [--force]`.
+
+## Thay đổi từ giao diện Atelier (2026-12-22), cần cập nhật vào bản brief chia sẻ
+
+- Ảnh đầu trang đổi sang **ảnh dọc 4:5, tối thiểu 1200×1500** (trước là ảnh ngang). Ảnh điện thoại tuỳ chọn 1080×1350.
+  Dòng "chú thích nhỏ" giờ là chú thích dưới ảnh chính (ví dụ "Phôi Zolid Lunaris, sản xuất tại Áo").
+- Sản phẩm: tối đa **8** dòng (trước là 6). Ảnh sản phẩm nên là PNG nền trong suốt, vuông, ≥ 900 px.
+  "Mô tả ngắn" hiển thị như dòng thông số (ví dụ "1.000 MPa, trong mờ 46%").
+- Phần mới **Ca phục hình thật** (giữa Sản phẩm và Câu chuyện): tiêu đề ≤ 90 ký tự, tối đa **12** ảnh dọc 2:3
+  (≥ 800×1200, nền tối đẹp nhất), mỗi ảnh một chú thích ≤ 80 ký tự. 5 ảnh đầu hiển thị lớn (ảnh số 1 lớn nhất), các ảnh sau xếp lưới.
+  Trong form có ô kéo thả để tải nhiều ảnh một lần và mũi tên để đổi thứ tự.
+- Phần Liên hệ có thêm ô **Ghi nguồn ảnh** (≤ 160 ký tự) ở chân trang.
+- Màu: "Màu nhấn" (accentColor) của thương hiệu làm màu nền giấy nếu khác mặc định; "Màu chính" là màu điểm nhấn.
+- Dải sản phẩm có **tiêu đề mục** (≤ 90 ký tự) và **câu giới thiệu** (≤ 220 ký tự) riêng.
+- **Bài viết** (Admin › Thương hiệu › Bài viết): tiêu đề ≤ 120 ký tự, tóm tắt ≤ 300 ký tự, ảnh bìa ngang 3:2
+  (1500×1000), nội dung ≤ 30.000 ký tự. Trang thương hiệu hiện 3 bài mới nhất; danh sách đầy đủ ở `/bai-viet`
+  (tên miền thương hiệu) hoặc `/b/{slug}/bai-viet`. Cách trình bày nội dung: `src/lib/article-markup.ts`.

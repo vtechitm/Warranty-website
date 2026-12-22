@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ListChecks, LayoutTemplate, Pencil, Plus } from "lucide-react";
+import { ListChecks, LayoutTemplate, Newspaper, Pencil, Plus } from "lucide-react";
 import { requireActor } from "@/server/auth/session";
 import { listBrands } from "@/server/services/catalog";
 import { brandSetup } from "@/server/services/brand-setup";
@@ -69,7 +69,10 @@ export default async function BrandsPage() {
               <div className="flex flex-wrap justify-end gap-2">
                 <Link href={`/admin/brands/${b.id}/setup`}><Button variant="outline" size="sm"><ListChecks /> Thiết lập</Button></Link>
                 {can(actor.role, "brand:content") && (
-                  <Link href={`/admin/brands/${b.id}/landing`}><Button variant="outline" size="sm"><LayoutTemplate /> Trang thương hiệu</Button></Link>
+                  <>
+                    <Link href={`/admin/brands/${b.id}/landing`}><Button variant="outline" size="sm"><LayoutTemplate /> Trang thương hiệu</Button></Link>
+                    <Link href={`/admin/brands/${b.id}/articles`}><Button variant="outline" size="sm"><Newspaper /> Bài viết</Button></Link>
+                  </>
                 )}
                 {manage ? (
                   <FormDialog trigger={<><Pencil /> Sửa</>} triggerVariant="outline" triggerSize="sm" title={`Sửa ${b.name}`} endpoint={`/brands/${b.id}`} method="PATCH" wide keepNulls fields={brandFields(b)} />

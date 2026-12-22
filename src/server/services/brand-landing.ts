@@ -14,7 +14,7 @@ export const BRAND_ASSET_MAX_BYTES = 5 * 1024 * 1024;
 const ASSET_NAME = /^[0-9a-f-]{36}\.(jpg|png|webp)$/;
 export const brandAssetUrl = (brandId: string, name: string) => `/api/v1/brand-assets/${brandId}/${name}`;
 
-async function brandFor(actor: Actor, brandId: string) {
+export async function brandFor(actor: Actor, brandId: string) {
   assertCan(actor, "brand:content");
   assertBrandAccess(actor, brandId);
   const brand = await prisma.brand.findFirst({ where: { id: brandId, deletedAt: null } });
@@ -24,7 +24,8 @@ async function brandFor(actor: Actor, brandId: string) {
 
 export async function getBrandLanding(actor: Actor, brandId: string) {
   const brand = await brandFor(actor, brandId);
-  return { brand: { id: brand.id, name: brand.name, slug: brand.slug }, content: parseLanding(brand.landingConfig) };
+  const { id, name, slug, primaryColor, secondaryColor, accentColor } = brand;
+  return { brand: { id, name, slug, primaryColor, secondaryColor, accentColor }, content: parseLanding(brand.landingConfig) };
 }
 
 /** Replaces the brand page content (already validated with `landingSchema`). */
