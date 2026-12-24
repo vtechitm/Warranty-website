@@ -10,22 +10,13 @@ import sharp from "sharp";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../src/server/db";
 import { storage } from "../src/server/storage";
-import { landingSchema, type LandingContent } from "../src/server/landing-schema";
+import { landingSchema } from "../src/server/landing-schema";
 import { brandAssetUrl } from "../src/server/services/brand-landing";
 import { CERAMILL_BRAND, CERAMILL_IMAGES, CERAMILL_LANDING, type CeramillImage } from "../prisma/ceramill-landing";
+import { storedImageUrls } from "./ceramill-images";
 
 const force = process.argv.includes("--force");
 const textOnly = process.argv.includes("--text");
-
-/** Image key -> URL already stored on the page, read back from where each key was placed. */
-function storedImageUrls(c: LandingContent): Partial<Record<CeramillImage, string>> {
-  const out: Partial<Record<string, string | null>> = {
-    logo: c.hero.logoUrl, hero: c.hero.imageUrl, og: c.seo.ogImageUrl, hq: c.origin.imageUrl, material: c.story.imageUrl,
-  };
-  (CERAMILL_LANDING.products ?? []).forEach((p, i) => { if (p.imageUrl) out[p.imageUrl] = c.products[i]?.imageUrl; });
-  (CERAMILL_LANDING.gallery?.items ?? []).forEach((g, i) => { if (g.imageUrl) out[g.imageUrl] = c.gallery.items[i]?.imageUrl; });
-  return Object.fromEntries(Object.entries(out).filter(([, v]) => v)) as Partial<Record<CeramillImage, string>>;
-}
 
 async function storeImage(brandId: string, key: CeramillImage) {
   const src = CERAMILL_IMAGES[key];

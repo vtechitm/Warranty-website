@@ -3,28 +3,32 @@ import { headers } from "next/headers";
 import { ShieldCheck, QrCode, Layers } from "lucide-react";
 import { LookupForm } from "@/components/lookup-form";
 import type { Metadata } from "next";
-import { resolveBrandByHost } from "@/server/services/catalog";
-import { parseLanding } from "@/server/landing-schema";
+import { publicBrand, redirectToPrimaryDomain } from "@/server/services/brand-public";
 import { BrandLanding } from "@/components/brand-landing";
+import { LandingJsonLd } from "@/components/brand-json-ld";
 import { brandMetadata } from "@/lib/brand-metadata";
 import { publicBrandArticles } from "@/server/services/brand-articles";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const resolved = await resolveBrandByHost((await headers()).get("host"));
-  if (!resolved) return {};
-  const { seo } = parseLanding(resolved.brand.landingConfig);
-  return brandMetadata(resolved.brand.name, seo);
+  const page = await publicBrand({ host: (await headers()).get("host") });
+  return page ? brandMetadata(page.brand, page.content.seo, page.site) : {};
 }
 
 export default async function Home() {
   const host = (await headers()).get("host");
-  const resolved = await resolveBrandByHost(host);
+  await redirectToPrimaryDomain(host, "/");
+  const page = await publicBrand({ host });
   // A verified brand domain shows that brand's page; the platform domain shows the generic Vtech lookup.
-  if (resolved) {
-    const articles = await publicBrandArticles(resolved.brand.id, 3);
-    return <BrandLanding brand={resolved.brand} content={parseLanding(resolved.brand.landingConfig)} articles={articles} />;
+  if (page) {
+    const articles = await publicBrandArticles(page.brand.id, 3);
+    return (
+      <>
+        <LandingJsonLd brand={page.brand} content={page.content} site={page.site} />
+        <BrandLanding brand={page.brand} content={page.content} articles={articles} />
+      </>
+    );
   }
   const gold = "var(--color-gold-500)";
 

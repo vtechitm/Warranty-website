@@ -33,3 +33,13 @@ thông tin thương hiệu chung, cách bàn giao và checklist.
 - **Bài viết** (Admin › Thương hiệu › Bài viết): tiêu đề ≤ 120 ký tự, tóm tắt ≤ 300 ký tự, ảnh bìa ngang 3:2
   (1500×1000), nội dung ≤ 30.000 ký tự. Trang thương hiệu hiện 3 bài mới nhất; danh sách đầy đủ ở `/bai-viet`
   (tên miền thương hiệu) hoặc `/b/{slug}/bai-viet`. Cách trình bày nội dung: `src/lib/article-markup.ts`.
+
+## SEO (tự động) và cách viết bài
+
+- Hệ thống tự tạo: địa chỉ chuẩn (canonical) về tên miền chính, `/sitemap.xml`, `/robots.txt`, dữ liệu có cấu trúc
+  (bài viết, hỏi đáp, đường dẫn), ảnh chia sẻ, icon tab. Tên miền phụ (www) tự chuyển về tên miền chính.
+- Tiêu đề bài nên ≤ 60 ký tự và có từ khoá chính; tóm tắt 140–160 ký tự (hiện trên Google).
+- Trong nội dung: `## Mục`, `### Mục nhỏ`, `- ý`, `**in đậm**`, `[chữ](/bai-viet/duong-dan)`, bảng `| cột | cột |`.
+  Mục `##` tự vào mục lục. Mỗi bài nên có 2–4 liên kết tới bài khác và ghi nguồn cho số liệu.
+- 8 bài khởi đầu của Ceramill: `prisma/ceramill-articles.ts`, nạp bằng `scripts/seed-ceramill-articles.ts`
+  (không ghi đè bài đã có, trừ khi thêm `--force`).

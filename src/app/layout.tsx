@@ -1,23 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Be_Vietnam_Pro, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const vietnam = localFont({
-  src: [
-    { path: "../../assets/fonts/BeVietnamPro-Regular.ttf", weight: "400", style: "normal" },
-    { path: "../../assets/fonts/BeVietnamPro-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "../../assets/fonts/BeVietnamPro-Bold.ttf", weight: "700", style: "normal" },
-  ],
-  variable: "--font-vietnam",
-  display: "swap",
-});
+// Fetched once at build time and served from this site as small WOFF2 subsets; visitors never contact Google.
+// (PDF certificates still embed the TTF files in assets/fonts.)
+const vietnam = Be_Vietnam_Pro({ subsets: ["vietnamese", "latin"], weight: ["400", "600", "700"], variable: "--font-vietnam", display: "swap" });
 
 // Display serif for public brand pages (OFL, full Vietnamese coverage).
-const newsreader = localFont({
-  src: [{ path: "../../assets/fonts/Newsreader-Variable.ttf", weight: "200 800", style: "normal" }],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+const newsreader = Newsreader({ subsets: ["vietnamese", "latin"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Vtech – Truy xuất nguồn gốc", template: "%s · Vtech – Truy xuất nguồn gốc" },

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { EyeOff, ExternalLink, Heading2, ImagePlus, List, Loader2, Save, Send, Trash2 } from "lucide-react";
+import { EyeOff, ExternalLink, Heading2, ImagePlus, Link2, Table2, List, Loader2, Save, Send, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Input, Textarea } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
@@ -143,6 +143,8 @@ export function ArticleEditor({ brandId, brandSlug, palette, colors, initial, ju
               <div className="flex flex-wrap gap-1.5">
                 <Button type="button" size="sm" variant="outline" onClick={() => insert("## Tiêu đề phụ")}><Heading2 /> Tiêu đề phụ</Button>
                 <Button type="button" size="sm" variant="outline" onClick={() => insert("- Ý thứ nhất\n- Ý thứ hai")}><List /> Danh sách</Button>
+                <Button type="button" size="sm" variant="outline" onClick={() => insert("| Cột 1 | Cột 2 |\n| Nội dung | Nội dung |")}><Table2 /> Bảng</Button>
+                <Button type="button" size="sm" variant="outline" onClick={() => insert("Xem thêm: [chữ hiển thị](/bai-viet/duong-dan-bai)")}><Link2 /> Liên kết</Button>
                 <Button type="button" size="sm" variant="outline" disabled={inserting} onClick={() => picker.current?.click()}>
                   {inserting ? <Loader2 className="animate-spin" /> : <ImagePlus />} Chèn ảnh
                 </Button>

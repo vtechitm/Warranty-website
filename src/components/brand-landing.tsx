@@ -35,6 +35,8 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
     articles.length > 0 && ["#bai-viet", "Bài viết"],
     c.faq.length > 0 && ["#hoi-dap", "Hỏi đáp"],
   ].filter(Boolean) as [string, string][];
+  // The bar has room for four; the lookup button beside it already covers "Xác thực".
+  const bar = nav.filter(([href]) => !["#xac-thuc", "#bao-hanh"].includes(href)).slice(0, 4);
   const contacts = [
     brand.supportPhone && { label: "Hotline", value: brand.supportPhone, href: `tel:${brand.supportPhone.replace(/\s/g, "")}` },
     c.contact.zaloUrl && { label: "Zalo", value: "Nhắn tin qua Zalo", href: c.contact.zaloUrl, external: true },
@@ -57,7 +59,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
       <header className="bp-mast">
         <div className="bp-container bp-mast__bar">
           <nav className="bp-mast__links" aria-label="Mục trên trang">
-            {nav.slice(0, 4).map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+            {bar.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <a href="#top" className="bp-mast__mark" aria-label={`${brand.name}, về đầu trang`}>
             {logo ? (
@@ -105,7 +107,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
             )}
             <div id="tra-cuu" className="bp-stock">
               <h2>Tra cứu nguồn gốc</h2>
-              <LookupForm variant="paper" />
+              <LookupForm variant="paper" prefix={brand.codePrefix} />
               <p className="bp-stock__note">Mã gồm 2 chữ cái và 8 chữ số, in trên thẻ đi kèm phục hình.</p>
             </div>
           </div>
@@ -205,7 +207,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
               <dl className="bp-figures">
                 {c.origin.highlights.map((h, i) => (
                   <div key={i}>
-                    <dt>{h.value}</dt>
+                    <dt className={h.value.length > 12 ? "bp-figures__long" : undefined}>{h.value}</dt>
                     <dd>{h.label}</dd>
                   </div>
                 ))}
@@ -315,7 +317,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
             <div className="bp-grid">
               <div className="bp-head--split">
                 <h2 id="bp-posts-title">Bài viết mới</h2>
-                <p className="bp-lead">{`Tin tức và kiến thức răng sứ từ ${brand.name}.`}</p>
+                <p className="bp-lead">{`Tìm hiểu răng sứ ${brand.name} trước khi quyết định: các dòng, chi phí, chăm sóc.`}</p>
               </div>
             </div>
             <ArticleCards articles={articles.slice(0, 3)} base={base} />

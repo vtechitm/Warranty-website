@@ -13,12 +13,16 @@ export function LookupForm({
   compact = false,
   accent = "#C9A96E",
   variant = "default",
+  prefix = "OR",
 }: {
   target?: "_self" | "_blank" | "_top";
   compact?: boolean;
   accent?: string;
   variant?: "default" | "paper";
+  /** Brand letters shown in the example code. */
+  prefix?: string;
 }) {
+  const example = `${prefix}48291037`;
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +30,7 @@ export function LookupForm({
     e.preventDefault();
     const c = code.trim().toUpperCase().replace(/\s+/g, "");
     if (!/^(?:[A-Z]{2,4}\d{8}|[A-Z]{2,4}\d{2}-[A-Z0-9]{8})$/.test(c)) {
-      setError("Mã bảo hành có dạng OR48291037 (2 chữ cái + 8 chữ số)");
+      setError(`Mã bảo hành có dạng ${example} (chữ cái đầu và 8 chữ số)`);
       return;
     }
     setError(null);
@@ -42,7 +46,7 @@ export function LookupForm({
             id="bp-lookup-code"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="VD: OR48291037"
+            placeholder={`VD: ${example}`}
             className="bp-lookup__input"
             aria-label="Mã bảo hành"
             aria-invalid={error ? true : undefined}
@@ -66,7 +70,7 @@ export function LookupForm({
         <input
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="Nhập mã bảo hành, VD: OR48291037"
+          placeholder={`Nhập mã bảo hành, VD: ${example}`}
           className="mono min-w-0 flex-1 rounded-xl px-3 text-base uppercase text-ink outline-none placeholder:normal-case placeholder:tracking-normal"
           aria-label="Mã bảo hành"
           autoCapitalize="characters"

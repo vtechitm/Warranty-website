@@ -1,13 +1,44 @@
 import type { Metadata } from "next";
 import type { LandingContent } from "@/server/landing-schema";
 
-/** Page metadata for a brand page. Brand pages are public marketing pages, so they may be indexed. */
-export function brandMetadata(brandName: string, seo: LandingContent["seo"]): Metadata {
-  const title = seo.title ?? `${brandName} — Truy xuất nguồn gốc chính hãng`;
+/**
+ * Metadata shared by every public brand page. `site` is the brand's canonical address (see brandSiteUrl), so the same
+ * page opened on another host or under /b/{slug} still points search engines at one URL.
+ */
+export function brandPageMetadata(p: {
+  brand: { name: string; slug: string };
+  site: string;
+  /** Path under `site`: "" for the home page, "/bai-viet/…" otherwise. */
+  path: string;
+  title: string;
+  description?: string | null;
+  image?: string | null;
+  article?: { publishedTime?: string; modifiedTime?: string };
+}): Metadata {
+  const url = `${p.site}${p.path}` || p.site;
+  const description = p.description ?? undefined;
+  const images = p.image ? [p.image] : undefined;
+  const og = { title: p.title, description, url, siteName: p.brand.name, locale: "vi_VN", images };
   return {
-    title: { absolute: title },
-    description: seo.description ?? `Tra cứu nguồn gốc xuất xứ và bảo hành răng sứ ${brandName} chính hãng.`,
-    robots: { index: true, follow: true },
-    openGraph: { title, description: seo.description ?? undefined, images: seo.ogImageUrl ? [seo.ogImageUrl] : undefined },
+    metadataBase: new URL(new URL(p.site).origin),
+    title: { absolute: p.title },
+    description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    icons: { icon: [{ url: `/brand-icon/${p.brand.slug}`, type: "image/svg+xml", sizes: "any" }] },
+    openGraph: p.article ? { ...og, type: "article", ...p.article } : { ...og, type: "website" },
+    twitter: { card: "summary_large_image", title: p.title, description, images },
   };
+}
+
+/** Metadata for a brand's home page. Brand pages are public marketing pages, so they may be indexed. */
+export function brandMetadata(brand: { name: string; slug: string }, seo: LandingContent["seo"], site: string): Metadata {
+  return brandPageMetadata({
+    brand,
+    site,
+    path: "",
+    title: seo.title ?? `${brand.name}, truy xuất nguồn gốc chính hãng`,
+    description: seo.description ?? `Tra cứu nguồn gốc xuất xứ và bảo hành răng sứ ${brand.name} chính hãng.`,
+    image: seo.ogImageUrl,
+  });
 }

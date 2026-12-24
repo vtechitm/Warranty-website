@@ -50,15 +50,15 @@ export const CERAMILL_BRAND = {
 export const CERAMILL_LANDING: LandingInput = {
   palette: "brand",
   seo: {
-    title: "Răng sứ Ceramill Zolid chuẩn châu Âu, tra cứu chính hãng",
-    description: "Răng sứ zirconia từ phôi Ceramill Zolid, hơn 90 năm kinh nghiệm nha khoa châu Âu. Nhập mã trên thẻ để xác thực răng sứ chính hãng.",
+    title: "Răng sứ Ceramill Zolid: các dòng, tra cứu chính hãng",
+    description: "Răng sứ Ceramill từ phôi zirconia Zolid sản xuất tại châu Âu. So sánh 7 dòng, xem ca phục hình thật và nhập mã trên thẻ để kiểm tra chính hãng.",
     ogImageUrl: "og",
   },
   hero: {
     logoUrl: "logo",
     eyebrow: "Phôi Zolid Lunaris, sản xuất tại châu Âu",
     title: "Hơn 90 năm tinh hoa nha khoa châu Âu",
-    subtitle: "Răng sứ chuẩn châu Âu, đẹp tự nhiên và bền chắc. Nhập mã trên thẻ để xác thực chính hãng.",
+    subtitle: "Răng sứ Ceramill Zolid đẹp tự nhiên và bền chắc. Nhập mã trên thẻ để xác thực chính hãng.",
     imageUrl: "hero",
   },
   range: {
@@ -132,6 +132,6 @@ export const CERAMILL_LANDING: LandingInput = {
   contact: {
     ctaTitle: "Sẵn sàng cho nụ cười chuẩn châu Âu?",
     ctaBody: "Liên hệ để được tư vấn răng sứ Ceramill và tìm phòng khám, labo dùng phôi chính hãng gần bạn.",
-    credit: "Ảnh sản phẩm, nhà máy và ca phục hình: Amann Girrbach AG.",
+    credit: "Ceramill và Zolid là nhãn hiệu của Amann Girrbach AG. Ảnh sản phẩm, nhà máy và ca phục hình: Amann Girrbach AG.",
   },
 };
