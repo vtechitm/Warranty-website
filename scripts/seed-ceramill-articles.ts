@@ -1,8 +1,8 @@
 /**
  * Publishes the starting articles of the Ceramill site (prisma/ceramill-articles.ts) with the pictures already stored
  * by seed-ceramill.ts. Safe to run again: an article whose address exists (also a deleted one) is left as the marketing
- * team has it, unless --force is given.
- *   npx tsx --env-file=.env scripts/seed-ceramill-articles.ts [--force] [--home]
+ * team has it, unless --force is given (every article) or --only=slug,slug (just those, for a correction).
+ *   npx tsx --env-file=.env scripts/seed-ceramill-articles.ts [--force | --only=slug,slug] [--home]
  * --home also refreshes the few home page texts that changed with the articles, only where they still hold the old words.
  */
 import type { Prisma } from "@prisma/client";
@@ -14,6 +14,7 @@ import { CERAMILL_BRAND, CERAMILL_LANDING, type CeramillImage } from "../prisma/
 import { storedImageUrls } from "./ceramill-images";
 
 const force = process.argv.includes("--force");
+const only = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length).split(",") ?? [];
 const home = process.argv.includes("--home");
 
 /** Home page texts replaced by --home: [read, write, the wording it replaces, the new wording]. */
@@ -31,6 +32,8 @@ function refreshHome(c: LandingContent) {
 }
 
 async function main() {
+  const unknown = only.filter((s) => !CERAMILL_ARTICLES.some((a) => a.slug === s));
+  if (unknown.length) throw new Error(`--only: no such article: ${unknown.join(", ")}`);
   const brand = await prisma.brand.findUniqueOrThrow({ where: { slug: CERAMILL_BRAND.slug } });
   const content = landingSchema.parse(brand.landingConfig);
   const urls = storedImageUrls(content);
@@ -43,7 +46,7 @@ async function main() {
   const start = Date.now() - CERAMILL_ARTICLES.length * 60_000;
   for (const [i, a] of CERAMILL_ARTICLES.entries()) {
     const existing = await prisma.brandArticle.findFirst({ where: { brandId: brand.id, slug: a.slug } });
-    if (existing && !force) { console.log(`  kept       ${a.slug}`); continue; }
+    if (existing && !force && !only.includes(a.slug)) { console.log(`  kept       ${a.slug}`); continue; }
     const body = a.body.trim().replace(/\{\{(\w+)\|([^}]+)\}\}\n*/g, (_, key: CeramillImage, caption: string) => {
       const url = picture(key);
       return url ? `![${caption}](${url})\n\n` : "";

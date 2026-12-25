@@ -2736,7 +2736,7 @@ Vết nứt thường khó thấy trên phim. Bác sĩ có thể cho bạn cắn
 - Một [phân tích gộp năm 2024](${pubmed(38272437)}) cho biết răng nứt **không triệu chứng** có thể theo dõi mà chưa cần phục hồi.
 - Với răng nứt có tuỷ viêm nhưng còn sống, trám không che múi răng làm tăng nguy cơ biến chứng tuỷ và mất răng so với bọc.
 - Với răng nứt đã chữa tuỷ, các tác giả khuyến nghị mạnh việc bọc toàn phần.
-- Một [tổng quan khác năm 2024](${pubmed(38517822)}) ghi nhận 76 đến 100% răng nứt đã chữa tuỷ còn giữ được, tuỳ nghiên cứu.
+- Một [phân tích gộp năm 2020](${pubmed(31797172)}) ước tính khoảng 84% răng nứt đã chữa tuỷ còn giữ được sau 5 năm. Túi nướu sâu cạnh vết nứt là dấu hiệu tiên lượng kém hơn.
 
 {{zi|Phôi Zolid ZI}}
 
@@ -2769,7 +2769,7 @@ Răng nứt thường là răng hàm, chịu lực lớn. Zirconia nguyên khố
 ## Nguồn tham khảo
 
 - [Kết quả điều trị răng nứt, J Dent 2024](${pubmed(38272437)})
-- [Răng nứt đã chữa tuỷ, Technol Health Care 2024](${pubmed(38517822)})
+- [Răng nứt đã chữa tuỷ, Clin Oral Investig 2020](${pubmed(31797172)})
 `,
   },
   {
@@ -2927,6 +2927,576 @@ Xem thêm [cách chăm sóc răng bọc sứ zirconia](/bai-viet/cham-soc-rang-b
 - [Dụng cụ làm sạch kẽ răng tại nhà, Cochrane 2019](${pubmed(30968949)})
 - [Nước súc miệng chlorhexidine, Cochrane 2017](${pubmed(28362061)})
 - [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
+  {
+    slug: "sau-rang-duoi-rang-su",
+    title: "Răng đã bọc sứ có bị sâu không? Cách phát hiện sớm",
+    excerpt: "Sứ không sâu nhưng răng thật bên dưới vẫn có thể sâu, nhất là ở viền mão. Vì sao khó nhận ra, dấu hiệu sớm, cách điều trị và phòng ngừa sâu dưới răng sứ.",
+    cover: "caseDrs",
+    body: `
+**Có.** Sứ không bị sâu, nhưng phần răng thật bên trong và chân răng ở viền mão vẫn có thể sâu. Vi khuẩn thường đi vào từ **đường viền**, nơi răng sứ gặp răng thật.
+
+## Vì sao răng dễ sâu ở viền?
+
+- Mảng bám đọng ở sát nướu mà bàn chải bỏ sót
+- Nướu tụt làm lộ chân răng, phần này mềm hơn men răng
+- Viền mão không khít hoặc xi măng bị mòn theo thời gian
+- Khô miệng, ăn ngọt thường xuyên
+- Dưới nhịp cầu răng không được làm sạch
+
+## Chuyện này có thường gặp không?
+
+Một [tổng quan về cầu răng có nhịp vươn](${pubmed(15533127)}) ghi nhận khoảng 9% răng trụ bị sâu sau 10 năm. Con số thay đổi theo từng loại phục hình và cách chăm sóc, nhưng cho thấy đây là rủi ro có thật chứ không hiếm.
+
+## Vì sao khó nhận ra?
+
+Mão che kín phần răng bên trong. Nếu răng đã chữa tuỷ, bạn **không còn cảm giác đau** để báo động. Trên phim X-quang, lớp sứ hoặc kim loại cũng che một phần răng. Vì vậy sâu có thể khá lớn mới được phát hiện.
+
+## Dấu hiệu sớm
+
+- Chỉ nha khoa bị tưa hoặc mắc ở cùng một chỗ
+- [Mùi hôi](/bai-viet/boc-rang-su-bi-hoi-mieng) hoặc vị lạ ở một răng
+- Ê với đồ ngọt, lạnh ở răng còn tuỷ
+- Vùng nâu, đen sát viền, xem [phân biệt đen viền nướu](/bai-viet/den-vien-nuou-khi-boc-rang-su)
+- Mão hơi lung lay
+
+{{caseDrs|Phục hình từ phôi Zolid DRS}}
+
+## Điều trị thế nào?
+
+| Mức độ | Hướng thường gặp |
+| Mới chớm ở viền, dễ tiếp cận | Fluor, trám viền, theo dõi |
+| Sâu lan vào dưới mão | Tháo mão, chữa sâu, làm mão mới |
+| Sâu đến tuỷ | Chữa tuỷ, đắp cùi rồi bọc lại |
+| Sâu quá sâu dưới nướu | Có thể phải nhổ răng |
+
+Mão cũ thường không dùng lại được sau khi tháo. Xem [khi nào cần thay răng sứ cũ](/bai-viet/khi-nao-can-thay-rang-su).
+
+## Phòng ngừa
+
+- Chải sát viền nướu 2 lần một ngày với kem có fluor
+- [Làm sạch kẽ răng](/bai-viet/chi-nha-khoa-tam-nuoc-ban-chai-ke) mỗi ngày
+- Giảm số lần ăn vặt đồ ngọt, không chỉ giảm lượng
+- Uống đủ nước, báo bác sĩ nếu hay khô miệng
+- Khám định kỳ và chụp phim khi bác sĩ đề nghị
+
+Người có nguy cơ cao có thể được khuyên dùng kem đánh răng hoặc gel fluor nồng độ cao hơn. Loại này cần theo chỉ định.
+
+## Câu hỏi thường gặp
+
+### Răng sứ khít thì có hết lo sâu không?
+
+Không. Viền khít làm giảm nguy cơ, nhưng mảng bám ở chân răng vẫn gây sâu nếu không được làm sạch.
+
+### Răng đã lấy tuỷ còn sâu được không?
+
+Có. Lấy tuỷ làm mất cảm giác, không làm răng miễn nhiễm với sâu. Vì không đau nên càng cần khám định kỳ.
+
+## Nguồn tham khảo
+
+- [Biến chứng của cầu răng có nhịp vươn, Clin Oral Implants Res 2004](${pubmed(15533127)})
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "rang-nhiem-tetracycline-fluor-co-nen-boc-su",
+    title: "Răng nhiễm tetracycline, nhiễm fluor có cần bọc sứ?",
+    excerpt: "Răng nhiễm màu kháng sinh hoặc fluor không phải lúc nào cũng cần bọc sứ. Thứ tự nên thử: tẩy trắng, xâm nhập nhựa, dán sứ, và cách chọn sứ che màu.",
+    cover: "zi",
+    body: `
+Răng nhiễm màu từ bên trong khó xử lý hơn răng ố vì trà, cà phê. Dù vậy, **bọc sứ không phải bước đầu tiên**. Nhiều trường hợp nên thử cách giữ răng thật trước, rồi mới bàn đến sứ.
+
+## Phân biệt hai loại nhiễm màu
+
+| Đặc điểm | Nhiễm tetracycline | Nhiễm fluor |
+| Nguyên nhân | Dùng nhóm kháng sinh này khi răng đang hình thành | Nhận quá nhiều fluor khi còn nhỏ |
+| Màu | Vàng, nâu, xám, có thể thành dải ngang | Đốm trắng đục, nâu, có khi rỗ men |
+| Vị trí màu | Sâu trong ngà răng | Chủ yếu ở men răng |
+
+Đốm trắng hoặc nâu còn có thể do sâu răng sớm hay rối loạn men. Bạn cần được khám để xác định đúng.
+
+## Răng nhiễm tetracycline: thử gì trước?
+
+Một [bài tổng quan năm 2021](${pubmed(34172864)}) đề xuất **tẩy trắng là lựa chọn đầu tiên** cần cân nhắc. Lý do là tẩy trắng giữ mô răng, chi phí thấp hơn và giúp kết quả veneer hoặc mão sau này đẹp hơn nếu vẫn cần.
+
+Điều cần biết trước:
+
+- Thời gian tẩy lâu hơn nhiều so với răng ố thông thường
+- Màu xám và dải sẫm khó sáng đều
+- Răng có thể ê, đôi khi phải ngừng
+- Kết quả có thể chỉ cải thiện, không trắng hoàn toàn
+
+## Răng nhiễm fluor: có những cách nào?
+
+Một [tổng quan năm 2019](${pubmed(31742127)}) so sánh các cách ít xâm lấn. Kết quả nghiêng về **xâm nhập nhựa** (resin infiltration), có thể kết hợp tẩy trắng. Mài vi thể cho cải thiện thẩm mỹ kém hơn tẩy trắng.
+
+Những cách này phù hợp với mức nhẹ đến vừa. Răng rỗ men nặng thường cần trám hoặc phục hình.
+
+## Khi nào nghĩ đến sứ?
+
+- Đã thử cách ít xâm lấn mà chưa đạt
+- Men răng rỗ, vỡ nhiều
+- Răng đã có miếng trám lớn
+- Bạn hiểu và chấp nhận việc mài răng không hoàn lại
+
+{{zi|Phôi Zolid ZI, độ trong 35%}}
+
+## Dán sứ hay bọc sứ?
+
+[Veneer](/bai-viet/dan-su-veneer-hay-boc-rang-su) giữ nhiều răng hơn, nhưng lớp mỏng khó che nền sẫm. Muốn che tốt, bác sĩ có thể phải mài sâu hơn, dùng sứ đục hơn hoặc thêm lớp che màu. Bọc sứ che tốt hơn nhưng mất nhiều mô răng hơn.
+
+## Chọn sứ cho nền răng sẫm
+
+Sứ càng trong, màu nền càng dễ lộ. Trong Ceramill Zolid, ZI có độ trong thấp nhất, 35%, nên che màu tốt. Các dòng nhiều lớp có độ trong khoảng 45 đến 49%, xem [bảng so sánh](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+Khi so màu, hãy yêu cầu bác sĩ **ghi lại cả màu cùi răng sau khi mài**, không chỉ màu răng mong muốn. Labo cần thông tin này để chọn phôi.
+
+## Làm mấy răng?
+
+Chỉ làm vài răng cửa thì các răng còn lại vẫn sẫm và dễ lộ khác biệt. Hãy xem kế hoạch trên ảnh cười toàn hàm. Tẩy trắng các răng không làm sứ có thể giúp giảm chênh lệch.
+
+## Phòng ngừa cho trẻ em
+
+- Dùng lượng kem đánh răng đúng theo tuổi, nhắc trẻ nhổ ra
+- Không tự cho trẻ uống thêm fluor
+- Báo bác sĩ tuổi của trẻ hoặc việc mang thai khi được kê kháng sinh
+
+## Nguồn tham khảo
+
+- [Tẩy trắng răng nhiễm tetracycline, Br Dent J 2021](${pubmed(34172864)})
+- [Điều trị răng nhiễm fluor, J Family Med Prim Care 2019](${pubmed(31742127)})
+`,
+  },
+  {
+    slug: "lay-cao-rang-khi-co-rang-su",
+    title: "Có răng sứ lấy cao răng được không? Có làm hỏng sứ?",
+    excerpt: "Người có răng sứ vẫn nên lấy cao răng định kỳ. Cần báo trước để nha sĩ chọn đầu lấy cao phù hợp, vì máy siêu âm dùng sai cách có thể làm mẻ viền sứ.",
+    cover: "white",
+    body: `
+**Nên lấy.** Cao răng vẫn hình thành ở viền răng sứ và kẽ răng. Bỏ lấy cao răng vì sợ hỏng sứ thường gây hại nhiều hơn, vì nướu viêm và răng thật bên dưới bị đe doạ.
+
+## Máy lấy cao có làm hỏng răng sứ không?
+
+Có thể, nếu dùng sai cách. Một [nghiên cứu trong phòng thí nghiệm](${pubmed(34820725)}) mô phỏng việc dùng máy siêu âm nhiều lần quanh mão răng. Kết quả cho thấy:
+
+- Có vết nứt ở viền trên phần lớn vật liệu làm mão
+- Mão **sứ kim loại** có viền sứ hẹp bị mẻ nhiều nhất
+
+Đây là thử nghiệm trên mẫu, không phải trên người, nên không có nghĩa là lần lấy cao nào cũng gây hại. Nhưng nó cho thấy vì sao cần **báo trước** vị trí răng sứ.
+
+## Nói gì trước khi lấy cao?
+
+- Răng nào là răng sứ, veneer, implant, miếng trám lớn
+- Răng làm từ khi nào, vật liệu gì nếu biết
+- Răng nào đang ê, lung lay hoặc từng bị mẻ
+- Thuốc chống đông, bệnh nền đang có
+
+## Nha sĩ có thể làm khác đi thế nào?
+
+| Vị trí | Cách thường được cân nhắc |
+| Viền răng sứ | Công suất thấp, tránh tì trực tiếp vào mép sứ |
+| Bề mặt sứ | Dụng cụ mềm, chổi và bột đánh bóng mịn |
+| Quanh implant | Đầu chuyên dụng bằng nhựa hoặc titan |
+| Vết bám màu | Thổi bột mịn phù hợp |
+
+## Bao lâu nên lấy một lần?
+
+Nhiều người được hẹn mỗi 6 tháng. Khoảng cách thật sự nên tuỳ nguy cơ: người có bệnh nướu, [hút thuốc](/bai-viet/hut-thuoc-la-va-rang-su), [tiểu đường](/bai-viet/tieu-duong-lam-rang-su) hoặc có nhiều phục hình có thể cần dày hơn.
+
+{{white|Phôi Zolid HT+ White}}
+
+## Lấy cao xong thấy ê, răng thưa hơn?
+
+Ê vài ngày là chuyện hay gặp. Kẽ răng trông thưa hơn vì cao răng từng lấp chỗ đó, hoặc nướu hết sưng nên gọn lại. Lấy cao đúng cách không làm răng thưa ra.
+
+Hãy gọi lại phòng khám nếu bạn thấy cạnh sắc, viền răng sứ mẻ hoặc răng sứ lung lay sau khi lấy cao.
+
+## Tự cạo cao răng tại nhà được không?
+
+Không nên. Dụng cụ kim loại có thể làm xước sứ, rách nướu và đẩy vi khuẩn xuống sâu hơn. Mảng bám mềm thì bạn tự làm sạch được, còn cao răng đã cứng cần nha sĩ.
+
+## Giữ răng ít cao hơn
+
+- Chải kỹ mặt trong răng cửa dưới và mặt ngoài răng hàm trên, nơi cao răng hay đọng
+- [Làm sạch kẽ](/bai-viet/chi-nha-khoa-tam-nuoc-ban-chai-ke) mỗi tối
+- Thay bàn chải khoảng 3 tháng một lần, hoặc khi lông xoè
+
+## Sau khi lấy cao, nên hỏi gì?
+
+- Viền răng sứ có còn khít không?
+- Nướu có túi sâu hoặc chảy máu ở đâu?
+- Có vùng nào tôi hay bỏ sót khi chải răng?
+
+Buổi lấy cao cũng là dịp tốt để phát hiện sớm [sâu răng dưới răng sứ](/bai-viet/sau-rang-duoi-rang-su).
+
+## Nguồn tham khảo
+
+- [Tác động của máy siêu âm lên mão răng, Clin Oral Investig 2022](${pubmed(34820725)})
+- [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
+  {
+    slug: "sau-khi-boc-rang-su-nen-an-gi",
+    title: "Mới bọc răng sứ nên ăn gì, kiêng gì trong tuần đầu?",
+    excerpt: "Gợi ý món ăn theo từng giai đoạn: khi còn tê, khi đeo răng tạm và sau khi gắn răng sứ. Những món nên tránh, vì sao, và khi nào ăn uống lại bình thường.",
+    cover: "caseLunaris",
+    body: `
+Với răng sứ đã gắn vĩnh viễn, bạn thường ăn uống lại bình thường khá sớm. Giai đoạn cần kiêng nhiều nhất là khi còn **đeo răng tạm**, và vài giờ đầu khi thuốc tê chưa hết.
+
+## Theo từng giai đoạn
+
+| Thời điểm | Nên | Tránh |
+| Còn tê | Đợi hết tê, uống nước mát | Ăn nhai, đồ nóng |
+| Ngày đầu | Đồ mềm, ấm vừa | Đồ quá nóng, quá lạnh |
+| Khi đeo răng tạm | Nhai bên kia, cắt nhỏ | Đồ dính, dai, cứng |
+| Vài ngày sau khi gắn | Tăng dần độ cứng | Cắn thử vật cứng để kiểm tra |
+| Về lâu dài | Ăn đa dạng | Nhai đá, xương, mở nắp bằng răng |
+
+## Vì sao phải đợi hết tê?
+
+Khi còn tê, bạn không cảm nhận được nóng và đau. Rất dễ cắn vào môi, lưỡi hoặc bị bỏng. Thuốc tê thường hết sau vài giờ.
+
+## Món dễ ăn trong vài ngày đầu
+
+- Cháo, súp để ấm
+- Trứng, đậu phụ, cá mềm
+- Cơm mềm, bún, phở để bớt nóng
+- Chuối, bơ, đu đủ
+- Sữa chua không quá lạnh
+
+Ưu tiên món đủ đạm để bạn không bị mệt, nhất là khi vừa chữa nướu hoặc nhổ răng.
+
+## Món nên hạn chế khi đeo răng tạm
+
+- Kẹo dẻo, kẹo cao su, xôi, bánh dính
+- Bánh mì vỏ cứng, thịt dai, khô bò
+- Hạt cứng, đá viên, xương, sụn
+- Ngô, táo, ổi cắn nguyên quả: hãy cắt nhỏ
+
+Răng tạm gắn bằng xi măng yếu để tháo ra được, nên đồ dính dễ kéo bung. Xem [răng tạm dùng để làm gì](/bai-viet/rang-tam-khi-boc-rang-su).
+
+{{caseLunaris|Mão sứ răng cửa từ phôi Zolid Lunaris}}
+
+## Cà phê, trà, nước ngọt có làm ố răng sứ?
+
+Răng sứ đánh bóng tốt khó bám màu, nhưng **răng tạm bằng nhựa dễ ố hơn**. Răng thật bên cạnh cũng có thể ngả màu. Nên súc miệng bằng nước sau khi uống.
+
+Nước ngọt và đồ chua không làm sứ bị sâu, nhưng có thể làm hỏng răng thật ở viền mão. Hạn chế nhấp nhiều lần trong ngày.
+
+## Uống rượu bia được không?
+
+Nên tránh khi đang dùng thuốc giảm đau, kháng sinh hoặc vừa làm thủ thuật có chảy máu. Hãy hỏi bác sĩ về loại thuốc bạn dùng.
+
+## Ăn mà thấy cộm hoặc ê thì sao?
+
+- **Cộm, chạm trước các răng khác:** đi chỉnh khớp cắn, đừng chờ "quen dần".
+- **Ê nhẹ với nóng lạnh:** thường giảm dần, xem [ê buốt bao lâu thì hết](/bai-viet/rang-boc-su-bi-e-buot).
+- **Đau khi cắn không giảm:** cần khám lại.
+- **Thức ăn hay mắc một chỗ:** báo bác sĩ kiểm tra kẽ răng.
+
+## Bao lâu thì ăn uống bình thường?
+
+Nhiều người ăn thoải mái sau vài ngày kể từ khi gắn vĩnh viễn, nếu không cộm và không đau. Làm nhiều răng hoặc thay đổi khớp cắn có thể cần vài tuần để quen.
+
+## Thói quen nên bỏ hẳn
+
+- Cắn bút, móng tay, chỉ may
+- Dùng răng xé túi, mở nắp chai
+- Nhai đá
+
+Những thói quen này gây mẻ cả răng sứ lẫn răng thật. Nếu lỡ bị mẻ, đọc [cách xử lý](/bai-viet/rang-su-bi-vo-me-roi-ra).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "rang-tam-khi-boc-rang-su",
+    title: "Răng tạm khi bọc răng sứ: để làm gì, đeo bao lâu?",
+    excerpt: "Răng tạm bảo vệ cùi răng, giữ chỗ và giúp thử hình dáng trước khi có răng sứ. Cách chăm sóc, phải làm gì khi răng tạm rơi và đeo quá lâu có sao không.",
+    cover: "caseFx",
+    body: `
+Răng tạm là chiếc răng bằng nhựa gắn lên cùi răng trong thời gian chờ răng sứ. Nó không chỉ để đỡ xấu. **Răng tạm bảo vệ răng đã mài và giữ mọi thứ đúng vị trí**, để răng sứ gắn vào vừa khít.
+
+## Răng tạm làm được những gì?
+
+- Che ngà răng, giảm ê buốt
+- Giữ răng bên cạnh và răng đối diện không di chuyển
+- Giữ dáng nướu quanh răng
+- Giúp bạn ăn nói, giao tiếp bình thường
+- Cho bạn **thử hình dáng, chiều dài** trước khi làm răng sứ
+
+Vai trò cuối cùng rất quan trọng khi làm nhiều răng cửa hoặc [toàn hàm](/bai-viet/phuc-hinh-rang-su-toan-ham).
+
+## Đeo bao lâu?
+
+| Trường hợp | Thời gian thường gặp |
+| Một răng đơn giản | Vài ngày đến khoảng hai tuần |
+| Chờ nướu lành hoặc chữa tuỷ | Vài tuần |
+| Thử khớp cắn, toàn hàm | Có thể vài tháng, dùng loại bền hơn |
+
+Răng tạm dài ngày thường được làm bằng máy phay hoặc in 3D. Một [tổng quan năm 2022](${pubmed(35808735)}) cho thấy vật liệu in 3D có độ bền cơ học tốt hơn trong các thử nghiệm, nhưng một số tính chất khác kém hơn vật liệu phay và vật liệu thông thường.
+
+## Đeo quá lâu có sao không?
+
+Có thể có vấn đề. Xi măng tạm mòn dần, nước bọt và vi khuẩn lọt vào làm răng ê hoặc sâu. Răng tạm cũng dễ nứt và ố màu. Nếu bạn phải hoãn hẹn, hãy báo phòng khám để kiểm tra và gắn lại.
+
+{{caseFx|Mão sứ từ phôi Zolid FX Multilayer}}
+
+## Chăm sóc răng tạm
+
+- Nhai bên còn lại, tránh đồ dính và cứng, xem [nên ăn gì](/bai-viet/sau-khi-boc-rang-su-nen-an-gi)
+- Vẫn chải răng nhẹ nhàng, đừng bỏ qua vì sợ rơi
+- Dùng chỉ nha khoa và **rút ra theo chiều ngang**
+- Hạn chế cà phê, trà đậm, nghệ vì nhựa dễ ố
+
+Nướu sạch và khoẻ vào ngày gắn răng giúp bước gắn thuận lợi hơn.
+
+## Răng tạm rơi ra thì làm sao?
+
+- Giữ lại răng, rửa sạch
+- Gọi phòng khám để hẹn gắn lại sớm
+- Tránh nhai và tránh đồ nóng lạnh ở bên đó
+- Không dùng keo dán gia dụng
+- Không đeo răng lỏng khi ngủ
+
+Đừng để cùi răng trần nhiều ngày. Răng có thể dịch chuyển nhẹ và răng sứ làm xong **không còn vừa**.
+
+## Răng tạm không đẹp có đáng lo?
+
+Màu và độ bóng của răng tạm không phản ánh răng sứ cuối cùng. Nhưng hãy góp ý về chiều dài, độ dày, cách phát âm. Nói rõ điều bạn thích và chưa thích để labo điều chỉnh. Chụp ảnh khi cười và khi nói chuyện cũng rất hữu ích.
+
+## Khi nào cần gọi bác sĩ?
+
+- Đau nhói tăng dần hoặc đau về đêm
+- Cắn thấy cộm
+- Nướu sưng, chảy máu nhiều
+- Răng tạm nứt hoặc có cạnh sắc
+
+## Có thể không đeo răng tạm không?
+
+Trong vài trường hợp như dán sứ mài rất ít hoặc làm răng trong ngày, bác sĩ có thể không cần răng tạm. Với mão thông thường, đeo răng tạm gần như luôn được khuyên. Xem đầy đủ [quy trình bọc răng sứ](/bai-viet/quy-trinh-boc-rang-su).
+
+## Nguồn tham khảo
+
+- [Vật liệu làm răng tạm in 3D và phay, Polymers 2022](${pubmed(35808735)})
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "nho-rang-bao-lau-thi-lam-cau-rang-su",
+    title: "Nhổ răng bao lâu thì làm cầu răng sứ hoặc implant?",
+    excerpt: "Sau nhổ răng, nướu và xương cần thời gian ổn định trước khi làm cầu răng sứ. Mốc thời gian thường gặp, ghép xương ổ răng và răng tạm trong lúc chờ.",
+    cover: "caseBion",
+    body: `
+Với cầu răng sứ, bác sĩ thường chờ **khoảng vài tuần đến vài tháng** để nướu và xương ổn định hình dáng. Với implant, thời gian chờ tuỳ kế hoạch: có ca đặt ngay, có ca phải chờ nhiều tháng. Trong lúc đó bạn thường vẫn có răng tạm để dùng.
+
+## Vì sao phải chờ?
+
+Sau nhổ răng, ổ răng lành dần và **xương tiêu bớt**, nhất là ở mặt ngoài. Nướu cũng thay đổi theo. Nếu gắn cầu răng vĩnh viễn quá sớm, sau này có thể hở khe dưới răng giả, vừa khó làm sạch vừa kém đẹp ở răng cửa.
+
+## Mốc thời gian thường gặp
+
+| Thời điểm | Điều diễn ra |
+| Tuần đầu | Cục máu đông bảo vệ ổ răng, nướu bắt đầu khép |
+| 2 đến 6 tuần | Nướu lành bề mặt |
+| 2 đến 3 tháng | Hình dáng nướu, xương ổn định hơn |
+| Khoảng 6 tháng | Xương trưởng thành hơn |
+
+Đây là mốc tham khảo. Nhổ khó, nhiễm trùng, [hút thuốc](/bai-viet/hut-thuoc-la-va-rang-su) hoặc [tiểu đường](/bai-viet/tieu-duong-lam-rang-su) có thể làm chậm hơn.
+
+## Ghép xương ổ răng là gì?
+
+Bác sĩ đặt vật liệu ghép vào ổ răng ngay sau khi nhổ để **giảm tiêu xương**. Một [tổng quan Cochrane năm 2021](${pubmed(33899930)}) cho biết cách này có thể giảm thay đổi chiều cao và chiều rộng xương sau 6 tháng, nhưng bằng chứng còn rất không chắc chắn. Chưa thấy vật liệu ghép nào tốt hơn hẳn.
+
+Không phải ai cũng cần ghép. Hãy hỏi về việc này **trước khi nhổ răng**, vì sau đó sẽ khó hơn.
+
+{{caseBion|Phục hình răng sứ từ phôi Zolid Bion}}
+
+## Trong lúc chờ thì dùng răng gì?
+
+- Hàm tạm tháo lắp
+- Cầu răng tạm bằng nhựa, nếu răng bên cạnh đã được mài làm trụ
+- [Cầu răng dán](/bai-viet/cau-rang-dan-maryland) tạm ở vùng răng cửa
+- Không cần răng tạm, nếu là răng hàm trong và bạn thấy ổn
+
+## Để trống lâu quá có sao không?
+
+Răng bên cạnh có thể nghiêng vào khoảng trống, răng đối diện có thể trồi ra. Xương tiếp tục tiêu dần. Khi đó làm răng sẽ khó và tốn hơn. Nếu chưa thể làm ngay, hãy hỏi về **hàm giữ khoảng**.
+
+## Chăm sóc sau nhổ răng
+
+- Cắn chặt gạc theo hướng dẫn
+- Không súc mạnh, không dùng ống hút trong ngày đầu
+- Không hút thuốc
+- Ăn mềm, nhai bên kia
+- Dùng thuốc đúng đơn
+
+Đi khám ngay nếu chảy máu không cầm, sốt, sưng tăng hoặc **đau dữ dội sau 2 đến 4 ngày**, vì có thể là viêm ổ răng.
+
+## Đã nhổ răng nhiều năm thì sao?
+
+Vẫn làm được. Bác sĩ sẽ kiểm tra xương, các răng đã nghiêng và khớp cắn. Có thể cần chỉnh nha hoặc ghép xương trước. So sánh các hướng ở bài [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Có phải răng nào mất cũng cần làm lại?
+
+Không. Răng khôn thường không cần thay. Răng hàm cuối cùng đôi khi cũng có thể để trống nếu ăn nhai tốt và răng đối diện ổn định. Hãy hỏi bác sĩ điều gì xảy ra nếu bạn không làm gì.
+
+## Nguồn tham khảo
+
+- [Bảo tồn xương ổ răng sau nhổ, Cochrane 2021](${pubmed(33899930)})
+- [Cleveland Clinic, Dental Implants](${IMPLANTS})
+`,
+  },
+  {
+    slug: "noi-ngong-sau-khi-lam-rang-su",
+    title: "Nói ngọng, vướng miệng sau khi làm răng sứ: bao lâu quen?",
+    excerpt: "Răng cửa mới có thể làm âm s, x, ph, v nghe khác trong thời gian đầu. Vì sao, cách tập để nhanh quen và khi nào cần quay lại chỉnh hình dáng răng.",
+    cover: "caseLunaris",
+    body: `
+Nói hơi khác sau khi làm răng cửa là chuyện hay gặp. Lưỡi và môi cần thời gian làm quen với hình dáng mới. Phần lớn người thấy **dễ chịu hơn sau vài ngày đến vài tuần**. Nếu không cải thiện, răng có thể cần được chỉnh.
+
+## Vì sao răng ảnh hưởng đến giọng nói?
+
+Nhiều âm được tạo ra khi hơi đi qua khe hẹp giữa lưỡi, môi và răng cửa. Một [nghiên cứu trên âm /s/](${pubmed(12066488)}) cho thấy thay đổi độ nghiêng của răng cửa trên làm âm này biến đổi ngay lập tức. Các tác giả cũng cho rằng phản xạ của cơ đóng vai trò lớn, vì vậy việc tập nói giúp ích.
+
+## Âm nào dễ bị ảnh hưởng?
+
+| Âm | Liên quan đến |
+| s, x | Khe giữa lưỡi và răng cửa |
+| ph, v | Môi dưới chạm rìa răng cửa trên |
+| th, t, đ | Lưỡi chạm mặt sau răng cửa |
+
+Răng dài hơn, dày hơn ở mặt trong hoặc đóng kín khe thưa đều có thể làm các âm này khác đi.
+
+## Tập thế nào cho nhanh quen?
+
+- Đọc to một trang sách mỗi ngày, chậm và rõ
+- Lặp lại các từ khó: "xe sáu", "phở", "vui vẻ", "thứ tư"
+- Ghi âm ngày đầu, một tuần sau nghe lại để so sánh
+- Uống từng ngụm nước nếu miệng tiết nhiều nước bọt
+- Trò chuyện bình thường, đừng cố nói ít đi
+
+{{caseLunaris|Phục hình răng cửa từ phôi Zolid Lunaris}}
+
+## Khi nào nên quay lại chỉnh?
+
+- Sau 2 đến 4 tuần tập mà âm vẫn rít hoặc ngọng rõ
+- Môi dưới bị cấn khi nói ph, v
+- Lưỡi bị xước, đau ở một điểm
+- Răng trên và dưới va vào nhau khi nói
+- Hàm mỏi, khó chịu khi ngậm miệng
+
+Bác sĩ có thể mài mỏng mặt trong hoặc rút ngắn rìa cắn một chút, rồi đánh bóng lại. Trường hợp lệch nhiều, có thể phải làm lại.
+
+## Cách tránh từ đầu: thử bằng răng tạm
+
+[Răng tạm](/bai-viet/rang-tam-khi-boc-rang-su) là dịp tốt nhất để kiểm tra giọng nói. Khi đeo răng tạm, hãy:
+
+- Đọc to trước mặt bác sĩ
+- Gọi điện cho người thân, hỏi họ nghe có khác không
+- Ghi lại các từ khó nói
+- Báo lại **trước khi** labo làm răng sứ hoàn thiện
+
+Người làm nghề nói nhiều như giáo viên, ca sĩ, người dẫn chương trình nên báo nghề nghiệp ngay từ đầu. Tránh gắn răng ngay trước một sự kiện quan trọng.
+
+## Vướng miệng nhưng nói vẫn bình thường?
+
+Cảm giác "miệng đầy" thường giảm dần. Nếu răng sứ dày hơn hẳn răng cũ hoặc nướu sưng quanh viền, hãy kiểm tra lại. Răng quá dày ở sát nướu vừa vướng vừa khó làm sạch.
+
+## Nước bọt nhiều hơn có sao không?
+
+Miệng có thể tiết nhiều nước bọt hơn trong vài ngày vì coi răng mới là vật lạ. Đây là phản xạ bình thường và thường tự hết.
+
+## Nguồn tham khảo
+
+- [Độ nghiêng răng cửa trên và âm /s/, Int J Prosthodont 2002](${pubmed(12066488)})
+`,
+  },
+  {
+    slug: "ham-thao-lap-cau-rang-su-implant",
+    title: "Mất nhiều răng: hàm tháo lắp, cầu răng sứ hay implant?",
+    excerpt: "So sánh ba cách thay nhiều răng mất về cảm giác nhai, phẫu thuật, vệ sinh, chi phí và bảo trì. Gợi ý chọn theo sức khoẻ, xương hàm và ngân sách.",
+    cover: "hero",
+    body: `
+Khi mất nhiều răng, có ba hướng chính. **Hàm tháo lắp** ít xâm lấn và tiết kiệm nhất lúc đầu. **Cầu răng sứ** cố định nhưng cần răng trụ khoẻ. **Implant** cho cảm giác gần răng thật hơn, đổi lại phải phẫu thuật và chi phí ban đầu cao.
+
+## So sánh ba cách
+
+| Tiêu chí | Hàm tháo lắp | Cầu răng sứ | Implant |
+| Phẫu thuật | Không | Không | Có |
+| Mài răng thật | Ít | Nhiều ở răng trụ | Không |
+| Cố định | Không | Có | Có, hoặc hàm phủ tháo ra được |
+| Khi mất nhiều răng | Dùng được | Cần đủ răng trụ | Dùng được nếu đủ xương |
+| Chi phí ban đầu | Thấp nhất | Trung bình | Cao nhất |
+
+## Hàm tháo lắp phù hợp với ai?
+
+- Mất nhiều răng rải rác hoặc mất hết răng
+- Không muốn hoặc không thể phẫu thuật
+- Ngân sách hạn chế
+- Cần răng dùng trong lúc chờ điều trị khác
+
+Nhược điểm là có thể lỏng, vướng và phải tháo ra vệ sinh hằng ngày. Xương hàm thay đổi dần nên hàm cần được đệm hoặc làm lại theo thời gian.
+
+## Cầu răng sứ phù hợp với ai?
+
+- Mất một đến vài răng liền nhau
+- Răng hai bên khoẻ, hoặc vốn đã cần bọc
+- Muốn răng cố định mà không phẫu thuật
+
+Nhịp càng dài, răng trụ càng chịu lực lớn. Dòng phôi cũng phải được chỉ định cho cầu dài, xem [các dòng Ceramill Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Implant phù hợp với ai?
+
+- Xương hàm đủ, hoặc có thể ghép
+- Bệnh nền được kiểm soát
+- Có thể theo lịch điều trị nhiều tháng
+- Vệ sinh răng tốt, tái khám đều
+
+Mất hết răng không có nghĩa là cần một trụ cho mỗi răng. Vài trụ có thể đỡ cả hàm cố định hoặc hàm phủ.
+
+{{hero|Phôi Zolid Lunaris trong máy phay}}
+
+## Nghiên cứu nói gì về chi phí?
+
+Một [tổng quan năm 2013](${pubmed(23527335)}) cho thấy:
+
+- Thay **một răng**: implant có hiệu quả chi phí tốt so với cầu ba đơn vị.
+- Thay **nhiều răng**: implant có chi phí ban đầu cao hơn, nhưng cải thiện chất lượng sống liên quan đến răng miệng tốt hơn.
+
+Giá và điều kiện ở mỗi nước khác nhau, nên hãy tính theo báo giá thực tế của bạn.
+
+## Cố định hay tháo ra được?
+
+Cố định không phải lúc nào cũng hơn. Theo một [báo cáo đồng thuận năm 2018](${pubmed(30328187)}), người dùng đánh giá **hàm tháo ra được dễ giữ vệ sinh hơn** so với hàm cố định. Với người lớn tuổi hoặc khó cử động tay, đây là điểm rất đáng cân nhắc.
+
+## Có thể kết hợp không?
+
+Có. Ví dụ cầu răng sứ ở vùng răng cửa và hàm khung ở răng hàm, hoặc dùng hai trụ implant để giữ chặt hàm tháo lắp dưới. Bạn cũng có thể làm từng giai đoạn theo ngân sách.
+
+## Chăm sóc từng loại
+
+- **Hàm tháo lắp:** tháo ra chải rửa hằng ngày, thường bỏ ra khi ngủ, ngâm nước.
+- **Cầu răng:** làm sạch dưới nhịp cầu mỗi ngày.
+- **Implant:** làm sạch quanh trụ, khám định kỳ, xem [răng sứ trên implant](/bai-viet/rang-su-tren-implant).
+
+## Câu hỏi để chốt lựa chọn
+
+- Răng nào còn giữ được lâu?
+- Mỗi cách cần bảo trì gì sau 5 và 10 năm?
+- Nếu một phần bị hỏng thì sửa thế nào?
+- Tôi có thể bắt đầu bằng cách đơn giản rồi nâng cấp sau không?
+
+Chỉ mất một răng? Đọc [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Nguồn tham khảo
+
+- [Hiệu quả chi phí của implant, Int J Oral Maxillofac Implants 2013](${pubmed(23527335)})
+- [Đánh giá của bệnh nhân về implant, Clin Oral Implants Res 2018](${pubmed(30328187)})
+- [Cleveland Clinic, Dental Implants](${IMPLANTS})
 `,
   },
 ];
