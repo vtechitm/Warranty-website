@@ -28,6 +28,8 @@ const NIDCR_DIABETES = "https://www.nidcr.nih.gov/health-info/diabetes";
 const ADA_PREGNANCY = "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy";
 const ADA_WHITENING = "https://www.ada.org/resources/ada-library/oral-health-topics/whitening";
 const MRI = "https://www.radiologyinfo.org/en/info/safety-mr";
+/** One product page per blank, e.g. `${ZOLID}zolid-bion/`. */
+const ZOLID = "https://www.amanngirrbach.com/en-gb/material/zirconia/";
 const pubmed = (id: number) => `https://pubmed.ncbi.nlm.nih.gov/${id}/`;
 
 export const CERAMILL_ARTICLES: CeramillArticle[] = [
@@ -427,13 +429,13 @@ Khi phòng khám báo giá "răng sứ Ceramill", hãy hỏi thêm: **dòng Zoli
 ## Bảng so sánh các dòng Ceramill Zolid
 
 | Dòng phôi | Độ bền uốn | Độ trong mờ | Màu | Cầu răng |
-| Zolid Lunaris | 1.000 MPa | 46% | 16 màu VITA, BL0 đến BL4 | Cầu dài |
-| Zolid Bion | 1.100 MPa | 45 đến 49% | 16 màu VITA, BL0 đến BL4 | Cầu dài |
-| Zolid FX Multilayer | 700 MPa | 49% | 16 màu VITA, màu tẩy trắng | Đến 3 đơn vị |
-| Zolid HT+ Preshades | 1.000 MPa | 45% | 16 màu VITA, màu tẩy trắng | Cầu dài |
-| Zolid HT+ White | 1.100 MPa | 45% | Trắng, nhuộm theo ca | Cầu dài |
-| Zolid DRS | 1.100 MPa | 45% | 16 màu VITA, BL1 và BL3 | Đến 3 đơn vị |
-| Zolid ZI | 1.200 MPa | 35% | Trắng, nhuộm theo ca | Cầu dài |
+| [Zolid Lunaris](/bai-viet/rang-su-zolid-lunaris) | 1.000 MPa | 46% | 16 màu VITA, BL0 đến BL4 | Cầu dài |
+| [Zolid Bion](/bai-viet/rang-su-zolid-bion) | 1.100 MPa | 45 đến 49% | 16 màu VITA, BL0 đến BL4 | Cầu dài |
+| [Zolid FX Multilayer](/bai-viet/rang-su-zolid-fx-multilayer) | 700 MPa | 49% | 16 màu VITA, màu tẩy trắng | Đến 3 đơn vị |
+| [Zolid HT+ Preshades](/bai-viet/rang-su-zolid-ht-preshades-va-white) | 1.000 MPa | 45% | 16 màu VITA, màu tẩy trắng | Cầu dài |
+| [Zolid HT+ White](/bai-viet/rang-su-zolid-ht-preshades-va-white) | 1.100 MPa | 45% | Trắng, nhuộm theo ca | Cầu dài |
+| [Zolid DRS](/bai-viet/rang-su-zolid-drs) | 1.100 MPa | 45% | 16 màu VITA, BL1 và BL3 | Đến 3 đơn vị |
+| [Zolid ZI](/bai-viet/rang-su-zolid-zi) | 1.200 MPa | 35% | Trắng, nhuộm theo ca | Cầu dài |
 
 Số liệu do [Amann Girrbach công bố](${MAKER}), độ bền đo bằng phép uốn ba điểm theo ISO 6872.
 
@@ -3497,6 +3499,414 @@ Chỉ mất một răng? Đọc [cầu răng sứ hay implant](/bai-viet/cau-ran
 - [Hiệu quả chi phí của implant, Int J Oral Maxillofac Implants 2013](${pubmed(23527335)})
 - [Đánh giá của bệnh nhân về implant, Clin Oral Implants Res 2018](${pubmed(30328187)})
 - [Cleveland Clinic, Dental Implants](${IMPLANTS})
+`,
+  },
+  {
+    slug: "rang-su-zolid-zi",
+    title: "Răng sứ Zolid ZI: dòng bền nhất, che màu cùi răng sẫm",
+    excerpt: "Zolid ZI có độ bền 1.200 MPa và độ trong 35%, dùng che cùi răng sẫm hoặc trụ kim loại, làm sườn cầu dài. Khi nào nên chọn và khi nào nên chọn dòng khác.",
+    cover: "zi",
+    body: `
+**Zolid ZI** là dòng bền nhất và ít trong nhất trong họ Ceramill Zolid. Nghe "ít trong" có vẻ là nhược điểm, nhưng với răng đã đổi màu hoặc có trụ kim loại bên dưới, đó lại là điều bạn cần.
+
+## Thông số do hãng công bố
+
+| Thông số | Zolid ZI |
+| Loại vật liệu | Zirconia 3Y, phôi trắng |
+| Độ bền uốn | 1.200 MPa |
+| Độ trong mờ | 35% |
+| Màu | Trắng, nhuộm theo 16 màu VITA |
+| Phù hợp | Sườn cầu dài, phục hình cần độ bền cao |
+
+Nguồn: [trang sản phẩm của Amann Girrbach](${ZOLID}zolid-zi/).
+
+## Vì sao độ trong thấp lại có ích?
+
+Sứ trong cho ánh sáng đi qua. Nếu bên dưới là cùi răng xám, chốt hoặc trụ kim loại, ánh sáng mang theo màu tối đó ra ngoài. Răng sứ sẽ trông xỉn. ZI chặn bớt ánh sáng nên **giấu được màu nền**. Hãng mô tả dòng này phù hợp để phục hồi trên trụ đổi màu và cấu trúc kim loại.
+
+## Khi nào ZI thường được cân nhắc?
+
+- [Răng đã lấy tuỷ](/bai-viet/boc-rang-su-cho-rang-da-lay-tuy) và ngả màu xám, nâu
+- [Răng nhiễm tetracycline](/bai-viet/rang-nhiem-tetracycline-fluor-co-nen-boc-su) sẫm
+- Có chốt hoặc trụ kim loại bên dưới
+- Làm sườn cho cầu răng dài
+
+## Khi nào nên chọn dòng khác?
+
+- Răng cửa có cùi sáng màu: dòng trong hơn sẽ tự nhiên hơn
+- Một răng cửa đứng cạnh răng thật rất trong
+- Bạn muốn răng nguyên khối có chuyển màu sẵn: xem [Zolid Bion](/bai-viet/rang-su-zolid-bion) hoặc [Zolid Lunaris](/bai-viet/rang-su-zolid-lunaris)
+
+{{zi|Phôi Zolid ZI}}
+
+## Vậy răng ZI có bị đục không?
+
+Nếu dùng nguyên khối ở răng cửa, răng có thể trông đặc hơn răng thật. Vì vậy ZI hay được dùng làm **lớp sườn bên trong**, rồi kỹ thuật viên đắp sứ bên ngoài để có độ trong. Lớp sứ đắp đẹp nhưng có thể mẻ. Một [phân tích gộp năm 2023](${pubmed(37626273)}) cho thấy zirconia đắp sứ bị mẻ nhiều hơn loại nguyên khối.
+
+Ở răng hàm phía trong, nơi ít lộ, răng nguyên khối thường là lựa chọn đơn giản và chắc hơn.
+
+## 1.200 MPa có nghĩa là không thể vỡ?
+
+Không. Đó là số đo trên mẫu thử trong phòng thí nghiệm. Răng trong miệng còn phụ thuộc độ dày, khớp cắn và lực nhai. Nếu bạn [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong), vẫn cần máng bảo vệ.
+
+## Câu nên hỏi bác sĩ
+
+- Màu cùi răng của tôi có cần che không?
+- ZI được dùng làm sườn hay nguyên khối?
+- Nếu đắp sứ, phần nào có nguy cơ mẻ?
+- Có thể làm sáng cùi răng trước để dùng dòng trong hơn không?
+
+So sánh với các dòng còn lại ở [bảng 7 dòng Ceramill Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid ZI](${ZOLID}zolid-zi/)
+- [Zirconia nguyên khối và đắp sứ, Clin Oral Investig 2023](${pubmed(37626273)})
+`,
+  },
+  {
+    slug: "rang-su-zolid-drs",
+    title: "Răng sứ Zolid DRS: làm răng sứ trong ngày có tốt không?",
+    excerpt: "Zolid DRS nung khoảng 20 phút, bền 1.100 MPa, cho mão và cầu răng ngắn trong một buổi hẹn. Điều kiện để làm trong ngày và trường hợp không nên vội.",
+    cover: "drs",
+    body: `
+**Zolid DRS** là phôi Ceramill dành cho quy trình làm nhanh. Theo hãng, mão và cầu răng ngắn có thể hoàn tất **trong một buổi hẹn**, nếu nơi làm có đủ thiết bị. Nhanh là lợi thế, nhưng không phải ca nào cũng hợp.
+
+## Thông số do hãng công bố
+
+| Thông số | Zolid DRS |
+| Loại vật liệu | Zirconia 4Y nhiều lớp |
+| Độ bền uốn | 1.100 MPa |
+| Độ trong mờ | 45% |
+| Màu | 16 màu VITA, BL1 và BL3 |
+| Thời gian nung | Khoảng 20 phút trong lò tương thích |
+| Chỉ định | Mão, cầu răng đến 3 đơn vị |
+
+Nguồn: [trang sản phẩm](${ZOLID}zolid-drs/) và [danh mục của Amann Girrbach](${MAKER}).
+
+## Nhanh hơn ở bước nào?
+
+Zirconia thông thường cần chu trình nung dài. DRS được làm cho lò nung nhanh, nên bước này rút xuống khoảng 20 phút. Phôi cũng có sẵn màu và nhiều lớp, giúp giảm công đoạn nhuộm.
+
+Những bước **không** nhanh hơn là khám, chữa nướu, thử răng và chỉnh khớp cắn. Đây lại là các bước quyết định răng dùng thoải mái hay không.
+
+## Một buổi hẹn diễn ra thế nào?
+
+- Khám, gây tê, mài răng
+- [Quét răng kỹ thuật số](/bai-viet/lay-dau-rang-ky-thuat-so)
+- Thiết kế và phay
+- Nung, hoàn thiện bề mặt
+- Thử, chỉnh khớp cắn và gắn
+
+Bạn sẽ ở phòng khám nhiều giờ. Nên ăn trước, mang theo việc để làm và không hẹn gấp sau đó.
+
+{{drs|Phôi Zolid DRS dạng khối}}
+
+## Ai phù hợp?
+
+- Một răng hoặc cầu ngắn
+- Răng và nướu đang khoẻ
+- Ở xa, khó đi lại nhiều lần
+- Không muốn đeo [răng tạm](/bai-viet/rang-tam-khi-boc-rang-su)
+
+## Ai không nên vội?
+
+- Nướu đang viêm, chảy máu
+- Răng cần chữa tuỷ hoặc đang đau
+- Răng cửa cần màu thật khớp với răng bên cạnh
+- Cầu dài hoặc [phục hình toàn hàm](/bai-viet/phuc-hinh-rang-su-toan-ham)
+- Bạn muốn thử hình dáng, phát âm vài ngày trước khi quyết định
+
+## Nung nhanh có làm răng yếu đi không?
+
+Hãng công bố độ bền 1.100 MPa cho dòng này. Điều cần thiết là labo dùng **đúng lò và đúng chương trình nung** của hãng. Nung nhanh một loại phôi không được thiết kế cho việc đó là chuyện khác, và không nên làm.
+
+## Hỏi gì trước khi đặt hẹn?
+
+- Phòng khám có máy quét, máy phay và lò nung tại chỗ, hay gửi ra labo?
+- Nếu răng làm xong chưa ưng thì xử lý thế nào?
+- Tôi có phim và lần khám trước để biết răng này phù hợp không?
+- Tôi có được nhận [thẻ và mã tra cứu](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang) không?
+
+Không cần gấp? Xem thêm [các dòng Zolid khác](/bai-viet/cac-dong-rang-su-ceramill-zolid) để có nhiều lựa chọn hơn.
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid DRS](${ZOLID}zolid-drs/)
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "rang-su-zolid-ht-preshades-va-white",
+    title: "Zolid HT+ Preshades và HT+ White: khác nhau thế nào?",
+    excerpt: "Hai phôi Zolid HT+ có cùng độ trong 45% nhưng khác cách lên màu. So sánh Preshades nhuộm sẵn và White nhuộm tay, độ bền, ưu nhược điểm và cách chọn.",
+    cover: "preshades",
+    body: `
+Hai dòng này cùng là zirconia 4Y, cùng độ trong 45% và đều được hãng chỉ định cho cầu dài. Khác biệt chính nằm ở **màu**: Preshades có màu sẵn từ nhà máy, White là phôi trắng để kỹ thuật viên nhuộm riêng.
+
+## So sánh nhanh
+
+| Thông số | HT+ Preshades | HT+ White |
+| Độ bền uốn | 1.000 MPa | 1.100 MPa |
+| Độ trong mờ | 45% | 45% |
+| Màu | 16 màu VITA và nhóm trắng sáng, có sẵn | Trắng, nhuộm theo 16 màu VITA |
+| Điểm mạnh | Màu đồng đều, ít phụ thuộc tay nghề nhuộm | Cá nhân hoá, tái tạo chi tiết riêng |
+| Cầu dài | Có | Có |
+
+Nguồn: trang [HT+ Preshades](${ZOLID}zolid-ht-preshades/) và [HT+ White](${ZOLID}zolid-ht-white/) của Amann Girrbach.
+
+## Khi nào Preshades hợp lý?
+
+- Răng hàm, nơi cần màu đúng tông và bền
+- Làm nhiều răng, muốn màu **giống nhau giữa các răng**
+- Có thể sau này phải làm thêm hoặc thay một răng: mã màu có sẵn giúp dễ làm lại gần với răng cũ
+
+## Khi nào White hợp lý?
+
+- Răng thật bên cạnh có đặc điểm riêng: vệt trắng, cổ răng đậm, rìa cắn trong
+- Màu nằm giữa hai mã VITA
+- Cầu dài cần cả độ bền lẫn màu riêng cho từng răng
+
+Hãng lưu ý White có viền phay ổn định, cho phép làm viền mảnh, và phù hợp với cầu dài.
+
+{{white|Phôi Zolid HT+ White}}
+
+## White phụ thuộc vào ai làm
+
+Phôi trắng được nhuộm bằng dung dịch màu trước khi nung. Kết quả tuỳ tay nghề kỹ thuật viên và thông tin họ nhận được. Muốn đẹp, hãy đề nghị phòng khám gửi labo:
+
+- Ảnh răng cạnh thanh so màu
+- Ảnh cười tự nhiên dưới ánh sáng ban ngày
+- Màu cùi răng sau khi mài
+- Ghi chú những chi tiết bạn muốn giữ hoặc bỏ
+
+Xem [cách đọc bảng màu VITA](/bai-viet/bang-mau-rang-su-vita) để trao đổi dễ hơn.
+
+{{preshades|Phôi Zolid HT+ Preshades}}
+
+## Chênh nhau 100 MPa có đáng lo không?
+
+Với răng đơn và cầu thông thường, cả hai đều ở mức cao. Danh mục của hãng nêu phục hình trên bốn đơn vị cần vật liệu có độ bền **ít nhất 800 MPa**, và cả hai đều vượt mức này. Khớp cắn, độ dày và thiết kế thường quan trọng hơn khoảng chênh đó.
+
+## So với các dòng nhiều lớp
+
+HT+ không có độ trong tăng dần về phía rìa cắn như [Zolid Bion](/bai-viet/rang-su-zolid-bion). Với răng cửa cần chuyển màu tự nhiên mà không nhuộm nhiều, dòng nhiều lớp có thể tiện hơn. Với răng hàm, HT+ thường đã đủ đẹp.
+
+## Câu nên hỏi
+
+- Răng này dùng Preshades hay White, vì sao?
+- Nếu là White, ai nhuộm và tôi có được xem ảnh ca tương tự không?
+- Mã màu của tôi có được ghi vào phiếu không?
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid HT+ Preshades](${ZOLID}zolid-ht-preshades/)
+- [Amann Girrbach, Zolid HT+ White](${ZOLID}zolid-ht-white/)
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "rang-su-zolid-fx-multilayer",
+    title: "Răng sứ Zolid FX Multilayer: độ trong cao cho răng cửa",
+    excerpt: "Zolid FX Multilayer là zirconia 5Y trong 49%, chuyển màu và độ trong sẵn trong phôi. Hợp với răng cửa và cầu đến 3 đơn vị. Ưu điểm và giới hạn cần biết.",
+    cover: "fx",
+    body: `
+**Zolid FX Multilayer** được tạo ra cho vùng răng cửa. Phôi có độ trong cao nhất của họ Zolid, 49%, và chuyển màu dần từ cổ răng đến rìa cắn. Đổi lại, đây là dòng có độ bền thấp nhất trong họ, nên **vị trí sử dụng** rất quan trọng.
+
+## Thông số do hãng công bố
+
+| Thông số | Zolid FX Multilayer |
+| Loại vật liệu | Zirconia 5Y nhiều lớp |
+| Độ bền uốn | 700 MPa |
+| Độ trong mờ | 49% |
+| Màu | 16 màu VITA và nhóm trắng sáng |
+| Chỉ định | Mão, cầu răng đến 3 đơn vị |
+
+Nguồn: [trang sản phẩm](${ZOLID}zolid-fx-multilayer/) và [danh mục của Amann Girrbach](${MAKER}).
+
+## Vì sao FX trông giống men răng?
+
+Răng thật không có một màu phẳng. Cổ răng ấm và đặc hơn, rìa cắn trong hơn. FX có sẵn sự chuyển tiếp mềm giữa vùng men, ngà và cổ răng ngay trong phôi. Kỹ thuật viên đặt răng vào đúng độ cao của phôi để lấy vùng màu cần.
+
+Theo hãng, mỗi phôi cho phép lấy **hai tông màu** tuỳ cách đặt răng.
+
+## Khi nào nên cân nhắc FX?
+
+- Một đến vài răng cửa đơn lẻ
+- Cùi răng còn sáng màu
+- Khớp cắn bình thường, không nghiến mạnh
+- Bạn ưu tiên vẻ trong tự nhiên
+
+{{fx|Phôi Zolid FX Multilayer}}
+
+## Khi nào nên chọn dòng khác?
+
+| Tình huống | Nên hỏi về |
+| Cùi răng sẫm, có chốt kim loại | [Zolid ZI](/bai-viet/rang-su-zolid-zi) hoặc xử lý màu cùi trước |
+| Cầu dài hơn 3 đơn vị | [Zolid Bion](/bai-viet/rang-su-zolid-bion) hoặc HT+ |
+| Răng hàm chịu lực lớn | HT+, Bion |
+| [Nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong) nặng | Dòng bền hơn, kèm máng bảo vệ |
+
+## 700 MPa có đủ bền không?
+
+Với răng cửa đơn lẻ và cầu ngắn đúng chỉ định thì có. Một [tổng quan năm 2026](${pubmed(40738693)}) về zirconia 5Y nói chung cũng ủng hộ dùng cho cầu 3 đơn vị ở vùng răng cửa. Vấn đề chỉ phát sinh khi dùng ngoài chỉ định, chẳng hạn làm cầu dài.
+
+## Càng trong có phải càng đẹp?
+
+Không hẳn. Nếu răng thật của bạn khá đục hoặc cùi răng tối màu, sứ quá trong sẽ trông **xám** khi đứng cạnh. Hãy thử răng trước khi gắn và xem dưới ánh sáng ban ngày.
+
+Màu xi măng gắn cũng ảnh hưởng đến răng sứ trong. Bác sĩ có thể thử màu xi măng trước khi gắn vĩnh viễn.
+
+## FX, Bion hay Lunaris cho răng cửa?
+
+- **FX:** trong nhất, hợp với ca đơn lẻ
+- **Bion:** gần bằng về độ trong ở rìa cắn, bền hơn
+- **[Lunaris](/bai-viet/rang-su-zolid-lunaris):** chú trọng khớp màu VITA
+
+Bài [chọn răng sứ Ceramill cho răng cửa](/bai-viet/rang-su-ceramill-cho-rang-cua) phân tích kỹ hơn.
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid FX Multilayer](${ZOLID}zolid-fx-multilayer/)
+- [Tổng quan về độ bền của zirconia trong, J Prosthodont Res 2026](${pubmed(40738693)})
+`,
+  },
+  {
+    slug: "rang-su-zolid-bion",
+    title: "Răng sứ Zolid Bion: vừa trong vừa bền 1.100 MPa",
+    excerpt: "Zolid Bion kết hợp zirconia 4Y và 5Y, bền 1.100 MPa, độ trong tăng từ 45 đến 49% về phía rìa cắn. Dùng được từ răng đơn đến cầu dài. Ưu nhược điểm.",
+    cover: "bion",
+    body: `
+**Zolid Bion** giải bài toán khó của zirconia: loại càng trong thường càng yếu. Phôi này ghép hai loại zirconia để phần rìa cắn trong hơn, mà hãng vẫn công bố độ bền 1.100 MPa.
+
+## Thông số do hãng công bố
+
+| Thông số | Zolid Bion |
+| Loại vật liệu | Zirconia nhiều lớp, 4Y và 5Y |
+| Độ bền uốn | 1.100 MPa, trên 800 MPa ở mọi lớp |
+| Độ trong mờ | 45 đến 49% |
+| Màu | 16 màu VITA, BL0 đến BL4 |
+| Chỉ định | Từ dán sứ, mão đơn đến cầu dài |
+
+Nguồn: [trang sản phẩm](${ZOLID}zolid-bion/) và [danh mục của Amann Girrbach](${MAKER}).
+
+## Chuyển màu "ba chiều" nghĩa là gì?
+
+Ở phôi nhiều lớp đơn giản, chỉ màu thay đổi từ trên xuống dưới. Với Bion, **cả màu lẫn độ trong** cùng thay đổi. Cổ răng ấm và đặc hơn, rìa cắn trong hơn. Nhờ vậy răng nguyên khối có chiều sâu mà không cần đắp nhiều sứ bên ngoài.
+
+Ít đắp sứ cũng có nghĩa là ít lớp có thể mẻ. Đây là lợi thế chung của [zirconia nguyên khối](/bai-viet/rang-su-zirconia-la-gi).
+
+## Con số "trên 800 MPa ở mọi lớp" quan trọng vì sao?
+
+Phôi ghép hai loại vật liệu có thể có lớp yếu hơn. Danh mục của hãng nêu phục hình trên bốn đơn vị cần ít nhất 800 MPa. Bion giữ mức này ở mọi lớp, nên phần nối giữa các răng của cầu không nhất thiết phải tránh một vùng nào đó trong phôi.
+
+{{caseBion|Phục hình răng sứ từ phôi Zolid Bion}}
+
+## Khi nào nên cân nhắc Bion?
+
+- Làm nhiều răng liền nhau, gồm cả răng cửa và răng hàm
+- Cầu dài đi qua vùng răng cửa
+- [Phục hình toàn hàm](/bai-viet/phuc-hinh-rang-su-toan-ham)
+- Muốn răng nguyên khối nhưng vẫn có chuyển màu
+
+Dùng một dòng phôi cho cả vùng cười giúp màu giữa các răng dễ đồng đều hơn.
+
+## Khi nào có thể chọn dòng khác?
+
+- Một răng cửa đơn lẻ, cần độ trong tối đa: [Zolid FX Multilayer](/bai-viet/rang-su-zolid-fx-multilayer)
+- Cùi răng rất sẫm: [Zolid ZI](/bai-viet/rang-su-zolid-zi)
+- Răng hàm trong cùng, ít lộ: HT+ có thể đã đủ, hãy so [HT+ Preshades và White](/bai-viet/rang-su-zolid-ht-preshades-va-white)
+- Cần xong trong ngày: [Zolid DRS](/bai-viet/rang-su-zolid-drs)
+
+## Phôi tốt chưa đủ
+
+Để tận dụng phần chuyển màu, kỹ thuật viên phải đặt răng đúng độ cao trong phôi. Đặt sai, rìa cắn có thể đục hoặc cổ răng lại quá trong. Bề mặt cũng cần được đánh bóng kỹ để [giảm mòn răng đối diện](${pubmed(33616572)}).
+
+## Câu nên hỏi
+
+- Răng tôi có làm nguyên khối bằng Bion được không?
+- Labo có thanh so màu dành cho Bion không?
+- Phiếu điều trị có ghi rõ "Zolid Bion" không?
+
+Khi nhận răng, hãy [tra mã](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang) để xác nhận đúng dòng phôi.
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid Bion](${ZOLID}zolid-bion/)
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+- [Độ mòn răng đối diện zirconia, Int J Prosthodont 2021](${pubmed(33616572)})
+`,
+  },
+  {
+    slug: "rang-su-zolid-lunaris",
+    title: "Răng sứ Zolid Lunaris: đặc điểm, màu sắc, ai phù hợp?",
+    excerpt: "Zolid Lunaris là phôi zirconia nhiều lớp mới của Ceramill, bền 1.000 MPa, trong 46%, đủ 16 màu VITA và BL0 đến BL4. Khi nào nên chọn dòng này.",
+    cover: "lunaris",
+    body: `
+**Zolid Lunaris** là dòng phôi nhiều lớp mới trong họ Ceramill Zolid. Điểm hãng nhấn mạnh là **màu**: tông A đến D đậm nét, để răng sau khi nung và phủ bóng đã gần với bảng màu VITA.
+
+## Thông số do hãng công bố
+
+| Thông số | Zolid Lunaris |
+| Loại vật liệu | Zirconia nhiều lớp, 3Y và 4Y |
+| Độ bền uốn | 1.000 MPa |
+| Độ trong mờ | 46% |
+| Màu | 16 màu VITA, BL0 đến BL4 |
+| Thời gian nung | Có thể còn 15 phút với lò tương thích |
+| Chỉ định | Đến cầu dài |
+
+Nguồn: [trang sản phẩm](${ZOLID}zolid-lunaris/) và [danh mục của Amann Girrbach](${MAKER}).
+
+## Màu đậm nét có lợi gì cho bạn?
+
+Nhiều răng sứ khi làm xong trông nhạt hoặc hơi xám so với thanh so màu. Labo phải nhuộm thêm bên ngoài. Lớp nhuộm này mỏng và có thể **mòn dần** theo thời gian ở những chỗ chạm nhiều.
+
+Khi màu nằm sẵn trong phôi, phần nhuộm bề mặt cần ít hơn. Quy trình hãng mô tả rất gọn: phay, nung, phủ bóng.
+
+## Ai nên cân nhắc Lunaris?
+
+- Cần khớp màu với răng thật tông A, B, C hoặc D rõ
+- Làm nhiều răng cửa, muốn màu đồng đều
+- Chọn màu trắng sáng, từ BL0 đến BL4
+- Muốn răng nguyên khối cho cả răng cửa và răng hàm
+
+{{lunaris|Phôi Zolid Lunaris}}
+
+## Lunaris hay Bion?
+
+| Tiêu chí | Lunaris | [Bion](/bai-viet/rang-su-zolid-bion) |
+| Trọng tâm | Màu sắc theo VITA | Độ trong tăng dần |
+| Độ bền | 1.000 MPa | 1.100 MPa |
+| Độ trong | 46% | 45 đến 49% |
+| Loại zirconia | 3Y và 4Y | 4Y và 5Y |
+| Màu | 16 VITA, BL0 đến BL4 | 16 VITA, BL0 đến BL4 |
+
+Chênh lệch độ bền giữa hai dòng không phải lý do chính để chọn. Hãy nhìn răng thật bên cạnh: nếu rìa cắn rất trong, Bion có thể gần hơn. Nếu răng đặc và rõ màu, Lunaris đáng thử.
+
+## Khi nào nên chọn dòng khác?
+
+- Răng cửa đơn lẻ cần độ trong tối đa: [Zolid FX Multilayer](/bai-viet/rang-su-zolid-fx-multilayer)
+- Cùi răng rất sẫm: [Zolid ZI](/bai-viet/rang-su-zolid-zi)
+- Răng thật có nhiều chi tiết riêng: phôi trắng nhuộm tay, xem [HT+ White](/bai-viet/rang-su-zolid-ht-preshades-va-white)
+
+## Chọn BL0 đến BL4 thế nào cho khéo?
+
+BL là nhóm sáng hơn răng tự nhiên. Nếu chỉ làm vài răng, màu này dễ lộ. Nên so với các răng còn lại và lòng trắng mắt, và cân nhắc [tẩy trắng răng thật trước](/bai-viet/tay-trang-rang-khi-da-boc-su).
+
+## Nung 15 phút, có phải răng làm xong ngay?
+
+Không. Đó chỉ là thời gian nung khi dùng đúng lò. Răng vẫn cần thiết kế, phay, phủ bóng, thử và chỉnh. Hãy hỏi phòng khám về lịch thực tế, xem [quy trình bọc răng sứ](/bai-viet/quy-trinh-boc-rang-su).
+
+## Kiểm tra trước khi gắn
+
+- Xem răng dưới ánh sáng ban ngày, cạnh răng thật
+- Hỏi mã màu đã dùng và ghi lại
+- [Tra mã trên thẻ](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang), dòng phôi phải hiện là Zolid Lunaris
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, Zolid Lunaris](${ZOLID}zolid-lunaris/)
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
 `,
   },
 ];
