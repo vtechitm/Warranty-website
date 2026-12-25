@@ -1,4 +1,4 @@
-/* Hallmark · redesign: full · theme: atelier (dealt 1/3, seed luxury-brand-austrian-zirconia-c524·233e290f·2026-12-22·r0) · genre: editorial · draw: 95b469 · shape: Letter (swapped from Bento: a brand letter reads in order) · hero: Counter · nav: masthead · footer: statement · signature: the lookup card laid over the matted print of the product · brand: kept (primary as signal, accent as paper) · faces: Newsreader 300/400 (Sentient lacks Vietnamese) over Be Vietnam Pro 400 · v2.0.0 */
+/* Hallmark · redesign: full · theme: atelier (dealt 1/3, seed luxury-brand-austrian-zirconia-c524·233e290f·2026-12-22·r0) · genre: editorial · draw: 95b469 · shape: Letter (swapped from Bento: a brand letter reads in order) · hero: Counter · nav: masthead · footer: statement · signature: the matted print of the product, the lookup card beside it (laid over its foot on small screens) · brand: kept (primary as signal, accent as paper) · faces: Newsreader 300/400 (Sentient lacks Vietnamese) over Be Vietnam Pro 400 · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the page is shared by every brand; the case photographs and the product rail carry the specifics, so both are fed by the brand's own content */
 /* Hallmark · palette "brand" (per page, set by marketing) · the Atelier layout in the brand's own colours: white page, primary for actions and the closing band, secondary as signal, a dark band running black to secondary as the brand's own site does */
 /* Hallmark · answered F15 · the case band is the page's one change to ink paper, kept because the case photographs are shot on black */
@@ -137,7 +137,7 @@
 .bp-mast__action { justify-self: end; min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--bp-text-sm); }
 .bp-mast__sub { display: none; }
 
-/* ---------- Hero (Counter: the lookup is the visual) ---------- */
+/* ---------- Hero (the lookup sits under the sentence that asks for it, the print stands clear beside them) ---------- */
 .bp-hero { position: relative; isolation: isolate; overflow: clip; }
 .bp-air::before,
 .bp-air::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -444,9 +444,6 @@
 .bp--brand .bp-close .bp-contacts { border-top-color: var(--bp-rule); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 80rem) {
-  .bp-hero .bp-lookup__row { flex-direction: column; align-items: stretch; }
-}
 @media (max-width: 68rem) {
   .bp-mast__bar { grid-template-columns: minmax(0, 1fr) auto; }
   .bp-mast__mark { justify-self: start; }
@@ -456,7 +453,6 @@
 }
 @media (max-width: 60rem) {
   .bp-mast__bar { min-height: 4rem; }
-  .bp-hero .bp-lookup__row { flex-direction: row; align-items: end; }
   .bp-hero__grid { min-height: 0; }
   .bp-hero__text,
   .bp-hero__stage,
@@ -492,7 +488,7 @@
   .bp-figures > div { border-bottom: 1px solid var(--bp-rule); padding-bottom: 1.5rem; }
 }
 @media (max-width: 30rem) {
-  .bp-lookup__row, .bp-hero .bp-lookup__row { flex-direction: column; align-items: stretch; }
+  .bp-lookup__row { flex-direction: column; align-items: stretch; }
   .bp-step { grid-template-columns: 3rem minmax(0, 1fr); }
 }
 
@@ -510,6 +506,17 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .bp-rail { scroll-behavior: smooth; }
+}
+
+/* ---------- Hero, wide screens: the stage dissolves so the card joins the text column ---------- */
+@media (min-width: 60.01rem) {
+  .bp-hero__grid { grid-template-rows: auto auto; align-content: center; row-gap: 2.25rem; }
+  .bp-hero__text { grid-column: 1 / span 6; grid-row: 1; align-self: end; }
+  .bp .bp-hero__text .bp-hero__title--long { max-width: 20ch; }
+  .bp-hero__stage { display: contents; }
+  .bp-hero__stage .bp-stock { grid-column: 1 / span 6; grid-row: 2; align-self: start; margin-bottom: 0; max-width: 36rem; }
+  .bp-hero__stage .bp-print { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: center; justify-self: end; width: 100%; max-width: 36rem; padding-left: 1rem; }
+  .bp-hero__stage .bp-print__mat img { aspect-ratio: 1; }
 }
 
 /* ---------- Articles, narrower screens ---------- */

@@ -76,7 +76,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
         </nav>
       </header>
 
-      {/* Hero: the lookup card laid over the matted print */}
+      {/* Hero: the lookup card under the text on wide screens, over the foot of the print on small ones */}
       <section id="top" className="bp-hero bp-air">
         <div className="bp-container bp-grid bp-hero__grid">
           <div className="bp-hero__text">
