@@ -2353,4 +2353,580 @@ Tuỳ vị trí. Zirconia thường bền hơn, sứ thuỷ tinh thường trong
 - [Amann Girrbach, danh mục phôi zirconia](${MAKER})
 `,
   },
+  {
+    slug: "hut-thuoc-la-va-rang-su",
+    title: "Hút thuốc lá ảnh hưởng thế nào đến răng sứ và implant?",
+    excerpt: "Thuốc lá ít làm đổi màu răng sứ nhưng hại nướu, gây hôi miệng và tăng nguy cơ hỏng implant. Những điều người hút thuốc nên biết trước khi làm răng sứ.",
+    cover: "caseBion",
+    body: `
+Người hút thuốc **vẫn làm răng sứ được**. Nhưng thuốc lá tác động đến phần giữ cho răng sứ bền: nướu và xương. Riêng với implant, rủi ro tăng lên rõ rệt.
+
+## Răng sứ có bị ố vì khói thuốc không?
+
+Sứ đánh bóng tốt khó ngấm màu. Nhưng nhựa thuốc vẫn bám lên mảng bám, cao răng và viền gắn. Răng thật bên cạnh cũng sẫm dần, khiến răng sứ trông lệch màu. Làm sạch tại nha khoa thường lấy được vết bám bề mặt.
+
+## Thuốc lá hại nướu thế nào?
+
+Hút thuốc là yếu tố nguy cơ của [bệnh nướu](${GUMS}). Nướu của người hút thuốc có thể **ít chảy máu hơn**, nên bệnh dễ bị bỏ qua. Khi nướu tụt, viền răng sứ lộ ra, răng thật bên dưới cũng dễ sâu hơn.
+
+## Với implant thì sao?
+
+- Một [phân tích gộp năm 2021](${pubmed(35056347)}) ghi nhận implant ở người hút thuốc dễ thất bại hơn rõ rệt so với người không hút (tỉ số chênh khoảng 2,4).
+- Một [tổng quan năm 2024](${pubmed(39393606)}) cũng thấy hút thuốc có liên quan đến thất bại sớm, nhất là ở hàm trên.
+
+[Cleveland Clinic](${IMPLANTS}) xếp người hút thuốc và thuốc lá điện tử vào nhóm kém phù hợp với implant. Điều này không có nghĩa là không thể làm, nhưng cần trao đổi kỹ.
+
+| Điều trị | Mức cần thận trọng khi hút thuốc |
+| Bọc răng sứ | Chủ yếu lo về nướu và vệ sinh |
+| Cầu răng sứ | Nướu quanh trụ và dưới nhịp cầu |
+| Implant | Cao nhất, vì cần xương lành quanh trụ |
+
+## Thuốc lá điện tử có an toàn hơn không?
+
+Đừng xem đó là lựa chọn an toàn cho nướu. Hãy khai với bác sĩ cả thuốc lá điện tử, thuốc lá nung nóng và nicotine dạng khác.
+
+{{caseBion|Phục hình răng sứ từ phôi Zolid Bion}}
+
+## Nên ngừng hút khi nào?
+
+Tốt nhất là bỏ hẳn. Nếu chưa làm được, hãy hỏi bác sĩ cần ngừng bao lâu trước và sau thủ thuật. Sau nhổ răng hoặc phẫu thuật, hút thuốc sớm làm vết thương lâu lành và dễ đau hơn.
+
+Bạn có thể nhờ bác sĩ gia đình tư vấn về thuốc hỗ trợ cai. Kết hợp thuốc và tư vấn thường hiệu quả hơn tự bỏ một mình.
+
+## Chăm sóc nếu bạn chưa bỏ được
+
+- Súc miệng bằng nước sau khi hút
+- Chải răng 2 lần một ngày, [làm sạch kẽ](/bai-viet/chi-nha-khoa-tam-nuoc-ban-chai-ke) mỗi tối
+- Lấy cao răng đúng hẹn, có thể dày hơn người khác
+- Đi khám khi nướu tụt, răng lung lay hoặc [hôi miệng](/bai-viet/boc-rang-su-bi-hoi-mieng) kéo dài
+- Tự xem niêm mạc miệng, vết loét quá hai tuần không lành cần được khám
+
+## Hãy nói thật với bác sĩ
+
+Số điếu mỗi ngày ảnh hưởng đến kế hoạch điều trị. Bác sĩ hỏi để chọn cách làm an toàn hơn, không phải để trách bạn. Nếu đang phân vân giữa các phương án, đọc [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Nguồn tham khảo
+
+- [Hút thuốc và implant, Medicina 2021](${pubmed(35056347)})
+- [Hút thuốc và thất bại sớm của implant, J Dent 2024](${pubmed(39393606)})
+- [Cleveland Clinic, Dental Implants](${IMPLANTS})
+- [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
+  {
+    slug: "cau-rang-dan-maryland",
+    title: "Cầu răng dán (Maryland) là gì? Có cần mài răng không?",
+    excerpt: "Cầu răng dán thay một răng mất mà mài rất ít hoặc không mài răng bên cạnh. Khi nào phù hợp, độ bền theo nghiên cứu, hạn chế và so sánh với cầu răng sứ.",
+    cover: "caseDrs",
+    body: `
+**Cầu răng dán**, còn gọi là cầu Maryland, thay một răng mất bằng cách dán cánh sứ vào **mặt sau** của răng bên cạnh. Răng bên cạnh được mài rất ít, có khi không mài. Đây là lựa chọn đáng hỏi khi bạn mất một răng cửa mà các răng bên còn khoẻ.
+
+## Khác cầu răng thông thường ở đâu?
+
+| Tiêu chí | Cầu dán | Cầu răng sứ thông thường |
+| Mài răng bên cạnh | Rất ít hoặc không | Mài quanh cả răng |
+| Cách giữ | Keo dán | Mão ôm trọn răng trụ |
+| Vị trí thường dùng | Răng cửa | Răng cửa và răng hàm |
+| Sự cố hay gặp | Bung cánh dán | Sâu răng trụ, viêm tuỷ |
+| Khi bung | Thường có thể dán lại | Có thể phải làm lại |
+
+## Ai phù hợp?
+
+- Mất một răng cửa, răng bên cạnh còn nguyên men
+- Người trẻ, chưa đến lúc làm implant
+- Không muốn hoặc chưa thể phẫu thuật
+- Khớp cắn không đè mạnh lên răng thay thế
+
+## Ai không phù hợp?
+
+- Mất nhiều răng liền nhau
+- Răng bên cạnh đã trám lớn hoặc mất nhiều men
+- Khớp cắn sâu, [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong) mạnh
+- Nướu đang viêm, răng trụ lung lay
+
+Nếu răng bên cạnh vốn đã cần bọc, cầu răng thông thường có thể hợp lý hơn.
+
+## Có bền không?
+
+Một [tổng quan năm 2024](${pubmed(38706266)}) về cầu dán toàn sứ ghi nhận 76 đến 100% còn tồn tại sau 3 đến 10 năm, tuỳ nghiên cứu và vật liệu. **Bung keo** là sự cố hay gặp nhất, sau đó đến gãy sườn. Các tác giả cho rằng cần thêm nghiên cứu dài hạn.
+
+## Một cánh hay hai cánh?
+
+Cầu có thể dán vào một hoặc cả hai răng bên cạnh. Thiết kế một cánh để mỗi răng cử động tự nhiên và dễ làm sạch hơn. Bác sĩ chọn theo khớp cắn và vị trí răng.
+
+{{caseDrs|Phục hình từ phôi Zolid DRS}}
+
+## Quy trình gồm những gì?
+
+- Kiểm tra răng trụ, nướu và khớp cắn
+- Chỉnh men răng rất ít nếu cần
+- Lấy dấu, chọn màu
+- Labo chế tác răng và cánh dán
+- Cô lập răng khô, xử lý bề mặt rồi dán
+
+Bước dán quyết định phần lớn thành công. Răng phải khô và sạch trong suốt quá trình.
+
+## Chăm sóc cầu răng dán
+
+- Không cắn xé đồ cứng bằng răng thay thế
+- Làm sạch dưới răng giả mỗi ngày bằng [chỉ có đầu cứng hoặc bàn chải kẽ](/bai-viet/chi-nha-khoa-tam-nuoc-ban-chai-ke)
+- Khám lại đúng hẹn để kiểm tra keo
+- Thấy cầu nhúc nhích, hãy đi khám ngay, đừng đợi rơi hẳn
+
+Khi một cánh bung mà cầu vẫn đứng yên, răng bên dưới có thể sâu mà bạn không biết.
+
+## Sau này đổi sang implant được không?
+
+Thường được, nếu xương còn đủ. Vì răng bên cạnh ít bị mài, cầu dán giữ lại nhiều lựa chọn cho tương lai. Xem thêm [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Nguồn tham khảo
+
+- [Cầu dán toàn sứ, J Appl Biomater Funct Mater 2024](${pubmed(38706266)})
+`,
+  },
+  {
+    slug: "rang-bi-mon-co-nen-boc-su",
+    title: "Răng bị mòn có nên bọc sứ? Nguyên nhân và cách xử lý",
+    excerpt: "Răng mòn do nghiến, axit hoặc chải sai cách. Cần tìm nguyên nhân trước khi phục hồi. Khi nào theo dõi, trám, dán sứ hay bọc sứ, và cách ngăn mòn thêm.",
+    cover: "white",
+    body: `
+Răng mòn **không phải lúc nào cũng cần bọc sứ**. Việc đầu tiên là tìm ra vì sao răng mòn. Nếu nguyên nhân vẫn còn, phục hồi mới cũng sẽ mòn hoặc vỡ theo.
+
+## Vì sao răng bị mòn?
+
+| Nguyên nhân | Dấu hiệu thường thấy |
+| [Nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong) | Mặt nhai phẳng, rìa răng cửa ngắn dần |
+| Axit từ đồ ăn, nước uống | Răng bóng, mỏng, vàng hơn |
+| Trào ngược dạ dày, nôn nhiều | Mòn mặt trong răng cửa trên |
+| Chải răng quá mạnh | Khuyết hình chêm ở cổ răng |
+
+Nhiều người có cùng lúc hai hoặc ba nguyên nhân.
+
+## Khi nào chỉ cần theo dõi?
+
+Khi mòn nhẹ, không ê, không ảnh hưởng ăn nhai. Bác sĩ có thể chụp ảnh hoặc quét răng để so sánh ở lần khám sau. Răng mòn một phần theo tuổi là điều bình thường.
+
+## Khi nào nên phục hồi?
+
+- Ê buốt kéo dài
+- Răng ngắn đi rõ, cạnh sắc cắn vào môi, lưỡi
+- Vỡ, mẻ lặp lại
+- Khó nhai, hàm mỏi
+- Lộ ngà răng, mòn nhanh
+
+## Các cách phục hồi
+
+| Cách | Phù hợp khi |
+| Trám composite | Mòn nhẹ đến vừa, muốn giữ nhiều răng |
+| [Trám sứ inlay, onlay](/bai-viet/tram-su-inlay-onlay) | Mòn mặt nhai răng hàm |
+| Dán sứ | Rìa hoặc mặt răng cửa mòn, men còn đủ |
+| Bọc răng sứ | Răng mất nhiều mô hoặc đã có phục hình lớn |
+
+Một [tổng quan năm 2025](${pubmed(39875663)}) cho thấy phục hồi **ít xâm lấn** ở người mòn răng vừa đến nặng có kết quả tốt, trừ composite gián tiếp loại truyền thống ở răng sau. Sự cố hay gặp nhất là vỡ phục hình.
+
+Vì vậy, bạn nên hỏi về các cách giữ răng trước khi đồng ý mài bọc nhiều răng.
+
+{{white|Phôi Zolid HT+ White}}
+
+## Mòn nhiều răng thì làm thế nào?
+
+Khi cả hàm mòn, khớp cắn có thể thấp xuống. Bác sĩ thường thử chiều cao mới bằng răng tạm, máng hoặc composite trước. Khi bạn ăn nhai thoải mái mới làm phục hình lâu dài. Xem [phục hình răng sứ toàn hàm](/bai-viet/phuc-hinh-rang-su-toan-ham).
+
+## Ngăn răng mòn thêm
+
+- Hạn chế nước ngọt có ga, nước chanh, giấm. Nên uống nhanh, không nhấp suốt ngày.
+- Súc miệng bằng nước sau khi ăn uống đồ chua.
+- Không chải răng ngay sau khi nôn hoặc uống đồ chua, đợi một lúc.
+- Dùng bàn chải mềm, lực nhẹ, kem có fluor.
+- Khám tiêu hoá nếu hay ợ chua.
+- Đeo máng nếu bác sĩ xác định bạn nghiến răng.
+
+## Bọc sứ rồi răng có mòn nữa không?
+
+Sứ mòn rất chậm, nhưng răng thật ở hàm đối diện và cổ răng vẫn có thể mòn. Răng sứ cần được đánh bóng kỹ và khớp cắn phải cân bằng. Hãy tiếp tục giữ các thói quen ở trên sau khi phục hồi.
+
+## Nguồn tham khảo
+
+- [Phục hồi ít xâm lấn cho răng mòn, Clin Oral Investig 2025](${pubmed(39875663)})
+- [Cleveland Clinic, Bruxism](${BRUXISM})
+`,
+  },
+  {
+    slug: "rang-thua-tram-dan-su-hay-nieng",
+    title: "Răng thưa nên trám, dán sứ, bọc sứ hay niềng?",
+    excerpt: "So sánh bốn cách đóng khe răng thưa: trám composite, dán sứ veneer, bọc răng sứ và niềng răng. Mức mài răng, độ bền, chi phí và trường hợp phù hợp.",
+    cover: "caseLunaris",
+    body: `
+Với khe thưa nhỏ và răng khoẻ, **trám thẩm mỹ hoặc dán sứ** thường đủ. Khe lớn hoặc nhiều khe thì niềng răng đáng cân nhắc hơn. Bọc sứ chỉ nên dùng khi răng vốn đã cần bọc vì lý do khác.
+
+## Vì sao răng bị thưa?
+
+- Răng nhỏ so với cung hàm
+- Phanh môi bám thấp
+- Mất răng, răng bên cạnh di chuyển
+- Bệnh nướu làm răng xoè ra
+- Thói quen đẩy lưỡi
+
+Nếu khe **mới xuất hiện hoặc đang rộng ra**, hãy khám nướu trước. Đó có thể là dấu hiệu răng đang mất xương nâng đỡ.
+
+## So sánh bốn cách
+
+| Cách | Mài răng | Ưu điểm | Hạn chế |
+| Trám composite | Rất ít hoặc không | Nhanh, sửa được | Dễ nhiễm màu, cần đánh bóng |
+| Dán sứ veneer | Ít | Giữ màu tốt | Khó đảo ngược, chi phí cao hơn |
+| Bọc răng sứ | Nhiều | Phù hợp răng hỏng lớn | Mất nhiều mô răng |
+| Niềng răng | Không | Giữ nguyên răng thật | Lâu hơn, cần đeo duy trì |
+
+## Mài bao nhiêu răng?
+
+Trong [một nghiên cứu trên răng cửa](${pubmed(12070513)}), veneer lấy đi khoảng 3 đến 30% mô thân răng, còn mão toàn phần khoảng 63 đến 72%. Vì vậy, bọc một chiếc răng khoẻ chỉ để đóng khe là đánh đổi khá lớn.
+
+## Trám hay dán sứ bền hơn?
+
+Một [thử nghiệm năm 2024](${pubmed(39063806)}) trên người có nhiều khe thưa theo dõi hai năm:
+
+- Trám composite còn tốt khoảng 93%
+- Dán sứ còn tốt khoảng 95%
+
+Khác biệt này không có ý nghĩa thống kê. Tuy nhiên, composite hay bị nhiễm màu và thô bề mặt hơn. Hai năm vẫn là thời gian ngắn, nên chưa nói được về kết quả lâu dài.
+
+{{caseLunaris|Phục hình răng cửa từ phôi Zolid Lunaris}}
+
+## Vì sao đóng khe lớn khó đẹp?
+
+Trám hoặc dán sứ làm răng **rộng ra**. Nếu khe quá lớn, răng sẽ trông vuông và to. Bác sĩ có thể chia đều cho nhiều răng, hoặc niềng để thu hẹp khe trước rồi mới tạo hình.
+
+Hãy xin xem mẫu thử trên miệng hoặc ảnh mô phỏng trước khi quyết định.
+
+## Nếu đã chọn niềng
+
+Khe thưa dễ mở lại sau khi tháo niềng, vì vậy hàm duy trì rất quan trọng. Xem thêm [niềng răng hay bọc răng sứ](/bai-viet/nieng-rang-hay-boc-rang-su).
+
+## Vệ sinh sau khi đóng khe
+
+- Dùng chỉ nha khoa mỗi ngày ở chân khe vừa đóng
+- Kiểm tra chỉ có bị tưa hay mắc không, nếu có thì cần đánh bóng lại
+- Không cắn móng tay, bút, vật cứng
+- Tái khám để kiểm tra viền và màu
+
+## Câu nên hỏi bác sĩ
+
+- Vì sao răng tôi bị thưa, có cần chữa nướu không?
+- Tôi có thể thử trám trước không?
+- Răng sẽ rộng thêm bao nhiêu?
+- Sau này muốn làm lại thì có mất thêm răng thật không?
+
+Đang nghiêng về dán sứ? Đọc [dán sứ veneer hay bọc răng sứ](/bai-viet/dan-su-veneer-hay-boc-rang-su).
+
+## Nguồn tham khảo
+
+- [Composite và veneer sứ khi đóng khe thưa, Materials 2024](${pubmed(39063806)})
+- [Lượng răng phải mài theo loại phục hình, J Prosthet Dent 2002](${pubmed(12070513)})
+`,
+  },
+  {
+    slug: "nieng-rang-hay-boc-rang-su",
+    title: "Răng hô, lệch lạc: nên niềng răng hay bọc răng sứ?",
+    excerpt: "Niềng răng di chuyển răng thật, bọc sứ chỉ đổi hình dáng bên ngoài. So sánh thời gian, mức xâm lấn, khi nào chọn cách nào và niềng khi đã có răng sứ.",
+    cover: "hero",
+    body: `
+Hai cách này giải quyết hai vấn đề khác nhau. **Niềng răng đưa răng thật về đúng vị trí.** Bọc sứ thay hình dáng và màu bên ngoài, còn chân răng vẫn ở chỗ cũ. Răng khoẻ mà lệch hoặc hô thì niềng thường là hướng nên bàn trước.
+
+## So sánh nhanh
+
+| Tiêu chí | Niềng răng | Bọc răng sứ |
+| Giải quyết | Vị trí răng, khớp cắn | Răng vỡ, hỏng, đổi màu |
+| Mài răng | Không hoặc rất ít | Nhiều, không hoàn lại |
+| Thời gian | Thường tính bằng tháng đến năm | Vài buổi hẹn |
+| Sau điều trị | Đeo hàm duy trì | Có thể phải thay sau nhiều năm |
+| Xương hàm hô | Có thể cần phối hợp phẫu thuật | Không giải quyết được |
+
+## Vì sao không nên bọc sứ để "chữa hô" nhanh?
+
+Muốn răng trông thụt vào, bác sĩ phải mài sâu phía trước. Điều này có thể:
+
+- Đến gần tuỷ, dẫn đến phải chữa tuỷ
+- Làm răng yếu và dễ gãy
+- Tạo hình răng dày, khó làm sạch, nướu dễ viêm
+
+Hô do xương hàm thì bọc sứ gần như không thay đổi được khuôn mặt.
+
+## Khi nào bọc sứ hợp lý hơn?
+
+- Răng lệch nhẹ và vốn đã vỡ, trám lớn hoặc chữa tuỷ
+- Răng nhỏ, dị dạng cần tạo hình
+- Bạn không thể niềng vì lý do sức khoẻ răng miệng và hiểu rõ đánh đổi
+
+Lệch rất nhẹ có thể bàn đến [veneer](/bai-viet/dan-su-veneer-hay-boc-rang-su) để giữ nhiều răng hơn.
+
+## Có thể kết hợp cả hai không?
+
+Có, và thường nên theo thứ tự này:
+
+- Chữa sâu răng, viêm nướu
+- Niềng để răng về đúng chỗ
+- Đeo duy trì cho răng ổn định
+- Tẩy trắng nếu cần
+- Làm răng sứ cho những răng thật sự cần
+
+Khi răng đã thẳng, số răng phải làm sứ và lượng mài thường ít hơn.
+
+{{hero|Phôi sứ trong máy phay tại labo}}
+
+## Đã bọc răng sứ rồi có niềng được không?
+
+Thường vẫn được, vì lực niềng tác động lên chân răng. Cần lưu ý:
+
+- **Gắn mắc cài lên sứ** cần loại keo và cách xử lý bề mặt riêng. Một [nghiên cứu trong phòng thí nghiệm](${pubmed(39653669)}) cho thấy độ bám khác nhau giữa các loại keo.
+- Bề mặt sứ có thể bị xước hoặc mẻ khi tháo mắc cài.
+- Khay trong suốt là lựa chọn có thể hỏi thêm.
+- **Cầu răng** nối các răng thành một khối nên không di chuyển riêng từng răng được. Có thể phải cắt cầu.
+- Sau niềng, răng sứ cũ có thể không còn hợp khớp cắn và cần thay.
+
+Hãy cho bác sĩ chỉnh nha biết mọi răng sứ, implant bạn đang có. Implant gắn chặt vào xương nên không di chuyển khi niềng.
+
+## Lớn tuổi rồi có niềng được không?
+
+Được, nếu nướu và xương khoẻ. Người lớn có thể cần chữa nướu trước và theo dõi kỹ hơn.
+
+## Câu hỏi giúp bạn quyết định
+
+- Vấn đề của tôi do răng hay do xương hàm?
+- Nếu bọc sứ, phải mài bao nhiêu răng khoẻ?
+- Nếu niềng, mất bao lâu và đeo duy trì thế nào?
+- Mười năm nữa, mỗi cách sẽ cần làm lại những gì?
+
+Nên khám với cả bác sĩ chỉnh nha và bác sĩ phục hình trước khi chọn. Nếu bạn còn trẻ, đọc thêm [bao nhiêu tuổi thì bọc răng sứ được](/bai-viet/bao-nhieu-tuoi-boc-rang-su-duoc).
+
+## Nguồn tham khảo
+
+- [Lượng răng phải mài theo loại phục hình, J Prosthet Dent 2002](${pubmed(12070513)})
+- [Độ bám của mắc cài trên mão sứ, J Contemp Dent Pract 2024](${pubmed(39653669)})
+`,
+  },
+  {
+    slug: "rang-bi-nut-co-can-boc-su",
+    title: "Răng bị nứt có cần bọc sứ không? Dấu hiệu và cách xử lý",
+    excerpt: "Răng nứt hay đau nhói khi cắn rồi thả ra. Vết rạn men thường chỉ cần theo dõi, nứt sâu cần bọc để giữ răng. Cách nhận biết và khi nào phải nhổ.",
+    cover: "zi",
+    body: `
+Nhiều vết rạn trên răng chỉ nằm ở lớp men và **không cần bọc**. Nhưng khi vết nứt ăn sâu và gây đau, bọc răng giúp ôm giữ các phần răng lại, giảm nguy cơ nứt thêm.
+
+## Dấu hiệu răng bị nứt
+
+- Đau nhói khi cắn, nhất là **lúc nhả ra**
+- Ê với đồ lạnh, ngọt
+- Đau lúc có lúc không, khó chỉ đúng răng nào
+- Đau khi nhai vật cứng, nhỏ như hạt
+- Nướu sưng ở một điểm cạnh răng
+
+Vết nứt thường khó thấy trên phim. Bác sĩ có thể cho bạn cắn thử từng múi răng, chiếu đèn hoặc nhuộm màu để tìm.
+
+## Các mức độ nứt
+
+| Mức độ | Hướng thường được cân nhắc |
+| Rạn men, không triệu chứng | Theo dõi |
+| Vỡ một múi răng | Trám, onlay hoặc bọc |
+| Nứt thân răng, tuỷ còn sống | Phục hình che phủ, theo dõi tuỷ |
+| Nứt đến tuỷ | Chữa tuỷ rồi bọc |
+| Nứt dọc chân răng, tách đôi | Thường phải nhổ |
+
+## Nghiên cứu nói gì?
+
+- Một [phân tích gộp năm 2024](${pubmed(38272437)}) cho biết răng nứt **không triệu chứng** có thể theo dõi mà chưa cần phục hồi.
+- Với răng nứt có tuỷ viêm nhưng còn sống, trám không che múi răng làm tăng nguy cơ biến chứng tuỷ và mất răng so với bọc.
+- Với răng nứt đã chữa tuỷ, các tác giả khuyến nghị mạnh việc bọc toàn phần.
+- Một [tổng quan khác năm 2024](${pubmed(38517822)}) ghi nhận 76 đến 100% răng nứt đã chữa tuỷ còn giữ được, tuỳ nghiên cứu.
+
+{{zi|Phôi Zolid ZI}}
+
+## Vì sao bác sĩ có thể cho đeo mão tạm trước?
+
+Mão tạm ôm răng lại và giúp xem triệu chứng có giảm không. Nếu hết đau, có thể làm mão vĩnh viễn. Nếu vẫn đau, răng có thể cần chữa tuỷ. Cách này giúp tránh làm răng sứ xong lại phải khoan qua.
+
+## Bọc rồi có chắc hết đau không?
+
+Không chắc hoàn toàn. Vết nứt không liền lại như xương. Bọc giúp phân tán lực, nhưng nếu vết nứt đã đến tuỷ hoặc chân răng, răng vẫn có thể đau hoặc phải nhổ. Hãy hỏi trước về khả năng này và chi phí nếu xảy ra.
+
+## Loại sứ nào phù hợp?
+
+Răng nứt thường là răng hàm, chịu lực lớn. Zirconia nguyên khối hay được cân nhắc nhờ độ bền. Xem [zirconia 3Y, 4Y và 5Y](/bai-viet/rang-su-zirconia-la-gi). Khi răng còn nhiều mô tốt, [onlay che múi răng](/bai-viet/tram-su-inlay-onlay) cũng có thể phù hợp.
+
+## Trong lúc chờ khám
+
+- Nhai bên còn lại
+- Tránh đồ cứng, quá nóng, quá lạnh
+- Không tự thử cắn nhiều lần để "tìm chỗ đau"
+- Đi khám ngay nếu sưng, sốt hoặc đau liên tục
+
+## Phòng ngừa nứt răng
+
+- Không nhai đá, xương, hạt cứng
+- Đeo máng nếu [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong)
+- Bảo vệ hàm khi chơi thể thao va chạm
+- Hỏi bác sĩ về răng có miếng trám lớn, cũ, hoặc [đã lấy tuỷ](/bai-viet/boc-rang-su-cho-rang-da-lay-tuy) mà chưa bọc
+
+## Nguồn tham khảo
+
+- [Kết quả điều trị răng nứt, J Dent 2024](${pubmed(38272437)})
+- [Răng nứt đã chữa tuỷ, Technol Health Care 2024](${pubmed(38517822)})
+`,
+  },
+  {
+    slug: "tram-su-inlay-onlay",
+    title: "Trám sứ inlay, onlay là gì? Khi nào thay được bọc sứ?",
+    excerpt: "Inlay và onlay là miếng sứ chế tác riêng, giữ lại nhiều răng thật hơn bọc sứ. So sánh với trám thường và mão sứ, độ bền sau 10 năm và ai phù hợp.",
+    cover: "fx",
+    body: `
+**Inlay và onlay** là miếng phục hồi được làm tại labo rồi dán vào răng, giống một mảnh ghép vừa khít. Chúng nằm giữa trám thường và bọc răng sứ: bền và khít hơn miếng trám lớn, nhưng **ít mài răng hơn mão**.
+
+## Phân biệt inlay, onlay và mão
+
+| Loại | Che phần nào của răng |
+| Inlay | Phần lõm giữa các múi răng |
+| Onlay | Một hoặc nhiều múi răng |
+| Overlay | Toàn bộ mặt nhai |
+| Mão sứ | Ôm trọn thân răng |
+
+Đi từ trên xuống, phần răng được che nhiều dần và lượng mài thường cũng tăng dần.
+
+## Khi nào nên nghĩ đến inlay, onlay?
+
+- Lỗ sâu hoặc miếng trám cũ lớn ở răng hàm
+- Một hai múi răng yếu, phần còn lại vẫn tốt
+- Còn đủ men quanh viền để dán chắc
+- Bạn muốn giữ nhiều răng thật
+
+## Khi nào nên bọc?
+
+- Răng mất gần hết các thành
+- Viền sâu dưới nướu, khó giữ khô khi dán
+- Phải làm trụ cho cầu răng
+- [Răng nứt](/bai-viet/rang-bi-nut-co-can-boc-su) cần được ôm giữ toàn bộ
+
+## Bền đến đâu?
+
+Một [phân tích gộp năm 2016](${pubmed(27287305)}) ghi nhận khoảng 91% inlay, onlay và overlay sứ còn tồn tại sau 10 năm. Nguyên nhân hỏng thường gặp nhất là **nứt, mẻ (4%)**, tiếp đến là vấn đề tuỷ (3%). Răng còn tuỷ sống cho kết quả tốt hơn răng đã chữa tuỷ.
+
+Với răng sau đã chữa tuỷ, một [tổng quan năm 2024](${pubmed(37549135)}) thấy onlay che hết múi răng cho kết quả tốt trong ngắn và trung hạn.
+
+{{fx|Phôi Zolid FX Multilayer}}
+
+## So với trám composite trực tiếp
+
+| Tiêu chí | Trám composite | Inlay, onlay sứ |
+| Số buổi | Một | Thường hai |
+| Chi phí | Thấp hơn | Cao hơn |
+| Lỗ nhỏ | Phù hợp | Thường không cần |
+| Lỗ lớn | Khó tạo hình, co khi đông cứng | Tạo hình tại labo, khít hơn |
+| Sửa chữa | Dễ | Khó hơn |
+
+Lỗ sâu nhỏ thì trám thường là đủ. Không cần chọn cách đắt hơn chỉ vì nghe tốt hơn.
+
+## Làm bằng vật liệu gì?
+
+Sứ thuỷ tinh được dùng nhiều vì dán tốt vào men răng. Zirconia và composite chế tác tại labo cũng có thể dùng. Bác sĩ chọn theo độ dày còn lại, lực nhai và khả năng dán. Xem [các loại răng sứ hiện nay](/bai-viet/cac-loai-rang-su-hien-nay).
+
+## Quy trình
+
+- Lấy bỏ sâu răng, miếng trám cũ
+- Tạo hình lỗ, lấy dấu hoặc [quét kỹ thuật số](/bai-viet/lay-dau-rang-ky-thuat-so)
+- Trám tạm
+- Thử miếng sứ, dán và chỉnh khớp cắn
+
+## Chăm sóc
+
+Chải răng, dùng chỉ như răng thật. Đi khám khi thấy cộm, ê kéo dài hoặc chỉ nha khoa bị tưa ở viền. Người [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong) nên hỏi về máng bảo vệ.
+
+## Câu hỏi đáng hỏi
+
+Khi được khuyên bọc một răng hàm, bạn có thể hỏi: "**Răng này làm onlay được không, vì sao?**" Câu trả lời cho thấy bác sĩ đã cân nhắc việc giữ lại răng thật đến đâu.
+
+## Nguồn tham khảo
+
+- [Inlay, onlay, overlay sứ và composite, J Dent Res 2016](${pubmed(27287305)})
+- [Răng chữa tuỷ được bọc hoặc làm onlay, Eur J Prosthodont Restor Dent 2024](${pubmed(37549135)})
+`,
+  },
+  {
+    slug: "chi-nha-khoa-tam-nuoc-ban-chai-ke",
+    title: "Chỉ nha khoa, tăm nước, bàn chải kẽ: răng sứ dùng loại nào?",
+    excerpt: "Cách chọn dụng cụ làm sạch kẽ cho răng bọc sứ, cầu răng và implant. Nghiên cứu nói gì, cách dùng đúng từng loại và lỗi thường gặp làm nướu chảy máu.",
+    cover: "white",
+    body: `
+Bàn chải không vào được kẽ răng, trong khi viền răng sứ lại nằm đúng chỗ đó. Vì vậy, làm sạch kẽ mỗi ngày là việc quan trọng nhất để giữ răng sứ. **Dụng cụ tốt nhất là loại vừa với kẽ răng và bạn chịu dùng đều.**
+
+## Chọn nhanh theo tình trạng răng
+
+| Tình trạng | Nên thử trước |
+| Răng khít, mão đơn | Chỉ nha khoa |
+| Kẽ rộng, nướu tụt | Bàn chải kẽ đúng cỡ |
+| Cầu răng sứ | Chỉ có đầu cứng, bàn chải kẽ |
+| Implant | Bàn chải kẽ, chỉ to bản, tăm nước |
+| Tay yếu, khó cầm chỉ | Tăm nước, cán giữ chỉ |
+
+## Nghiên cứu nói gì?
+
+Một [tổng quan Cochrane năm 2019](${pubmed(30968949)}) cho thấy dùng thêm chỉ nha khoa hoặc bàn chải kẽ **có thể** giảm viêm nướu hoặc mảng bám nhiều hơn chỉ chải răng. Với tăm nước và tăm làm sạch, bằng chứng còn ít và chưa thống nhất.
+
+Độ chắc chắn chung ở mức thấp. Tuy vậy, đây là thói quen rẻ, ít rủi ro và vẫn được nha sĩ khuyên dùng.
+
+## Dùng chỉ nha khoa với răng sứ
+
+- Lấy khoảng 40 đến 50 cm chỉ, quấn vào hai ngón giữa.
+- Đưa chỉ qua kẽ nhẹ nhàng, không giật mạnh xuống nướu.
+- Ôm chỉ theo hình chữ C quanh từng răng, kéo lên xuống.
+- Dùng đoạn chỉ sạch cho kẽ tiếp theo.
+
+Dùng chỉ đúng cách **không làm bung răng sứ** đã gắn chắc. Nếu chỉ kéo răng nhúc nhích, răng đó đã lỏng từ trước và cần được khám.
+
+Với răng tạm, hãy rút chỉ ra theo chiều ngang thay vì giật lên.
+
+## Dùng bàn chải kẽ
+
+- Chọn cỡ vừa khít nhẹ, không phải cố ép.
+- Có thể cần hai cỡ khác nhau cho các kẽ khác nhau.
+- Đẩy qua lại vài lần, không xoay mạnh.
+- Rửa sạch, để khô và thay khi lông xoè.
+
+Với implant, nên chọn loại lõi bọc nhựa để tránh làm xước bề mặt.
+
+{{white|Phôi Zolid HT+ White}}
+
+## Dùng tăm nước
+
+- Bắt đầu ở áp lực thấp, dùng nước ấm.
+- Đưa tia nước dọc viền nướu, dừng ngắn ở mỗi kẽ.
+- Cúi xuống bồn, hé miệng cho nước chảy ra.
+
+Tăm nước rửa trôi thức ăn tốt ở cầu răng và implant. Nhưng nó không thay hoàn toàn việc cọ sạch mảng bám.
+
+## Làm sạch dưới cầu răng
+
+Cầu răng dính liền nên chỉ không luồn từ trên xuống được. Hãy dùng chỉ có đầu cứng, luồn ngang dưới nhịp cầu rồi kéo qua lại. Bỏ qua chỗ này dễ gây [hôi miệng](/bai-viet/boc-rang-su-bi-hoi-mieng) và sâu răng trụ.
+
+## Chảy máu khi dùng chỉ có nên ngừng không?
+
+Thường là không. Nướu viêm nhẹ dễ chảy máu và hay giảm sau một đến hai tuần làm sạch đều. Hãy đi khám nếu máu chảy nhiều, kéo dài hơn hoặc kèm sưng, mủ. Người dùng thuốc chống đông nên hỏi bác sĩ.
+
+## Còn nước súc miệng?
+
+Nước súc miệng không thay được việc làm sạch kẽ. Loại chứa chlorhexidine dùng từ 4 tuần trở lên có thể **làm răng nhiễm màu**, theo một [tổng quan Cochrane năm 2017](${pubmed(28362061)}). Chỉ dùng theo chỉ định.
+
+## Thứ tự buổi tối gợi ý
+
+- Làm sạch kẽ
+- Chải răng 2 phút với kem có fluor
+- Nhổ bọt, hạn chế súc lại bằng nhiều nước
+- Đeo máng hoặc hàm duy trì nếu có
+
+Xem thêm [cách chăm sóc răng bọc sứ zirconia](/bai-viet/cham-soc-rang-boc-su-zirconia).
+
+## Nguồn tham khảo
+
+- [Dụng cụ làm sạch kẽ răng tại nhà, Cochrane 2019](${pubmed(30968949)})
+- [Nước súc miệng chlorhexidine, Cochrane 2017](${pubmed(28362061)})
+- [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
 ];
