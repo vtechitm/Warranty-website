@@ -195,6 +195,17 @@ describe("tooth units & activation", () => {
     expect((await listUnitBalances(ctx.labAUser))[0].balance).toBe(0);
   });
 
+  it("cards activated at the same moment with the same new lot number all go through", async () => {
+    const { batch } = await unusedCode();
+    const codes = await prisma.warrantyCode.findMany({ where: { batchId: batch.id }, orderBy: { serial: "asc" }, take: 3 });
+    const input = activationInput({ materialLotNumber: "LOT-NEW-RACE" });
+    const results = await Promise.allSettled(codes.map((c) => activateWarranty(ctx.labAUser, c.code, input)));
+    expect(results.map((r) => (r.status === "rejected" ? String(r.reason) : "ok"))).toEqual(["ok", "ok", "ok"]);
+    const lots = await prisma.materialLot.findMany({ where: { lotNumber: "LOT-NEW-RACE" }, include: { units: true } });
+    expect(lots).toHaveLength(1);
+    expect(lots[0].units).toHaveLength(3 * input.restoration.teeth.length);
+  });
+
   it("8. expiration date follows the lab's warranty (120 months from installation)", async () => {
     const { code } = await unusedCode();
     const r = await activateWarranty(ctx.labAUser, code.code, activationInput({ warrantyMonths: 120 }));

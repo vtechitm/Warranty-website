@@ -173,11 +173,10 @@ export async function activateWarranty(actor: Actor, rawCode: string, input: Act
 
       let materialLotId: string | null = null;
       if (input.restoration.materialLotNumber) {
-        const lot = await tx.materialLot.upsert({
-          where: { productId_lotNumber: { productId: wc.productId, lotNumber: input.restoration.materialLotNumber } },
-          create: { productId: wc.productId, lotNumber: input.restoration.materialLotNumber },
-          update: {},
-        });
+        // Not upsert: it reads, then inserts, so cards activated together with the same new lot number would collide.
+        const key = { productId: wc.productId, lotNumber: input.restoration.materialLotNumber };
+        await tx.materialLot.createMany({ data: [key], skipDuplicates: true });
+        const lot = await tx.materialLot.findUniqueOrThrow({ where: { productId_lotNumber: key } });
         materialLotId = lot.id;
       }
 
