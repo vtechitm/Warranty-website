@@ -13,6 +13,8 @@ export function brandPageMetadata(p: {
   title: string;
   description?: string | null;
   image?: string | null;
+  /** Square tab icon uploaded by the brand; the drawn initial is used without it. */
+  icon?: string | null;
   article?: { publishedTime?: string; modifiedTime?: string };
 }): Metadata {
   const url = `${p.site}${p.path}` || p.site;
@@ -25,7 +27,7 @@ export function brandPageMetadata(p: {
     description,
     alternates: { canonical: url },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-    icons: { icon: [{ url: `/brand-icon/${p.brand.slug}`, type: "image/svg+xml", sizes: "any" }] },
+    icons: { icon: p.icon ? [{ url: p.icon }] : [{ url: `/brand-icon/${p.brand.slug}`, type: "image/svg+xml", sizes: "any" }] },
     openGraph: p.article ? { ...og, type: "article", ...p.article } : { ...og, type: "website" },
     twitter: { card: "summary_large_image", title: p.title, description, images },
   };
@@ -40,5 +42,6 @@ export function brandMetadata(brand: { name: string; slug: string }, seo: Landin
     title: seo.title ?? `${brand.name}, truy xuất nguồn gốc chính hãng`,
     description: seo.description ?? `Tra cứu nguồn gốc xuất xứ và bảo hành răng sứ ${brand.name} chính hãng.`,
     image: seo.ogImageUrl,
+    icon: seo.iconUrl,
   });
 }

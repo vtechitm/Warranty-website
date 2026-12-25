@@ -20,6 +20,7 @@ export async function articleListMetadata(slug?: string): Promise<Metadata> {
     title: `Kiến thức răng sứ ${page.brand.name}: các dòng, chi phí, chăm sóc`,
     description: `Bài viết về răng sứ ${page.brand.name}: các dòng phôi, cách chọn cho từng vị trí răng, chi phí, chăm sóc và cách kiểm tra chính hãng.`,
     image: page.content.seo.ogImageUrl,
+    icon: page.content.seo.iconUrl,
   });
 }
 
@@ -46,6 +47,7 @@ export async function articleMetadata(articleSlug: string, slug?: string): Promi
     title: article.title.toLowerCase().includes(page.brand.name.toLowerCase()) ? article.title : `${article.title} | ${page.brand.name}`,
     description: article.excerpt,
     image: article.coverUrl ?? page.content.seo.ogImageUrl,
+    icon: page.content.seo.iconUrl,
     article: { publishedTime: article.publishedAt?.toISOString(), modifiedTime: article.updatedAt.toISOString() },
   });
 }

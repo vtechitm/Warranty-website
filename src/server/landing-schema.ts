@@ -36,7 +36,8 @@ export const LANDING_PALETTES = ["atelier", "brand"] as const;
 export const landingSchema = z.object({
   /** atelier: limewash paper with the brand colour as a small signal. brand: white page in the brand's own colours. */
   palette: z.enum(LANDING_PALETTES).default("atelier"),
-  seo: z.object({ title: text(70), description: text(160), ogImageUrl: imageUrl }).default({}),
+  /** iconUrl: square picture for the browser tab and Google results; without it the brand initial is drawn. */
+  seo: z.object({ title: text(70), description: text(160), ogImageUrl: imageUrl, iconUrl: imageUrl }).default({}),
   /** Heading over the product rail. */
   range: z.object({ title: text(90), lead: text(220) }).default({}),
   hero: z.object({ logoUrl: imageUrl, eyebrow: text(40), title: text(90), subtitle: text(220), imageUrl, mobileImageUrl: imageUrl }).default({}),

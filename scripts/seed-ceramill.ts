@@ -2,7 +2,8 @@
  * Creates (or refreshes) the Ceramill brand and its brand page: downloads each picture from Amann Girrbach, stores it
  * as a brand asset (WebP, resized) and writes the page content. Safe to run again: it keeps a page the marketing team
  * has already edited unless --force is given.
- *   npx tsx --env-file=.env scripts/seed-ceramill.ts [--force | --text]
+ *   npx tsx --env-file=.env scripts/seed-ceramill.ts [--force | --text | --icon]
+ * --icon only sets the browser-tab icon and leaves everything else as it is.
  * --text keeps the pictures already stored and only rewrites the words from prisma/ceramill-landing.ts.
  */
 import { randomUUID } from "node:crypto";
@@ -17,13 +18,24 @@ import { storedImageUrls } from "./ceramill-images";
 
 const force = process.argv.includes("--force");
 const textOnly = process.argv.includes("--text");
+const iconOnly = process.argv.includes("--icon");
+
+/** The symbol at the left of a wide SVG logo, centred in a transparent square. `part` is its share of the logo width. */
+async function symbolSquare(svg: Buffer, part: number, size: number) {
+  const logo = await sharp(svg, { density: 900 }).png().toBuffer();
+  const { width = 0, height = 0 } = await sharp(logo).metadata();
+  const symbol = await sharp(logo).extract({ left: 0, top: 0, width: Math.round(width * part), height }).toBuffer();
+  const pad = Math.round(size * 0.04);
+  const trimmed = await sharp(symbol).trim().resize(size - 2 * pad, size - 2 * pad, { fit: "contain", background: "#0000" }).toBuffer();
+  return sharp(trimmed).extend({ top: pad, bottom: pad, left: pad, right: pad, background: "#0000" });
+}
 
 async function storeImage(brandId: string, key: CeramillImage) {
   const src = CERAMILL_IMAGES[key];
   const res = await fetch(src.url, { headers: { "User-Agent": "Vtech brand page seed" } });
   if (!res.ok) throw new Error(`${key}: HTTP ${res.status} for ${src.url}`);
   const input = Buffer.from(await res.arrayBuffer());
-  const img = sharp(input, { density: 300 }).resize({ width: src.width, withoutEnlargement: !src.url.endsWith(".svg") });
+  const img = "symbol" in src ? await symbolSquare(input, src.symbol, src.width) : sharp(input, { density: 300 }).resize({ width: src.width, withoutEnlargement: !src.url.endsWith(".svg") });
   const png = "format" in src && src.format === "png";
   const body = png ? await img.png({ compressionLevel: 9 }).toBuffer() : await img.webp({ quality: 82 }).toBuffer();
   const name = `${randomUUID()}.${png ? "png" : "webp"}`;
@@ -37,7 +49,7 @@ function resolveImages(value: unknown, urls: Record<string, string>): unknown {
   if (Array.isArray(value)) return value.map((v) => resolveImages(v, urls));
   if (value && typeof value === "object") {
     return Object.fromEntries(
-      Object.entries(value).map(([k, v]) => [k, /(?:imageUrl|logoUrl|ogImageUrl)$/.test(k) && typeof v === "string" ? urls[v] ?? v : resolveImages(v, urls)]),
+      Object.entries(value).map(([k, v]) => [k, /(?:imageUrl|logoUrl|ogImageUrl|iconUrl)$/.test(k) && typeof v === "string" ? urls[v] ?? v : resolveImages(v, urls)]),
     );
   }
   return value;
@@ -49,6 +61,13 @@ async function main() {
   console.log(`${existing ? "Found" : "Created"} brand ${brand.name} (${brand.id})`);
 
   const current = landingSchema.safeParse(brand.landingConfig);
+  if (iconOnly) {
+    if (!current.success) throw new Error("The stored page does not parse; run with --force instead.");
+    if (current.data.seo.iconUrl && !force) return console.log("The page already has an icon; nothing changed.");
+    current.data.seo.iconUrl = await storeImage(brand.id, "icon");
+    await prisma.brand.update({ where: { id: brand.id }, data: { landingConfig: current.data as unknown as Prisma.InputJsonValue } });
+    return console.log(`Icon set: ${current.data.seo.iconUrl}`);
+  }
   if (textOnly) {
     if (!current.success) throw new Error("The stored page does not parse; run with --force instead.");
     const urls = storedImageUrls(current.data);

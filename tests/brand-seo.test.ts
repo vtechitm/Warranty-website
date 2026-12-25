@@ -64,9 +64,12 @@ describe("search engine files", () => {
   it("canonical address is the primary domain, whatever host served the page", async () => {
     const site = await brandSiteUrl(ctx.brand);
     expect(site).toBe("https://brand.example");
-    const meta = brandMetadata(ctx.brand, { title: null, description: null, ogImageUrl: null }, site);
+    const meta = brandMetadata(ctx.brand, { title: null, description: null, ogImageUrl: null, iconUrl: null }, site);
     expect(meta.alternates?.canonical).toBe("https://brand.example");
     expect(String(meta.metadataBase)).toBe("https://brand.example/");
+    expect(meta.icons).toMatchObject({ icon: [{ url: `/brand-icon/${ctx.brand.slug}` }] });
+    const own = brandMetadata(ctx.brand, { title: null, description: null, ogImageUrl: null, iconUrl: "https://cdn.example/i.png" }, site);
+    expect(own.icons).toEqual({ icon: [{ url: "https://cdn.example/i.png" }] });
   });
 
   it("sitemap lists published articles only, and only on brand domains", async () => {

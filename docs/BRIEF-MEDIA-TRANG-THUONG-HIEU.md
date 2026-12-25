@@ -43,3 +43,5 @@ thông tin thương hiệu chung, cách bàn giao và checklist.
   Mục `##` tự vào mục lục. Mỗi bài nên có 2–4 liên kết tới bài khác và ghi nguồn cho số liệu.
 - 8 bài khởi đầu của Ceramill: `prisma/ceramill-articles.ts`, nạp bằng `scripts/seed-ceramill-articles.ts`
   (không ghi đè bài đã có, trừ khi thêm `--force`).
+- Icon trên tab trình duyệt: ảnh vuông, PNG nền trong, từ 192×192, chỉ gồm biểu tượng (không kèm chữ vì tab rất nhỏ).
+  Tải lên ở mục SEO của trang thương hiệu. Bỏ trống thì hệ thống vẽ chữ cái đầu của tên thương hiệu.

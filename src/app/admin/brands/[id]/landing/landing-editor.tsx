@@ -227,6 +227,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
             <Text label="Mô tả" max={160} value={c.seo.description} onChange={(v) => patchObj("seo", { description: v })} area />
           </div>
           <ImageField brandId={brandId} label="Ảnh chia sẻ (1200×630)" value={c.seo.ogImageUrl} onChange={(v) => patchObj("seo", { ogImageUrl: v })} />
+          <ImageField brandId={brandId} label="Icon trên tab trình duyệt (vuông, PNG nền trong, từ 192×192)" value={c.seo.iconUrl} onChange={(v) => patchObj("seo", { iconUrl: v })} />
         </div>
       </Section>
 

@@ -14,6 +14,8 @@ const AG = "https://www.amanngirrbach.com/en-gb/wp-content/uploads/sites/2";
 /** Source pictures (Amann Girrbach AG). `width` is the size the seed script stores, as WebP. */
 export const CERAMILL_IMAGES = {
   logo: { url: "https://www.amanngirrbach.com/en-gb/wp-content/themes/basalt-two-oh/public/images/icons/ag-logo.e43f64.svg", width: 760, format: "png" },
+  // The three arcs at the left of the logo (35 of its 251 units), as a square for the browser tab.
+  icon: { url: "https://www.amanngirrbach.com/en-gb/wp-content/themes/basalt-two-oh/public/images/icons/ag-logo.e43f64.svg", width: 192, format: "png", symbol: 35 / 251 },
   hero: { url: `${AG}/2026/09/zolid-lunaris-material-4.jpg`, width: 1200 },
   material: { url: `${AG}/2026/09/zolid-ht-white-material-1.jpg`, width: 900 },
   hq: { url: `${AG}/2026/06/amann-girrbach-headquarter-maeder-austria.jpg`, width: 1600 },
@@ -30,7 +32,7 @@ export const CERAMILL_IMAGES = {
   caseFx: { url: `${AG}/2026/10/zolid-fx-multilayer-schauarbeit-1.jpg`, width: 800 },
   caseDrs: { url: `${AG}/2026/10/zolid-drs-schauarbeit-1.jpg`, width: 800 },
   casePreshades: { url: `${AG}/2026/10/zolid-ht-preshades-schauarbeit-1.jpg`, width: 800 },
-} as const satisfies Record<string, { url: string; width: number; format?: "png" }>;
+} as const satisfies Record<string, { url: string; width: number; format?: "png"; symbol?: number }>;
 
 export type CeramillImage = keyof typeof CERAMILL_IMAGES;
 
@@ -53,6 +55,7 @@ export const CERAMILL_LANDING: LandingInput = {
     title: "Răng sứ Ceramill Zolid: các dòng, tra cứu chính hãng",
     description: "Răng sứ Ceramill từ phôi zirconia Zolid sản xuất tại châu Âu. So sánh 7 dòng, xem ca phục hình thật và nhập mã trên thẻ để kiểm tra chính hãng.",
     ogImageUrl: "og",
+    iconUrl: "icon",
   },
   hero: {
     logoUrl: "logo",
