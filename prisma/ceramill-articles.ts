@@ -20,6 +20,14 @@ const CLINIC = "https://my.clevelandclinic.org/health/treatments/10923-dental-cr
 const VENEERS = "https://my.clevelandclinic.org/health/treatments/23522-dental-veneers";
 const BRIDGES = "https://my.clevelandclinic.org/health/treatments/10921-dental-bridges";
 const BREATH = "https://my.clevelandclinic.org/health/symptoms/17771-bad-breath-halitosis";
+const BRUXISM = "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism";
+const ROOT_CANAL = "https://my.clevelandclinic.org/health/treatments/21759-root-canal";
+const GUMS = "https://my.clevelandclinic.org/health/diseases/10950-gingivitis-and-periodontal-disease-gum-disease";
+const IMPLANTS = "https://my.clevelandclinic.org/health/treatments/10903-dental-implants";
+const NIDCR_DIABETES = "https://www.nidcr.nih.gov/health-info/diabetes";
+const ADA_PREGNANCY = "https://www.ada.org/resources/ada-library/oral-health-topics/pregnancy";
+const ADA_WHITENING = "https://www.ada.org/resources/ada-library/oral-health-topics/whitening";
+const MRI = "https://www.radiologyinfo.org/en/info/safety-mr";
 const pubmed = (id: number) => `https://pubmed.ncbi.nlm.nih.gov/${id}/`;
 
 export const CERAMILL_ARTICLES: CeramillArticle[] = [
@@ -1006,6 +1014,1343 @@ Yêu cầu ghi tên vật liệu, hãng và dòng vào phiếu điều trị. V�
 - [So sánh độ bền và độ trong của zirconia và lithium disilicate, J Prosthet Dent 2018](${pubmed(29807742)})
 - [Amann Girrbach, danh mục phôi zirconia](${MAKER})
 - [Ivoclar, IPS e.max CAD](https://www.ivoclar.com/en_gb/ipsemaxcad)
+`,
+  },
+  {
+    slug: "tieu-duong-lam-rang-su",
+    title: "Người tiểu đường có làm răng sứ được không?",
+    excerpt: "Người tiểu đường vẫn có thể bọc răng sứ hoặc làm cầu răng khi đường huyết ổn định và nướu khoẻ. Những việc cần chuẩn bị, báo bác sĩ và chăm sóc sau đó.",
+    cover: "white",
+    body: `
+Người tiểu đường **vẫn có thể làm răng sứ**. Hai điều kiện quan trọng là đường huyết được kiểm soát và nướu đã ổn định. Bác sĩ nha khoa cần biết bệnh của bạn ngay từ buổi khám đầu.
+
+## Tiểu đường ảnh hưởng đến răng miệng thế nào?
+
+[Viện Nghiên cứu Nha khoa Hoa Kỳ (NIDCR)](${NIDCR_DIABETES}) nêu các vấn đề hay gặp:
+
+- Nguy cơ bệnh nướu cao hơn
+- Khô miệng, dễ nhiễm nấm miệng
+- Vết thương lâu lành hơn
+
+Mối liên hệ này có hai chiều: bệnh nướu cũng có thể làm đường huyết khó kiểm soát hơn. Vì vậy, chữa nướu không chỉ để làm răng cho đẹp.
+
+## Vì sao phải chữa nướu trước?
+
+Răng sứ cần một nền nướu khoẻ. Nướu viêm dễ chảy máu, khiến lấy dấu kém chính xác. Sau khi điều trị, viền nướu có thể thay đổi vị trí. Nếu gắn răng sứ khi nướu còn viêm, viền răng có thể lộ ra về sau.
+
+## Chuẩn bị trước buổi hẹn
+
+- Mang theo kết quả đường huyết hoặc HbA1c gần nhất
+- Ghi lại các thuốc đang dùng, gồm cả insulin và thuốc chống đông
+- Hỏi bác sĩ điều trị tiểu đường về thời điểm phù hợp nếu cần thủ thuật
+- Ăn uống và dùng thuốc đúng giờ, trừ khi được dặn khác
+- Chọn giờ hẹn không trùng bữa ăn, mang theo đồ ngọt phòng khi hạ đường huyết
+
+Nếu thấy run, vã mồ hôi, choáng khi đang làm răng, hãy ra hiệu cho bác sĩ dừng lại ngay.
+
+## Bọc sứ, cầu răng hay implant?
+
+| Phương án | Lưu ý với người tiểu đường |
+| Bọc răng sứ | Không phẫu thuật, cần nướu ổn định |
+| Cầu răng sứ | Không phẫu thuật, phải làm sạch kỹ dưới nhịp cầu |
+| Implant | Có phẫu thuật, cần kiểm soát đường huyết tốt |
+
+[Cleveland Clinic](${IMPLANTS}) xếp tiểu đường không kiểm soát vào nhóm không phù hợp với implant. Khi bệnh đã ổn định, bác sĩ sẽ đánh giá từng trường hợp. Xem thêm: [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+{{white|Phôi Zolid HT+ White}}
+
+## Chăm sóc sau khi làm răng
+
+- Chải răng 2 lần một ngày, làm sạch kẽ mỗi ngày
+- Uống đủ nước nếu hay khô miệng
+- Khám răng đều hơn nếu bác sĩ đề nghị, vì bệnh nướu dễ tái phát
+- Tiếp tục theo dõi đường huyết
+
+## Dấu hiệu cần đi khám sớm
+
+- Nướu sưng, chảy máu, có mủ
+- Vết loét trong miệng lâu lành
+- Răng lung lay
+- Đau hoặc sốt sau thủ thuật
+
+Người tiểu đường không nên chờ xem có tự hết không, vì nhiễm trùng có thể diễn tiến nhanh hơn.
+
+## Loại sứ nào phù hợp?
+
+Bệnh tiểu đường không quyết định loại sứ. Việc chọn vẫn dựa vào vị trí răng, lực nhai và màu cùi răng, như ở bài [các loại răng sứ hiện nay](/bai-viet/cac-loai-rang-su-hien-nay). Điều đáng ưu tiên là viền răng khít và dễ làm sạch.
+
+## Nguồn tham khảo
+
+- [NIDCR, Diabetes & Oral Health](${NIDCR_DIABETES})
+- [Cleveland Clinic, Dental Implants](${IMPLANTS})
+- [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
+  {
+    slug: "mang-thai-co-boc-rang-su-duoc-khong",
+    title: "Mang thai có bọc răng sứ được không? Khi nào nên hoãn?",
+    excerpt: "Khám và chữa răng cần thiết trong thai kỳ được xem là an toàn. Bọc sứ chỉ để đẹp thì nên chờ sau sinh. Thời điểm phù hợp, chụp phim, thuốc tê và lưu ý.",
+    cover: "caseLunaris",
+    body: `
+Cần tách hai chuyện: **chữa răng cần thiết** và **làm răng để đẹp hơn**. Răng đau, sâu, nhiễm trùng thì nên được điều trị ngay cả khi mang thai. Còn bọc sứ thuần thẩm mỹ thì có thể chờ sau sinh.
+
+## Chữa răng khi mang thai có an toàn không?
+
+[Hiệp hội Nha khoa Hoa Kỳ (ADA)](${ADA_PREGNANCY}) cho biết việc khám, phòng ngừa và điều trị răng cần thiết là an toàn trong suốt thai kỳ. Hội Sản Phụ khoa Hoa Kỳ cũng ủng hộ quan điểm này.
+
+Hoãn điều trị một ổ nhiễm trùng có thể khiến vấn đề phức tạp hơn. Vì vậy, đừng tự chịu đau vì nghĩ mình không được chữa răng.
+
+## Thời điểm nào thuận tiện nhất?
+
+- **3 tháng đầu:** nhiều người buồn nôn, mệt. Vẫn điều trị được khi cần.
+- **3 tháng giữa:** thường thoải mái nhất cho việc không gấp.
+- **3 tháng cuối:** nằm ngửa lâu có thể khó chịu, choáng. Hãy xin đổi tư thế hoặc nghỉ giữa chừng.
+
+## Chụp phim và thuốc tê
+
+Phim X-quang răng có lượng tia rất thấp và được chụp khi thật sự cần cho chẩn đoán. Một số thuốc tê tại chỗ thường dùng trong nha khoa được ADA cho biết có thể dùng khi mang thai.
+
+Khí cười (nitrous oxide) là chuyện khác: ADA khuyên người mang thai tránh. Mọi loại thuốc giảm đau, kháng sinh đều cần bác sĩ chỉ định. Đừng dùng lại đơn cũ.
+
+## Khi nào nên hoãn bọc răng sứ?
+
+- Răng khoẻ, chỉ muốn trắng hoặc đều hơn
+- Đang nghén nhiều, dễ nôn khi lấy dấu
+- Nướu đang sưng do thay đổi nội tiết
+- Kế hoạch dài, nhiều răng, cần nhiều buổi
+
+Nướu dễ sưng và chảy máu hơn trong thai kỳ. Lấy dấu lúc này có thể kém chính xác, và viền nướu có thể thay đổi sau sinh.
+
+{{lunaris|Phôi Zolid Lunaris}}
+
+## Khi nào không nên chờ?
+
+- Răng vỡ lớn, có nguy cơ gãy thêm
+- Răng đã chữa tuỷ, cần được bảo vệ
+- Mão cũ bung, hở, thức ăn mắc vào
+- Đau, sưng, có mủ
+
+Bác sĩ có thể xử lý phần cấp thiết trước, gắn răng tạm, rồi hoàn thiện răng sứ sau sinh.
+
+## Cần báo gì cho nha sĩ?
+
+- Tuổi thai và ngày dự sinh
+- Thai kỳ có nguy cơ hay biến chứng không
+- Thuốc, vitamin đang dùng
+- Tên bác sĩ sản khoa để liên hệ khi cần
+
+## Đang cho con bú thì sao?
+
+Phần lớn việc làm răng vẫn thực hiện được. Hãy nói rõ là bạn đang cho con bú để bác sĩ chọn thuốc phù hợp.
+
+## Chăm sóc răng trong thai kỳ
+
+- Chải răng 2 lần một ngày với kem có fluor
+- Sau khi nôn, súc miệng bằng nước trước, đợi một lúc rồi mới chải
+- Dùng chỉ nha khoa mỗi ngày
+- Khám và làm sạch răng định kỳ
+
+Đang chuẩn bị mang thai và có răng cần bọc? Khám sớm giúp bạn có đủ thời gian. Tham khảo [quy trình bọc răng sứ](/bai-viet/quy-trinh-boc-rang-su).
+
+## Nguồn tham khảo
+
+- [ADA, Pregnancy](${ADA_PREGNANCY})
+`,
+  },
+  {
+    slug: "tay-trang-rang-khi-da-boc-su",
+    title: "Đã bọc răng sứ có tẩy trắng răng được không?",
+    excerpt: "Thuốc tẩy trắng chỉ làm trắng răng thật, không đổi màu răng sứ. Nên tẩy trắng trước khi bọc sứ, xử lý thế nào khi răng sứ và răng thật lệch màu nhau.",
+    cover: "preshades",
+    body: `
+**Tẩy trắng không làm răng sứ trắng hơn.** Theo [Hiệp hội Nha khoa Hoa Kỳ (ADA)](${ADA_WHITENING}), chỉ răng thật mới đổi màu khi tẩy. Mão sứ, veneer và miếng trám giữ nguyên màu ban đầu.
+
+Vì vậy, nếu bạn định vừa tẩy trắng vừa bọc sứ, **thứ tự rất quan trọng**.
+
+## Nên tẩy trắng trước hay bọc sứ trước?
+
+Tẩy trắng trước. Trình tự hợp lý là:
+
+- Khám, chữa sâu răng và viêm nướu
+- Tẩy trắng răng thật
+- Chờ màu răng ổn định, bác sĩ sẽ hẹn thời gian cụ thể
+- Lấy màu răng sứ theo màu mới
+- Làm và gắn răng sứ
+
+Làm ngược lại, răng thật trắng lên còn răng sứ đứng yên, hai bên sẽ lệch màu.
+
+## Đã có răng sứ rồi thì sao?
+
+| Tình huống | Hướng xử lý thường được cân nhắc |
+| Răng sứ sáng hơn răng thật | Tẩy trắng răng thật cho gần với răng sứ |
+| Răng sứ tối hơn răng thật | Tẩy trắng làm lệch thêm, cân nhắc thay răng sứ |
+| Răng sứ bám màu bề mặt | Làm sạch, đánh bóng tại nha khoa |
+| Răng sứ ở răng hàm, ít lộ | Thường không cần đổi |
+
+## Vì sao răng sứ trông như bị ố?
+
+Bề mặt sứ được đánh bóng tốt rất khó bám màu. Khi răng sứ trông tối đi, thường là do:
+
+- Cao răng, mảng bám từ trà, cà phê, thuốc lá
+- Bề mặt sứ bị xước hoặc mất độ bóng
+- Răng thật bên cạnh thay đổi màu
+- Nướu tụt để lộ chân răng, xem [đen viền nướu](/bai-viet/den-vien-nuou-khi-boc-rang-su)
+
+## Tẩy trắng có làm hỏng răng sứ không?
+
+Hãy báo bác sĩ về mọi răng sứ, veneer, miếng trám trước khi tẩy. Bác sĩ sẽ chọn sản phẩm và cách bảo vệ nướu phù hợp. Không nên tự mua thuốc tẩy nồng độ cao không rõ nguồn gốc.
+
+## Những cách không nên thử
+
+- Chà răng bằng baking soda, chanh, than hoạt tính
+- Dùng kem đánh răng nhiều hạt mài mỗi ngày
+- Tự cạo vết ố trên răng sứ
+
+Những cách này có thể làm xước sứ và mòn men răng thật. Bề mặt xước còn dễ bám màu hơn.
+
+{{preshades|Phôi Zolid HT+ Preshades}}
+
+## Muốn răng trắng, có cần bọc sứ?
+
+Không nhất thiết. Nếu răng khoẻ và chỉ ngả màu, tẩy trắng giữ được men răng nên đáng thử trước. Khi tẩy không đủ, có thể bàn đến [dán sứ veneer hay bọc răng sứ](/bai-viet/dan-su-veneer-hay-boc-rang-su).
+
+## Ai nên thận trọng khi tẩy trắng?
+
+- Răng đang ê buốt, mòn cổ răng
+- Có sâu răng hoặc viêm nướu chưa điều trị
+- Phụ nữ mang thai, cho con bú
+- Trẻ em và thanh thiếu niên
+
+Ê nhẹ trong thời gian tẩy là chuyện thường gặp. Nếu đau nhiều, hãy ngừng và liên hệ bác sĩ.
+
+## Giữ màu cho đều về lâu dài
+
+Răng thật vẫn ngả màu dần theo tuổi và thói quen ăn uống, còn răng sứ thì không. Để hai bên ít lệch, hãy hạn chế thuốc lá, súc miệng sau khi uống trà, cà phê và làm sạch răng định kỳ.
+
+Chưa chọn màu răng sứ? Đọc [cách đọc bảng màu VITA](/bai-viet/bang-mau-rang-su-vita).
+
+## Nguồn tham khảo
+
+- [ADA, Whitening](${ADA_WHITENING})
+`,
+  },
+  {
+    slug: "bang-mau-rang-su-vita",
+    title: "Bảng màu răng sứ VITA: A1, A2, B1, BL là gì?",
+    excerpt: "Cách đọc bảng màu răng sứ VITA với 16 màu từ A1 đến D4 và nhóm trắng sáng BL. Gợi ý chọn màu tự nhiên theo răng bên cạnh, màu da và ánh sáng.",
+    cover: "casePreshades",
+    body: `
+Khi bác sĩ nói "răng của anh chị màu A2", đó là một mã trong **bảng màu VITA**, thang màu răng được dùng phổ biến trong nha khoa. Hiểu mã này giúp bạn trao đổi đúng ý và tránh thất vọng khi nhận răng.
+
+## 16 màu VITA đọc thế nào?
+
+Chữ cái chỉ **tông màu**, con số chỉ **mức đậm**. Số càng lớn, răng càng đậm và tối.
+
+| Nhóm | Tông màu | Các mã |
+| A | Nâu đỏ | A1, A2, A3, A3.5, A4 |
+| B | Vàng đỏ | B1, B2, B3, B4 |
+| C | Xám | C1, C2, C3, C4 |
+| D | Xám đỏ | D2, D3, D4 |
+
+## BL là gì?
+
+BL là viết tắt của "bleach", nhóm màu trắng sáng như răng đã tẩy trắng. Nhóm này sáng hơn 16 màu tự nhiên ở trên. Với phôi Ceramill, [Zolid Lunaris và Zolid Bion](/bai-viet/rang-su-ceramill-cho-rang-cua) có 16 màu VITA cùng các màu từ BL0 đến BL4.
+
+Trong nhóm BL, số càng nhỏ thường càng sáng. BL0 là mức rất trắng, dễ nhận ra khi đứng cạnh răng tự nhiên.
+
+## Chọn màu nào cho tự nhiên?
+
+- **Làm một hoặc hai răng:** chọn theo răng bên cạnh, không theo sở thích.
+- **Làm cả hàm trên:** nhìn cùng màu răng hàm dưới, vì hai hàm lộ ra cùng lúc khi cười.
+- **So với lòng trắng mắt:** nhiều bác sĩ dùng cách này làm mốc. Răng trắng hơn hẳn lòng trắng mắt dễ trông giả.
+- **Muốn trắng hơn:** [tẩy trắng răng thật trước](/bai-viet/tay-trang-rang-khi-da-boc-su), rồi mới lấy màu răng sứ.
+
+## Vì sao răng thật không chỉ có một màu?
+
+Cổ răng thường ấm và đậm hơn, rìa cắn trong và nhạt hơn. Một mã màu chỉ mô tả tông chính. Độ trong, độ bóng và cách chuyển màu mới làm răng trông thật.
+
+Phôi nhiều lớp có sẵn chuyển màu từ cổ đến rìa cắn. Phôi trắng thì để kỹ thuật viên nhuộm riêng cho từng người.
+
+{{casePreshades|Cầu răng từ phôi Zolid HT+ Preshades}}
+
+## So màu bằng mắt hay bằng máy?
+
+Một [tổng quan năm 2012](${pubmed(23034418)}) cho thấy máy đo màu có thể cho kết quả chính xác và ổn định hơn mắt thường, dù cần thêm nghiên cứu tốt. Trên thực tế, nhiều phòng khám kết hợp cả hai và gửi kèm ảnh chụp cho labo.
+
+## Mẹo khi đi so màu răng
+
+- So màu **đầu buổi hẹn**, trước khi răng bị khô. Răng khô trông trắng hơn thực tế.
+- Đứng gần cửa sổ, xem dưới ánh sáng ban ngày.
+- Không tô son đậm, tránh mặc áo màu quá rực.
+- Làm sạch răng trước, để cao răng và vết ố không đánh lừa mắt.
+- Xin chụp ảnh răng cạnh thanh so màu để lưu lại.
+
+## Màu cùi răng ảnh hưởng ra sao?
+
+Sứ càng trong thì màu bên dưới càng dễ lộ. Hai người cùng chọn A1 vẫn có thể ra hai kết quả khác nhau nếu một người có cùi răng sẫm. Hãy hỏi bác sĩ có cần dòng che màu tốt hơn không, xem [bảng độ trong của các dòng Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Gắn rồi có đổi màu được không?
+
+Không. Màu nằm trong sứ và được cố định khi nung. Vì vậy hãy **thử răng trước khi gắn vĩnh viễn**, soi gương dưới nhiều nguồn sáng và rủ người thân cùng xem.
+
+## Câu hỏi thường gặp
+
+### A1 và B1, màu nào trắng hơn?
+
+Cả hai đều thuộc nhóm sáng trong thang VITA. A1 hơi ấm hơn, B1 thường được cảm nhận sáng và ngả vàng nhẹ. Nên nhìn thanh màu thật thay vì ảnh trên mạng, vì màn hình hiển thị sai màu.
+
+### Người lớn tuổi nên chọn màu nào?
+
+Không có quy định. Răng thật thường đậm dần theo tuổi, nên chọn quá trắng có thể lệch với các răng còn lại.
+
+## Nguồn tham khảo
+
+- [Tổng quan về phương pháp so màu răng, Quintessence Int 2012](${pubmed(23034418)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "nghien-rang-co-boc-rang-su-duoc-khong",
+    title: "Nghiến răng có bọc răng sứ được không? Lưu ý chọn sứ",
+    excerpt: "Người nghiến răng vẫn có thể bọc sứ nếu kiểm soát lực, chọn đúng vật liệu và đeo máng ban đêm. Dấu hiệu nghiến răng và điều cần bàn trước với bác sĩ.",
+    cover: "bion",
+    body: `
+Người nghiến răng **vẫn có thể bọc răng sứ**. Nhưng lực nghiến mạnh và lặp lại khiến kế hoạch phải khác: chọn vật liệu bền, chỉnh khớp cắn kỹ và thường cần **máng chống nghiến** khi ngủ.
+
+## Làm sao biết mình nghiến răng?
+
+Nhiều người nghiến khi ngủ mà không hay. [Cleveland Clinic](${BRUXISM}) nêu các dấu hiệu:
+
+- Nhức đầu hoặc đau mặt vào buổi sáng
+- Mỏi, đau cơ hàm
+- Đau tai, ù tai
+- Khó há hoặc ngậm miệng
+- Đau khi ăn
+
+Người ngủ cùng nghe tiếng ken két, hoặc bác sĩ thấy răng mòn phẳng, cũng là gợi ý rõ.
+
+## Vì sao phải nói với bác sĩ trước?
+
+Nếu nghiến răng không được phát hiện, sứ có thể mẻ, bung hoặc làm đau khớp hàm. Bác sĩ cần biết để:
+
+- Chọn dòng sứ có độ bền phù hợp
+- Thiết kế mặt nhai ít điểm chạm mạnh
+- Chỉnh khớp cắn khi đưa hàm sang bên
+- Lên kế hoạch làm máng bảo vệ
+
+## Nghiên cứu nói gì?
+
+Bằng chứng hiện còn hạn chế:
+
+- Một [phân tích gộp năm 2018](${pubmed(28967401)}) thấy nghiến răng làm tăng nguy cơ hỏng **veneer răng cửa**. Với phục hình sứ nói chung, dữ liệu chưa đủ để kết luận.
+- Một [tổng quan năm 2022](${pubmed(34615842)}) xem zirconia nguyên khối là lựa chọn khả thi cho mão đơn, nhất là vùng răng sau. Riêng nghiên cứu có người nghiến răng cho kết quả về độ kín của viền răng kém hơn hẳn. Các nghiên cứu này chỉ theo dõi trung bình khoảng một năm.
+
+Nói ngắn gọn: vật liệu bền giúp ích, nhưng không thay được việc kiểm soát lực nghiến.
+
+## Chọn loại sứ nào?
+
+| Vị trí | Hướng thường được cân nhắc |
+| Răng hàm | Zirconia nguyên khối, dòng bền |
+| Răng cửa | Zirconia nhiều lớp có độ bền cao hơn |
+| Cầu răng | Dòng được chỉ định cho cầu dài |
+| Veneer | Cân nhắc kỹ, bàn về máng bảo vệ |
+
+Trong Ceramill Zolid, Bion và HT+ White có độ bền 1.100 MPa, ZI 1.200 MPa, còn FX Multilayer 700 MPa, theo [hãng](${MAKER}). Xem [bảng so sánh đầy đủ](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+**Nguyên khối** là từ đáng nhớ: răng phay từ một khối, không có lớp sứ phủ bên ngoài để bong.
+
+{{bion|Phôi Zolid Bion}}
+
+## Zirconia cứng quá có làm mòn răng đối diện?
+
+Bề mặt đánh bóng kỹ gây mòn ở mức chấp nhận được trong [các nghiên cứu trên người](${pubmed(33616572)}). Nhưng các nghiên cứu này theo dõi ngắn, và người nghiến răng cần được kiểm tra đều hơn. Sau mỗi lần mài chỉnh, răng sứ phải được đánh bóng lại.
+
+## Máng chống nghiến dùng thế nào?
+
+- Làm riêng theo hàm của bạn, thường đeo khi ngủ
+- Lấy dấu **sau khi** gắn răng sứ, vì máng cũ sẽ không còn vừa
+- Rửa bằng nước mát, để khô, cất trong hộp
+- Mang theo khi tái khám để kiểm tra vết mòn
+
+Máng bảo vệ răng nhưng không chữa nguyên nhân gây nghiến.
+
+## Giảm nghiến răng bằng cách nào?
+
+- Giảm căng thẳng, ngủ đủ giấc
+- Hạn chế cà phê, rượu, thuốc lá, nhất là buổi tối
+- Khám nếu bạn ngáy to hoặc nghi ngưng thở khi ngủ
+- Hỏi bác sĩ kê đơn nếu nghiến răng xuất hiện sau khi dùng thuốc mới
+
+## Khi nào nên hoãn bọc sứ?
+
+Khi hàm đang đau, há miệng khó hoặc khớp cắn chưa ổn định. Điều trị những vấn đề này trước giúp răng sứ có cơ hội bền hơn.
+
+Nếu răng sứ đã bị mẻ vì nghiến, đọc [răng sứ bị vỡ, mẻ phải làm sao](/bai-viet/rang-su-bi-vo-me-roi-ra).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Bruxism](${BRUXISM})
+- [Nghiến răng và phục hình sứ, J Prosthet Dent 2018](${pubmed(28967401)})
+- [Zirconia nguyên khối trên răng thật, J Prosthodont Res 2022](${pubmed(34615842)})
+- [Độ mòn răng đối diện zirconia, Int J Prosthodont 2021](${pubmed(33616572)})
+`,
+  },
+  {
+    slug: "rang-su-bi-vo-me-roi-ra",
+    title: "Răng sứ bị mẻ, vỡ hoặc rơi ra: xử lý thế nào?",
+    excerpt: "Việc cần làm ngay khi răng sứ bị mẻ, nứt hoặc bung ra: giữ lại mảnh vỡ, không tự dán keo, bảo vệ cùi răng. Khi nào sửa được và khi nào phải làm lại.",
+    cover: "caseDrs",
+    body: `
+Răng sứ rơi ra hoặc bị mẻ thường **không phải cấp cứu**, nhưng cần khám sớm. Cùi răng bên trong không còn được che chở nên dễ ê, sâu và gãy.
+
+## Làm gì ngay lúc đó?
+
+- Lấy răng sứ hoặc mảnh vỡ ra khỏi miệng để tránh nuốt phải.
+- Rửa nhẹ bằng nước, cho vào hộp nhỏ sạch và mang theo khi đi khám.
+- Súc miệng bằng nước ấm.
+- Tránh nhai bên đó, tránh đồ quá nóng, lạnh hoặc ngọt.
+- Gọi phòng khám đã làm răng và mô tả tình trạng.
+
+## Những việc không nên làm
+
+- **Không dán bằng keo dán sắt, keo 502.** Keo có thể gây bỏng mô và làm răng không gắn lại được.
+- Không tự mài cạnh sắc bằng giũa.
+- Không cố ấn răng vào nếu thấy vướng hoặc đau.
+- Không đeo răng sứ lỏng khi ngủ vì có thể hít phải.
+
+Nếu bạn nghi mình đã hít phải mảnh vỡ, ho nhiều hoặc khó thở, hãy **đến cơ sở y tế ngay**.
+
+## Khi nào phải đi khám gấp?
+
+- Chảy máu không cầm
+- Đau dữ dội, sưng mặt, sốt
+- Cùi răng gãy sát nướu
+- Tai nạn, va đập mạnh vào hàm
+
+## Sửa lại hay làm mới?
+
+| Tình trạng | Hướng xử lý thường gặp |
+| Mẻ rất nhỏ, không vướng | Đánh bóng lại |
+| Mẻ lớp sứ phủ, sườn còn tốt | Có thể trám sửa tại ghế |
+| Răng rơi ra, còn nguyên, cùi răng tốt | Có thể làm sạch và gắn lại |
+| Nứt, vỡ xuyên thân răng | Làm răng mới |
+| Cùi răng sâu hoặc gãy | Điều trị cùi trước, rồi làm răng mới |
+
+Một [bài tổng quan năm 2013](${pubmed(23283924)}) cho biết sửa sứ mẻ ngay trong miệng là lựa chọn chấp nhận được khi chưa thể thay răng. Kết quả phụ thuộc nhiều vào cách xử lý bề mặt sứ.
+
+## Vì sao răng sứ bị mẻ hoặc bung?
+
+- Cắn vật cứng, dùng răng mở nắp chai
+- [Nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong) mà không đeo máng bảo vệ
+- Khớp cắn cộm nhưng không chỉnh
+- Cùi răng quá ngắn, ít chỗ bám
+- Sâu răng dưới mão làm mất độ bám
+- Xi măng gắn đã thoái hoá theo thời gian
+
+Biết đúng nguyên nhân rất quan trọng. Nếu chỉ gắn lại mà không sửa nguyên nhân, răng dễ bung lần nữa.
+
+{{caseDrs|Mão sứ từ phôi Zolid DRS}}
+
+## Zirconia có dễ mẻ không?
+
+Zirconia **nguyên khối** ít mẻ hơn loại có đắp thêm lớp sứ, theo [phân tích gộp năm 2023](${pubmed(37626273)}). Dù vậy, không loại sứ nào không thể vỡ. Độ dày, khớp cắn và lực nhai đều có vai trò.
+
+## Có được bảo hành không?
+
+Tuỳ điều khoản của phòng khám và labo. Hãy chuẩn bị:
+
+- Thẻ và [mã răng sứ](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang)
+- Ngày gắn răng, hoá đơn hoặc phiếu điều trị
+- Ảnh chụp răng và mảnh vỡ
+- Mô tả bạn đang ăn hoặc làm gì khi răng vỡ
+
+Nhiều nơi không bảo hành trường hợp tai nạn hoặc cắn vật cứng. Nên hỏi rõ trước khi làm răng.
+
+## Phòng ngừa
+
+- Không cắn đá, xương, hạt cứng
+- Đeo máng nếu nghiến răng, đeo bảo vệ hàm khi chơi thể thao va chạm
+- Tái khám định kỳ để phát hiện răng lỏng sớm
+- Đi chỉnh ngay khi thấy cộm
+
+Xem thêm [cách chăm sóc răng bọc sứ](/bai-viet/cham-soc-rang-boc-su-zirconia).
+
+## Nguồn tham khảo
+
+- [Sửa sứ mẻ trong miệng, J Am Dent Assoc 2013](${pubmed(23283924)})
+- [Zirconia nguyên khối và zirconia đắp sứ, Clin Oral Investig 2023](${pubmed(37626273)})
+`,
+  },
+  {
+    slug: "boc-rang-su-cho-rang-da-lay-tuy",
+    title: "Răng đã lấy tuỷ có cần bọc răng sứ không?",
+    excerpt: "Răng hàm đã lấy tuỷ thường được khuyên bọc sứ vì mất nhiều mô và dễ gãy. Khi nào có thể chỉ trám, nên bọc lúc nào và chọn sứ ra sao khi răng đổi màu.",
+    cover: "fx",
+    body: `
+**Phần lớn răng hàm đã lấy tuỷ nên được bọc**, vì răng thường đã mất nhiều mô do sâu, vỡ và do mở đường vào tuỷ. Nhưng không phải răng nào cũng bắt buộc. Quyết định dựa vào lượng răng còn lại và lực nhai tại vị trí đó.
+
+## Vì sao răng lấy tuỷ dễ gãy hơn?
+
+Nguyên nhân chính là **mất mô răng**, không phải chỉ vì răng "chết". Lỗ sâu, miếng trám cũ và lỗ mở tuỷ cộng lại làm thành răng mỏng đi. Khi nhai, các thành này có thể tách ra và nứt.
+
+Răng đã lấy tuỷ cũng không còn cảm giác nóng, lạnh. Bạn có thể nhận ra vấn đề muộn hơn.
+
+## Khi nào nên bọc, khi nào có thể trám?
+
+| Tình trạng răng | Hướng thường được cân nhắc |
+| Răng hàm mất nhiều thành | Bọc sứ hoặc phục hình che phủ múi răng |
+| Răng hàm còn gần như nguyên | Có thể trám, theo dõi |
+| Răng cửa còn nhiều mô, lỗ mở nhỏ | Thường có thể trám |
+| Răng cửa vỡ lớn hoặc đổi màu nhiều | Cân nhắc bọc sứ |
+| Răng làm trụ cầu | Bọc sứ |
+
+[Cleveland Clinic](${ROOT_CANAL}) mô tả việc gắn mão vĩnh viễn là bước sau điều trị tuỷ. Trong khi đó, một [tổng quan Cochrane](${pubmed(26403154)}) cho biết chưa đủ bằng chứng để khẳng định bọc luôn tốt hơn trám. Vì vậy, hãy hỏi bác sĩ lý do cụ thể với răng của bạn.
+
+## Nên bọc sau bao lâu?
+
+Bác sĩ thường muốn chắc răng đã hết đau và ổn định trước khi làm mão. Tuy nhiên, để quá lâu với miếng trám tạm thì răng có nguy cơ gãy hoặc nhiễm khuẩn trở lại.
+
+Trong thời gian chờ, **đừng nhai mạnh ở răng đó**. Nếu miếng trám tạm rơi, hãy quay lại sớm.
+
+## Chốt và cùi giả là gì?
+
+Khi phần răng còn lại quá ít, bác sĩ có thể đặt chốt trong ống tuỷ và đắp lại cùi để mão có chỗ bám. Chốt giúp giữ cùi, không làm chân răng khoẻ hơn. Răng còn đủ mô thì không cần chốt.
+
+## Răng đổi màu nên chọn sứ nào?
+
+Răng lấy tuỷ có thể ngả xám hoặc nâu. Nếu dùng sứ quá trong, màu này có thể lộ ra. Các hướng thường gặp:
+
+- Tẩy trắng từ bên trong trước khi phục hình, nếu phù hợp
+- Đắp cùi bằng vật liệu sáng màu
+- Chọn dòng sứ che màu tốt hơn, ví dụ Zolid ZI có [độ trong 35%](/bai-viet/cac-dong-rang-su-ceramill-zolid)
+
+{{fx|Phôi Zolid FX Multilayer}}
+
+## Bọc rồi dùng được bao lâu?
+
+Một [tổng quan năm 2024](${pubmed(37549135)}) ghi nhận khoảng 84 đến 98% mão trên răng đã chữa tuỷ còn tồn tại sau 5 đến 10 năm, tuỳ nghiên cứu. Lượng mô răng còn lại, chất lượng điều trị tuỷ và vệ sinh hằng ngày đều ảnh hưởng.
+
+## Dấu hiệu cần khám lại
+
+- Đau khi cắn
+- Nướu nổi mụn nhỏ, có mủ
+- Sưng quanh răng
+- Răng hoặc mão lung lay
+
+Răng đã lấy tuỷ **vẫn có thể đau** nếu nhiễm trùng ở chóp chân răng, nứt chân răng hoặc viêm nướu. Khi đó bác sĩ có thể chữa tuỷ lại hoặc chọn hướng khác.
+
+## Chưa đau có phải lấy tuỷ trước khi bọc không?
+
+Thường là không, nếu tuỷ còn khoẻ. Xem phần giải thích ở bài [răng bọc sứ bị ê buốt](/bai-viet/rang-boc-su-bi-e-buot).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Root Canal](${ROOT_CANAL})
+- [Mão răng và trám cho răng đã chữa tuỷ, Cochrane 2015](${pubmed(26403154)})
+- [Tỉ lệ tồn tại của răng chữa tuỷ được bọc, Eur J Prosthodont Restor Dent 2024](${pubmed(37549135)})
+`,
+  },
+  {
+    slug: "quy-trinh-boc-rang-su",
+    title: "Quy trình bọc răng sứ: mấy bước, mất bao lâu?",
+    excerpt: "Các bước bọc răng sứ từ khám, mài răng, lấy dấu, đeo răng tạm đến thử và gắn răng. Mỗi bước làm gì, có đau không, cần mấy buổi hẹn và nên kiểm tra gì.",
+    cover: "hero",
+    body: `
+Bọc răng sứ thường cần **ít nhất hai buổi hẹn**: một buổi mài răng, lấy dấu và một buổi thử, gắn răng. Răng phải chữa tuỷ, chữa nướu hoặc làm nhiều răng sẽ cần thêm thời gian.
+
+## Bước 1: Khám và lên kế hoạch
+
+Bác sĩ kiểm tra răng, nướu, khớp cắn và chụp phim nếu cần. Đây là lúc quan trọng nhất để hỏi, vì **mài răng là bước không quay lại được**.
+
+Bạn nên biết rõ:
+
+- Vì sao răng này cần bọc, có cách nào ít xâm lấn hơn không
+- Dùng vật liệu, hãng và dòng nào
+- Tổng chi phí và điều kiện bảo hành
+
+## Bước 2: Điều trị trước khi bọc
+
+Sâu răng, viêm nướu và tuỷ viêm phải được xử lý trước. Bỏ qua bước này là nguyên nhân của nhiều rắc rối về sau, như [hôi miệng](/bai-viet/boc-rang-su-bi-hoi-mieng) hoặc đau kéo dài.
+
+## Bước 3: Gây tê và mài răng
+
+Bác sĩ gây tê tại chỗ rồi mài răng để tạo chỗ cho mão sứ. Bạn có thể thấy rung và ê ở nướu, nhưng không nên đau nhói. Nếu đau, hãy ra hiệu để được gây tê thêm.
+
+Lượng mài tuỳ loại sứ, vị trí và hình dáng răng. Răng còn nhiều mô khoẻ thì nên được giữ tối đa.
+
+## Bước 4: So màu và lấy dấu
+
+Màu răng được chọn theo [bảng màu VITA](/bai-viet/bang-mau-rang-su-vita). Dấu răng có thể lấy bằng khay vật liệu mềm hoặc máy quét trong miệng.
+
+Một [phân tích gộp năm 2023](${pubmed(37102534)}) cho thấy lấy dấu kỹ thuật số cho độ khít tương đương hoặc nhỉnh hơn một chút so với cách truyền thống với mão sứ đơn. Cả hai cách đều dùng được khi làm đúng kỹ thuật.
+
+## Bước 5: Đeo răng tạm
+
+Răng tạm che cùi răng, giữ chỗ và giúp bạn ăn nói trong lúc chờ. Răng này yếu hơn răng sứ, nên:
+
+- Tránh đồ dai, dính và cứng
+- Chải nhẹ, kéo chỉ nha khoa ra theo chiều ngang
+- Gọi phòng khám nếu răng tạm rơi ra
+
+## Bước 6: Labo chế tác
+
+Với phôi Ceramill Zolid, kỹ thuật viên thiết kế răng trên máy tính, phay từ phôi, nung, rồi nhuộm và đánh bóng. Zirconia co lại khi nung, nên labo phải nhập đúng hệ số co của từng phôi.
+
+{{hero|Đặt phôi Zolid Lunaris vào máy phay}}
+
+## Bước 7: Thử răng
+
+Đừng vội ở bước này. Hãy kiểm tra cùng bác sĩ:
+
+| Kiểm tra | Bạn cần để ý |
+| Khớp cắn | Không cộm khi ngậm và đưa hàm sang bên |
+| Kẽ răng | Chỉ nha khoa qua được, không quá lỏng |
+| Viền răng | Không cấn, không thấy khe |
+| Màu và hình dáng | Xem dưới ánh sáng tự nhiên |
+
+Nếu chưa ưng, hãy nói **trước khi gắn vĩnh viễn**.
+
+## Bước 8: Gắn vĩnh viễn và nhận thẻ
+
+Bác sĩ gắn răng, làm sạch xi măng thừa và chỉnh khớp cắn lần cuối. Hãy xin phiếu ghi tên dòng phôi, labo và thẻ có mã. Bạn có thể [tra mã ngay trên điện thoại](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang).
+
+## Tổng cộng mất bao lâu?
+
+| Trường hợp | Thời gian thường gặp |
+| Một răng, tuỷ và nướu khoẻ | Hai buổi, cách nhau vài ngày đến khoảng hai tuần |
+| Có chữa tuỷ hoặc chữa nướu | Thêm từ một đến vài tuần |
+| Nhiều răng hoặc cả hàm | Tuỳ kế hoạch, thường nhiều buổi thử |
+| Làm trong ngày | Có thể, nếu đủ thiết bị và ca phù hợp |
+
+Thời gian thực tế do phòng khám và labo sắp xếp. Phôi Zolid DRS được thiết kế để nung nhanh, khoảng 20 phút theo [hãng](${MAKER}), nhưng các bước khám, thử và chỉnh vẫn cần đủ thời gian.
+
+## Bọc răng sứ có đau không?
+
+Trong lúc mài đã có thuốc tê. Sau đó, răng có thể ê và nướu hơi đau vài ngày. Xem [ê buốt bao lâu thì hết](/bai-viet/rang-boc-su-bi-e-buot) để biết khi nào cần quay lại.
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+- [Lấy dấu kỹ thuật số và truyền thống, J Indian Prosthodont Soc 2023](${pubmed(37102534)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "bao-nhieu-tuoi-boc-rang-su-duoc",
+    title: "Bao nhiêu tuổi thì bọc răng sứ được?",
+    excerpt: "Người trẻ có buồng tuỷ lớn nên bọc răng sứ cần cân nhắc kỹ. Tuổi phù hợp, trường hợp trẻ em cần mão răng, và lưu ý cho người lớn tuổi khi làm răng sứ.",
+    cover: "caseLunaris",
+    body: `
+Không có một mốc tuổi áp dụng cho mọi người. Với bọc sứ vì thẩm mỹ, bác sĩ thường muốn chờ đến khi **răng và hàm phát triển ổn định**, tức là ở tuổi trưởng thành. Với răng vỡ hoặc hỏng nặng, quyết định dựa vào nhu cầu điều trị.
+
+## Vì sao người trẻ nên thận trọng?
+
+- **Buồng tuỷ còn lớn.** Mài răng dễ đến gần tuỷ hơn, tăng nguy cơ ê kéo dài hoặc phải chữa tuỷ.
+- **Răng còn đang mọc.** Viền nướu thay đổi có thể làm lộ viền răng sứ.
+- **Phải thay nhiều lần.** Mão răng trung bình dùng 5 đến 15 năm theo [Cleveland Clinic](${CLINIC}). Bọc càng sớm, số lần làm lại trong đời càng nhiều.
+- **Men răng không mọc lại.** Răng khoẻ đã mài thì không quay về như cũ.
+
+## Người trẻ muốn răng đẹp hơn nên làm gì?
+
+Hãy thử các cách giữ răng thật trước:
+
+- Răng lệch: niềng răng
+- Răng ngả màu: tẩy trắng dưới sự theo dõi của bác sĩ
+- Mẻ nhỏ: trám thẩm mỹ
+- Kẽ thưa nhỏ: trám hoặc [dán sứ veneer](/bai-viet/dan-su-veneer-hay-boc-rang-su) khi đủ tuổi
+
+## Khi nào người trẻ vẫn cần bọc?
+
+- Răng vỡ lớn do tai nạn
+- Răng đã chữa tuỷ và mất nhiều mô
+- Men răng bất thường bẩm sinh, răng yếu hoặc ê nhiều
+
+Bác sĩ có thể dùng phục hình tạm lâu dài, rồi làm răng sứ sau khi răng đã ổn định.
+
+## Trẻ em có bọc răng sứ không?
+
+Răng sữa hỏng nặng đôi khi cần **mão làm sẵn cho trẻ em**. Đây là loại khác với răng sứ chế tác riêng cho người lớn. Một [tổng quan năm 2022](${pubmed(35270531)}) ghi nhận mão zirconia cho răng sữa cho kết quả tốt về nướu và độ bám. Việc này nên do bác sĩ răng trẻ em chỉ định.
+
+{{caseLunaris|Mão sứ răng cửa từ phôi Zolid Lunaris}}
+
+## Người lớn tuổi có làm được không?
+
+Được. Tuổi cao không phải là lý do để từ chối. Điều cần xem là:
+
+| Yếu tố | Vì sao quan trọng |
+| Nướu và xương quanh răng | Răng lung lay không nên bọc ngay |
+| Khô miệng do thuốc | Dễ sâu ở viền mão |
+| Bệnh nền, thuốc chống đông | Cần báo trước khi làm thủ thuật |
+| Khả năng tự vệ sinh răng | Ảnh hưởng đến kiểu phục hình |
+
+Với người khó tự vệ sinh, thiết kế đơn giản, dễ làm sạch thường tốt hơn thiết kế cầu kỳ.
+
+## Câu nên hỏi trước khi quyết định
+
+- Răng này có thật sự cần bọc không?
+- Nếu chờ thêm vài năm thì có rủi ro gì?
+- Có cách nào giữ được nhiều răng thật hơn không?
+- Sau này phải thay thì làm thế nào?
+
+Tham khảo thêm [quy trình bọc răng sứ](/bai-viet/quy-trinh-boc-rang-su).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+- [Mão zirconia cho răng sữa, Int J Environ Res Public Health 2022](${pubmed(35270531)})
+`,
+  },
+  {
+    slug: "so-dau-khi-lam-rang-su",
+    title: "Sợ đau khi làm răng sứ? Cách chuẩn bị để bớt lo",
+    excerpt: "Sợ nha khoa là chuyện phổ biến. Cách báo với bác sĩ, thống nhất tín hiệu dừng, gây tê, thư giãn và khi nào cần an thần để làm răng sứ nhẹ nhàng hơn.",
+    cover: "hero",
+    body: `
+Sợ đau là lý do khiến nhiều người để răng hỏng nặng mới đi khám. Tin tốt là phần lớn việc bọc răng được làm dưới **gây tê tại chỗ**. Nỗi sợ cũng có cách giảm, nếu bạn nói ra sớm.
+
+## Phần nào có thể khó chịu?
+
+| Bước | Cảm giác thường gặp |
+| Tiêm tê | Nhói vài giây |
+| Mài răng | Rung, tiếng máy, không nên đau nhói |
+| Lấy dấu bằng khay | Căng miệng, có thể buồn nôn |
+| Gắn răng | Cảm giác chặt, hơi căng |
+| Vài ngày sau | Ê, nướu hơi đau |
+
+Biết trước từng bước giúp bớt bất ngờ. Xem [quy trình bọc răng sứ](/bai-viet/quy-trinh-boc-rang-su) để hình dung cụ thể.
+
+## Nói gì với bác sĩ?
+
+Hãy nói ngay từ lúc đặt hẹn, đừng đợi đến khi nằm lên ghế:
+
+- "Tôi rất sợ tiếng máy."
+- "Lần trước tôi được tê nhưng vẫn đau."
+- "Tôi dễ buồn nôn khi lấy dấu."
+- "Tôi muốn được báo trước mỗi khi làm bước mới."
+
+Bác sĩ biết rõ nỗi sợ của bạn thì mới điều chỉnh được.
+
+## Thống nhất tín hiệu dừng
+
+Giơ tay trái là cách thường dùng. Khi bạn ra hiệu, bác sĩ dừng lại. Chỉ riêng việc biết mình **có thể dừng bất cứ lúc nào** đã giúp nhiều người bình tĩnh hơn.
+
+## Những cách không dùng thuốc
+
+Một [tổng quan năm 2022](${pubmed(35735746)}) về người lớn sợ nha khoa liệt kê các cách như thả lỏng cơ, tưởng tượng có hướng dẫn, đánh lạc hướng và làm quen dần. Các cách này gần như không có tác dụng phụ. Bạn có thể thử:
+
+- Hít vào 4 giây, thở ra 6 giây, lặp lại vài phút
+- Nghe nhạc bằng tai nghe
+- Chọn giờ hẹn buổi sáng, đỡ phải lo cả ngày
+- Đi cùng người thân
+- Chỉ khám và hỏi trong buổi đầu, chưa điều trị
+
+## Khi nào cần thuốc an thần?
+
+Khi nỗi sợ quá lớn, ca làm dài hoặc phản xạ nôn mạnh. Có các mức từ khí cười, thuốc uống đến tiêm tĩnh mạch. Theo tổng quan trên, các phương pháp này có tác dụng phụ, chống chỉ định và làm tăng chi phí.
+
+Chỉ thực hiện ở nơi có nhân sự và thiết bị theo dõi phù hợp. Hãy khai đủ bệnh nền, thuốc đang dùng và **có người đưa về** nếu được yêu cầu.
+
+{{hero|Phôi sứ được phay tại labo, không phải trong miệng bạn}}
+
+## Dễ buồn nôn khi lấy dấu thì sao?
+
+Hỏi phòng khám có máy quét trong miệng không. [Lấy dấu kỹ thuật số](/bai-viet/lay-dau-rang-ky-thuat-so) không cần khay vật liệu đầy trong miệng nên nhiều người thấy dễ chịu hơn. Nếu lấy dấu thường, hãy ngồi hơi cúi và thở đều bằng mũi.
+
+## Thuốc tê không đủ thì làm sao?
+
+Nói ngay. Răng đang viêm khó tê hơn bình thường. Bác sĩ có thể chờ thêm, tiêm bổ sung hoặc dời buổi hẹn. Bạn không cần cố chịu.
+
+## Sau khi về nhà
+
+- Đợi hết tê rồi mới ăn để không cắn phải môi, lưỡi
+- Ăn đồ mềm, ấm trong ngày đầu
+- Dùng thuốc giảm đau đúng chỉ định
+- Gọi phòng khám nếu đau tăng dần, xem [khi nào ê buốt là đáng lo](/bai-viet/rang-boc-su-bi-e-buot)
+
+## Nguồn tham khảo
+
+- [Kiểm soát lo âu nha khoa ở người lớn, Aust Dent J 2022](${pubmed(35735746)})
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "rang-su-chup-mri-di-ung-kim-loai",
+    title: "Có răng sứ chụp MRI được không? Dị ứng kim loại thì sao?",
+    excerpt: "Răng sứ thường không cản trở việc chụp MRI nhưng kim loại trong miệng có thể làm nhiễu ảnh vùng mặt. Lưu ý khi dị ứng niken và cách chọn loại răng sứ.",
+    cover: "zi",
+    body: `
+Người có răng sứ **thường vẫn chụp MRI được**. Điều cần làm là báo cho nhân viên chụp biết trong miệng bạn có những gì, nhất là khi chụp vùng đầu, mặt, cổ.
+
+## Kim loại trong miệng ảnh hưởng gì đến MRI?
+
+Trang thông tin cho bệnh nhân [RadiologyInfo](${MRI}) cho biết miếng trám và mắc cài thường không bị từ trường ảnh hưởng, nhưng **có thể làm méo hình** ở vùng mặt hoặc não. Phục hình có kim loại cũng nên được khai báo theo cách tương tự.
+
+| Trong miệng có | Nên làm gì |
+| Răng toàn sứ, zirconia | Báo cho kỹ thuật viên |
+| Răng sứ kim loại | Báo, nhất là khi chụp đầu mặt |
+| Implant | Báo loại implant nếu biết |
+| Hàm tháo lắp có kim loại | Hỏi trước, thường được yêu cầu tháo ra |
+
+Zirconia là gốm, không phải hợp kim. Dù vậy, việc chụp có an toàn hay không do cơ sở chẩn đoán hình ảnh quyết định. Đừng tự kết luận từ tên loại răng.
+
+## Chụp X-quang, CT thì sao?
+
+Vẫn chụp được. Răng sứ và kim loại đều hiện sáng trên phim, có thể che một phần chi tiết phía sau. Bác sĩ đọc phim sẽ tính đến điều này.
+
+## Dị ứng kim loại và răng sứ
+
+Răng sứ kim loại có sườn bằng hợp kim, và một số hợp kim chứa **niken**. Một [bài tổng quan năm 2013](${pubmed(23895079)}) cho biết hợp kim niken có thể dùng an toàn nếu cân nhắc đủ rủi ro, nhưng có thể gây dị ứng và viêm nếu bỏ qua.
+
+Bạn nên báo bác sĩ nếu:
+
+- Từng nổi mẩn khi đeo trang sức, khoá thắt lưng, đồng hồ
+- Đã được xác định dị ứng niken hoặc kim loại khác
+- Nướu quanh răng sứ kim loại đỏ kéo dài dù vệ sinh tốt
+
+## Nướu đỏ quanh răng sứ có phải do dị ứng?
+
+Phần lớn trường hợp là do mảng bám, viền răng không khít hoặc bệnh nướu. Vì vậy cần khám để loại trừ các nguyên nhân này trước. Đừng vội tháo răng chỉ vì nghi dị ứng. Khi nghi ngờ thật sự, bác sĩ có thể giới thiệu bạn đi làm xét nghiệm da.
+
+{{zi|Phôi Zolid ZI}}
+
+## Dị ứng kim loại nên chọn răng nào?
+
+Răng toàn sứ, gồm zirconia và sứ thuỷ tinh, không có sườn hợp kim nên thường được cân nhắc đầu tiên. Xem [các loại răng sứ hiện nay](/bai-viet/cac-loai-rang-su-hien-nay).
+
+Hãy nói rõ bạn dị ứng chất gì, vì trong điều trị còn có xi măng gắn, vật liệu trám và găng tay cao su.
+
+## Làm sao biết răng cũ của mình có kim loại?
+
+- Xem lại phiếu điều trị hoặc thẻ bảo hành
+- Hỏi phòng khám đã làm răng
+- Nhìn mặt trong hoặc viền răng: có thể thấy ánh kim loại
+- Chụp phim tại nha khoa
+
+Với răng sứ Ceramill có mã, bạn [tra cứu](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang) để biết đúng dòng phôi. Nên chụp lại kết quả và lưu trong điện thoại, khi cần chụp MRI thì đưa cho nhân viên xem.
+
+## Nguồn tham khảo
+
+- [RadiologyInfo, MRI Safety](${MRI})
+- [Hợp kim niken trong miệng, Expert Rev Med Devices 2013](${pubmed(23895079)})
+`,
+  },
+  {
+    slug: "khi-nao-can-thay-rang-su",
+    title: "Khi nào cần thay răng sứ cũ? Dấu hiệu và quy trình",
+    excerpt: "Răng sứ cũ không cần thay chỉ vì đã đủ số năm. Dấu hiệu nên thay, trường hợp có thể giữ lại, quy trình tháo răng cũ và điều cần hỏi trước khi làm mới.",
+    cover: "white",
+    body: `
+Răng sứ không có "hạn sử dụng" cố định. Mão răng trung bình dùng **5 đến 15 năm**, có khi lâu hơn nhiều, theo [Cleveland Clinic](${CLINIC}). Nên thay khi có vấn đề, không phải chỉ vì đã đủ năm.
+
+## Dấu hiệu nên đi kiểm tra
+
+- Răng lung lay hoặc xoay nhẹ
+- Đau, ê trở lại sau thời gian dài ổn định
+- Thức ăn hay mắc ở viền
+- [Hôi miệng](/bai-viet/boc-rang-su-bi-hoi-mieng) hoặc vị lạ ở một răng
+- Nướu quanh răng đỏ, chảy máu
+- Sứ nứt, [mẻ](/bai-viet/rang-su-bi-vo-me-roi-ra), có cạnh sắc
+- [Viền đen](/bai-viet/den-vien-nuou-khi-boc-rang-su) xuất hiện hoặc rộng ra
+
+## Thay hay giữ?
+
+| Tình trạng | Hướng thường được cân nhắc |
+| Sâu dưới mão | Thay, sau khi chữa sâu |
+| Viền hở rõ | Thay |
+| Vỡ xuyên thân răng | Thay |
+| Mẻ nhỏ, không vướng | Đánh bóng hoặc trám sửa |
+| Lệch màu, răng vẫn tốt | Tuỳ mong muốn thẩm mỹ |
+| Chỉ vì đã trên 10 năm | Theo dõi, chưa cần thay |
+
+Trang về [bệnh nướu](${GUMS}) của Cleveland Clinic cũng nêu việc sửa hoặc tháo mão, cầu răng **không khít** như một phần của điều trị.
+
+## Có nên thay răng sứ kim loại bằng toàn sứ?
+
+Có thể, nếu bạn không ưng viền sẫm, cần thẩm mỹ hơn hoặc dị ứng kim loại. Nhưng nếu răng còn khít, nướu khoẻ và bạn hài lòng, giữ lại cũng hợp lý. Mỗi lần tháo và mài lại đều có thể mất thêm mô răng.
+
+{{white|Phôi Zolid HT+ White}}
+
+## Tháo răng sứ cũ thế nào?
+
+Bác sĩ thường cắt mão cũ rồi tách ra, vì mão đã gắn vĩnh viễn hiếm khi lấy ra còn nguyên. Zirconia rất cứng nên cắt mất thời gian hơn. Bạn được gây tê khi răng còn tuỷ sống.
+
+Sau khi tháo, bác sĩ mới đánh giá được đầy đủ cùi răng. Vì vậy kế hoạch và chi phí **có thể thay đổi**. Hãy hỏi trước các tình huống:
+
+- Cùi răng còn tốt
+- Cùi răng sâu, cần đắp lại
+- Răng cần chữa tuỷ
+- Răng không giữ được
+
+## Thay cả cầu răng thì sao?
+
+Cầu răng là một khối liền, nên một trụ hỏng thường phải tháo cả cầu. Đây là dịp để xem lại phương án, ví dụ [cầu mới hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Chuẩn bị trước khi thay
+
+- Mang theo phiếu cũ, thẻ, phim cũ nếu còn
+- Ghi lại năm làm răng và những lần sửa
+- Chụp ảnh nụ cười hiện tại, nói rõ điều muốn thay đổi
+- Hỏi về răng tạm trong thời gian chờ
+
+## Để lần thay này bền hơn
+
+- Tìm đúng nguyên nhân hỏng của răng cũ
+- Điều trị nướu ổn định trước khi lấy dấu
+- Thử kỹ khớp cắn, độ khít và màu
+- Yêu cầu ghi rõ vật liệu, hãng, dòng phôi
+- Đeo máng nếu [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong)
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+- [Cleveland Clinic, Gum Disease](${GUMS})
+`,
+  },
+  {
+    slug: "lay-dau-rang-ky-thuat-so",
+    title: "Lấy dấu răng kỹ thuật số và răng sứ CAD/CAM là gì?",
+    excerpt: "Máy quét trong miệng thay khay lấy dấu, rồi răng sứ được thiết kế và phay bằng máy CAD/CAM. So sánh với lấy dấu truyền thống về độ khít, thời gian, chi phí.",
+    cover: "material",
+    body: `
+**CAD/CAM** nghĩa là thiết kế và chế tác bằng máy tính. Trong nha khoa, răng sứ được vẽ trên phần mềm rồi phay tự động từ phôi. **Lấy dấu kỹ thuật số** là bước đầu của quy trình này: một máy quét nhỏ chụp lại răng thành hình 3D.
+
+## Quy trình diễn ra thế nào?
+
+- **Quét:** bác sĩ đưa đầu quét quanh răng, hình 3D hiện trên màn hình.
+- **Thiết kế:** kỹ thuật viên vẽ hình dáng răng, kẽ răng và khớp cắn.
+- **Phay:** máy cắt răng từ phôi zirconia.
+- **Nung:** răng co lại đúng kích thước và đạt độ cứng cuối.
+- **Hoàn thiện:** nhuộm màu, đánh bóng, kiểm tra độ khít.
+
+Hệ thống Ceramill của Amann Girrbach phục vụ phần việc tại labo: phần mềm, máy phay, lò nung và phôi Zolid. Xem [hãng đứng sau Ceramill](/bai-viet/hang-amann-girrbach).
+
+## So với lấy dấu truyền thống
+
+| Tiêu chí | Kỹ thuật số | Khay vật liệu mềm |
+| Cảm giác | Không có khay đầy miệng | Có thể buồn nôn |
+| Sửa lỗi | Quét lại đúng vùng thiếu | Thường phải lấy lại |
+| Gửi labo | Gửi tệp | Gửi mẫu thật |
+| Viền sâu dưới nướu | Khó quét nếu có máu, nước bọt | Cũng cần nướu khô và khoẻ |
+| Thiết bị | Không phải nơi nào cũng có | Phổ biến |
+
+## Có khít hơn không?
+
+- Một [phân tích gộp năm 2023](${pubmed(37102534)}) trên mão sứ đơn cho thấy kỹ thuật số tương đương hoặc nhỉnh hơn một chút về độ khít.
+- Một [phân tích năm 2021](${pubmed(32928518)}) không thấy khác biệt rõ ở viền răng trong các nghiên cứu lâm sàng.
+
+Kết luận thực tế: cả hai đều tốt khi làm đúng. **Tay nghề và nướu khoẻ** quan trọng hơn việc phòng khám có máy đời mới.
+
+{{material|Phôi Zolid HT+ White trước khi phay}}
+
+## Vì sao hệ số co lại quan trọng?
+
+Zirconia được phay khi còn mềm và **to hơn kích thước thật**. Khi nung, răng co lại. Mỗi phôi có hệ số co riêng, labo nhập số này vào phần mềm để răng ra đúng cỡ. Nhập sai có thể khiến răng quá chật hoặc quá lỏng.
+
+Đây là một lý do nên dùng phôi có thông tin rõ ràng từ hãng.
+
+## Làm răng sứ trong ngày có được không?
+
+Có thể, nếu phòng khám có đủ thiết bị và răng của bạn đơn giản. Phôi Zolid DRS được làm cho bước nung nhanh, khoảng 20 phút theo [hãng](${MAKER}). Tuy nhiên, răng cần chữa tuỷ, nướu viêm hoặc yêu cầu màu sắc cao thì nên dành thêm thời gian.
+
+## Máy làm hết thì cần gì kỹ thuật viên?
+
+Máy phay chính xác, nhưng con người quyết định hình dáng răng, chỉnh khớp cắn, nhuộm màu và kiểm tra. Hai labo dùng cùng máy và cùng phôi vẫn có thể cho hai kết quả khác nhau.
+
+## Câu nên hỏi phòng khám
+
+- Có máy quét trong miệng không, có tính thêm phí không?
+- Răng được làm ở labo nào?
+- Dùng phôi hãng nào, dòng nào?
+- Tôi có được xem thiết kế trước khi phay không?
+- Tệp quét có được lưu để làm lại khi cần không?
+
+Tìm hiểu thêm [quy trình bọc răng sứ từng bước](/bai-viet/quy-trinh-boc-rang-su).
+
+## Nguồn tham khảo
+
+- [Lấy dấu kỹ thuật số và truyền thống, J Indian Prosthodont Soc 2023](${pubmed(37102534)})
+- [Độ khít của mão và cầu theo quy trình, J Prosthet Dent 2021](${pubmed(32928518)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "rang-su-tren-implant",
+    title: "Răng sứ trên implant: khác gì răng sứ trên răng thật?",
+    excerpt: "Mão sứ trên implant được gắn bằng vít hoặc xi măng. So sánh hai cách, độ bền của zirconia trên implant, thời gian chờ và cách vệ sinh để tránh viêm.",
+    cover: "caseFx",
+    body: `
+Một chiếc răng implant gồm ba phần: **trụ** nằm trong xương, **khớp nối** ở giữa và **mão sứ** bên trên. Phần bạn nhìn thấy là mão sứ. Nó có thể làm từ cùng loại phôi với răng sứ thông thường, nhưng cách gắn và cách chăm sóc khác nhau.
+
+## Khác nhau ở đâu?
+
+| Tiêu chí | Trên răng thật | Trên implant |
+| Nâng đỡ | Chân răng và dây chằng | Trụ gắn vào xương |
+| Sâu răng | Cùi răng vẫn có thể sâu | Trụ không bị sâu |
+| Vấn đề thường lo | Sâu dưới mão, viêm tuỷ | Viêm nướu, viêm quanh implant |
+| Cảm nhận lực | Có dây chằng, cảm nhận tốt | Kém nhạy hơn |
+| Cách gắn | Xi măng | Vít hoặc xi măng |
+
+Vì implant cảm nhận lực kém nhạy, khớp cắn phải được chỉnh kỹ. Bạn có thể không nhận ra mình đang cắn quá mạnh.
+
+## Mất bao lâu mới gắn được răng?
+
+[Cleveland Clinic](${IMPLANTS}) cho biết xương cần khoảng 3 đến 9 tháng để gắn chặt với trụ. Một số ca có thể gắn răng tạm sớm hơn, tuỳ xương và vị trí. Bác sĩ sẽ quyết định, không nên thúc ép bước này.
+
+## Gắn bằng vít hay xi măng?
+
+- **Bắt vít:** tháo ra được để làm sạch hoặc sửa. Có lỗ vít nhỏ, được trám lại bằng vật liệu màu răng.
+- **Gắn xi măng:** không có lỗ vít, nhưng xi măng thừa dưới nướu có thể gây viêm.
+
+Một [tổng quan năm 2017](${pubmed(27647536)}) cho thấy xi măng thừa có liên quan đến bệnh quanh implant. Nếu dùng xi măng, việc làm sạch phần thừa và tái khám sớm rất quan trọng.
+
+{{caseFx|Mão sứ từ phôi Zolid FX Multilayer}}
+
+## Zirconia trên implant có bền không?
+
+Một [phân tích gộp năm 2021](${pubmed(34642991)}) ước tính sau 3 năm còn khoảng 96% mão zirconia nguyên khối trên implant. Đây là kết quả khá tốt, nhưng thời gian theo dõi còn ngắn.
+
+Theo Cleveland Clinic, trụ implant có thể dùng rất lâu nếu chăm sóc tốt, còn mão hoặc cầu bên trên dùng khoảng 15 năm. Vì vậy, có thể bạn sẽ phải thay mão mà không cần thay trụ.
+
+## Chọn dòng sứ nào?
+
+- **Răng hàm:** ưu tiên độ bền, răng nguyên khối.
+- **Răng cửa:** ưu tiên độ trong và màu. Khớp nối kim loại bên dưới có thể cần dòng che màu tốt.
+- **Cầu trên implant:** chọn dòng được chỉ định cho cầu dài.
+
+Xem [bảng so sánh các dòng Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Chăm sóc răng trên implant
+
+- Chải kỹ viền nướu 2 lần một ngày
+- Dùng chỉ, bàn chải kẽ hoặc tăm nước mỗi ngày
+- Không hút thuốc
+- Khám định kỳ, kiểm tra vít và nướu
+- Đeo máng nếu [nghiến răng](/bai-viet/nghien-rang-co-boc-rang-su-duoc-khong)
+
+## Khi nào phải đi khám?
+
+- Mão hoặc trụ lung lay
+- Nướu quanh implant chảy máu, sưng, có mủ
+- Đau khi nhai
+- Nghe tiếng lách cách hoặc thấy răng xoay
+
+Viêm quanh implant giai đoạn đầu có thể không đau, nên khám định kỳ quan trọng hơn chờ triệu chứng.
+
+Chưa quyết định cách thay răng mất? Đọc [cầu răng sứ hay implant](/bai-viet/cau-rang-su-hay-implant).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Implants](${IMPLANTS})
+- [Xi măng thừa và bệnh quanh implant, Clin Oral Implants Res 2017](${pubmed(27647536)})
+- [Mão toàn sứ trên implant, Clin Oral Implants Res 2021](${pubmed(34642991)})
+`,
+  },
+  {
+    slug: "phuc-hinh-rang-su-toan-ham",
+    title: "Phục hình răng sứ toàn hàm: khi nào cần, làm thế nào?",
+    excerpt: "Răng sứ toàn hàm dành cho người mất nhiều răng, mòn răng nặng hoặc hỏng nhiều răng. Các phương án, quy trình thử, vật liệu và câu hỏi trước khi quyết định.",
+    cover: "caseBion",
+    body: `
+Phục hình toàn hàm là làm lại gần như tất cả răng trên một hoặc hai hàm. Đây là điều trị lớn, dành cho người **thật sự cần khôi phục chức năng nhai**, không phải cách nhanh để có răng trắng đều.
+
+## Ai có thể cần?
+
+- Mất nhiều răng hoặc mất hết răng
+- Răng mòn nặng, khớp cắn bị thấp xuống
+- Nhiều răng vỡ, sâu lớn, phục hình cũ hỏng
+- Men răng bất thường bẩm sinh
+
+## Ai không nên vội?
+
+Người có hàm răng khoẻ, chỉ muốn trắng hoặc đều hơn. Bọc cả hàm nghĩa là **mài nhiều răng khoẻ**, không hoàn lại được, và sẽ phải thay lại nhiều lần trong đời. Hãy hỏi về niềng răng, tẩy trắng hoặc [veneer](/bai-viet/dan-su-veneer-hay-boc-rang-su) trước.
+
+## Các phương án chính
+
+| Phương án | Phù hợp khi |
+| Mão và cầu trên răng thật | Còn đủ răng khoẻ làm trụ |
+| Cầu toàn hàm trên implant | Mất hết hoặc gần hết răng, xương đủ |
+| Hàm phủ tháo lắp trên implant | Muốn dễ tháo ra vệ sinh |
+| Hàm tháo lắp thông thường | Không muốn hoặc không thể phẫu thuật |
+
+Không có phương án tốt nhất chung cho mọi người. Sức khoẻ, xương hàm, khả năng vệ sinh và chi phí đều ảnh hưởng.
+
+## Quy trình thường gồm những gì?
+
+- Khám tổng quát, chụp phim, đánh giá khớp hàm
+- Chữa nướu, nhổ răng không giữ được
+- Dựng mẫu nụ cười và khớp cắn mới
+- **Đeo răng tạm một thời gian** để thử ăn, nói và kiểm tra khớp cắn
+- Điều chỉnh theo cảm nhận của bạn
+- Làm răng sứ hoàn thiện, thử rồi gắn
+
+Giai đoạn răng tạm rất đáng giá. Chỉnh trên răng tạm dễ hơn nhiều so với chỉnh khi đã có răng sứ.
+
+{{caseBion|Phục hình toàn hàm từ phôi Zolid Bion}}
+
+## Zirconia cho toàn hàm có tốt không?
+
+- Một [tổng quan năm 2021](${pubmed(34006068)}) về phục hình toàn hàm zirconia nguyên khối trên implant cho thấy kết quả ngắn hạn tốt, ít biến chứng kỹ thuật. Dữ liệu dài hạn còn thiếu.
+- Một [tổng quan năm 2017](${pubmed(28944367)}) ghi nhận tỉ lệ thất bại thấp, nhưng khoảng 15% bị mẻ lớp sứ đắp bên ngoài.
+
+Điều này gợi ý rằng thiết kế nguyên khối, hoặc chỉ đắp sứ ở vùng ít chịu lực, có thể giảm chuyện mẻ sứ.
+
+## Chọn dòng phôi
+
+Nhịp dài cần độ bền cao, còn vùng răng cửa cần màu tự nhiên. Phôi nhiều lớp như Zolid Bion được hãng chỉ định cho cầu dài và có độ trong tăng dần về rìa cắn. Xem [so sánh các dòng Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Vệ sinh và theo dõi
+
+- Làm sạch dưới cầu mỗi ngày bằng tăm nước, chỉ có đầu cứng, bàn chải kẽ
+- Khám định kỳ đúng lịch bác sĩ hẹn
+- Đeo máng bảo vệ khi được chỉ định
+- Báo ngay khi thấy lung lay, cộm hoặc sứ mẻ
+
+## Câu hỏi trước khi quyết định
+
+- Những răng nào giữ lại được?
+- Tôi đeo răng tạm bao lâu?
+- Nếu một răng hỏng, phải tháo cả hàm không?
+- Tổng chi phí gồm những gì, bảo trì mỗi năm ra sao?
+- Tôi có thể xin ý kiến thứ hai không?
+
+Với điều trị lớn như vậy, **xin ý kiến thứ hai là chuyện bình thường**.
+
+## Nguồn tham khảo
+
+- [Zirconia nguyên khối toàn hàm trên implant, Int J Oral Implantol 2021](${pubmed(34006068)})
+- [Zirconia toàn hàm trên implant, Eur J Oral Implantol 2017](${pubmed(28944367)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "bao-hanh-rang-su",
+    title: "Bảo hành răng sứ: đọc điều khoản thế nào cho đúng?",
+    excerpt: "Bảo hành răng sứ do ai chịu trách nhiệm, thường gồm và không gồm những gì, cần giữ giấy tờ nào và cách yêu cầu bảo hành khi răng sứ bị mẻ, vỡ hoặc bung.",
+    cover: "material",
+    body: `
+Con số "bảo hành 10 năm" chưa nói lên nhiều điều. Quan trọng hơn là **ai bảo hành, bảo hành cho lỗi gì và bạn phải làm gì để được nhận**.
+
+## Ai là người bảo hành?
+
+- **Phòng khám** chịu trách nhiệm về điều trị: mài răng, gắn răng, khớp cắn.
+- **Labo** chịu trách nhiệm về chiếc răng sứ đã chế tác.
+- **Hãng làm phôi** chịu trách nhiệm về vật liệu, thường làm việc với labo.
+
+Với bệnh nhân, nơi liên hệ đầu tiên hầu như luôn là phòng khám đã gắn răng.
+
+## Đọc phần nào trước?
+
+| Mục | Câu cần trả lời |
+| Thời hạn | Tính từ ngày gắn răng hay ngày xuất xưởng? |
+| Phạm vi | Vỡ sứ, bung răng, đổi màu, hở viền: có những gì? |
+| Loại trừ | Tai nạn, nghiến răng, cắn vật cứng có bị loại không? |
+| Điều kiện | Có bắt buộc tái khám định kỳ không? |
+| Chi phí | Làm lại răng có miễn phí công tháo, mài, gắn không? |
+| Nơi thực hiện | Chuyển chỗ ở thì bảo hành ở đâu? |
+
+## Những điều thường không được bảo hành
+
+- Vỡ do va đập, tai nạn
+- Dùng răng cắn vật cứng, mở nắp chai
+- Tự sửa hoặc sửa ở nơi khác
+- Sâu cùi răng, viêm nướu do vệ sinh kém
+- Không tái khám theo lịch đã thoả thuận
+
+Mỗi nơi một khác, nên hãy đọc đúng văn bản của phòng khám bạn chọn.
+
+## "Bảo hành trọn đời" nghĩa là gì?
+
+Hãy hỏi lại bằng văn bản: trọn đời của ai, gồm lỗi nào, có phí phát sinh không? Mão răng trung bình dùng 5 đến 15 năm theo [Cleveland Clinic](${CLINIC}). Lời hứa dài hơn nhiều so với con số này cần có điều khoản rõ ràng đi kèm.
+
+{{material|Phôi Zolid HT+ White còn nguyên tên dòng sản phẩm}}
+
+## Giấy tờ nên giữ
+
+- Thẻ bảo hành và mã răng sứ
+- Phiếu điều trị ghi vị trí răng, tên dòng phôi, labo
+- Hoá đơn
+- Phim chụp trước và sau khi làm
+- Ảnh răng ngay sau khi gắn
+
+Chụp lại tất cả và lưu trong điện thoại. Giấy thường thất lạc trước khi răng hỏng.
+
+## Kiểm tra bảo hành của răng Ceramill
+
+Nhập mã trên thẻ vào [ô tra cứu](/#tra-cuu). Kết quả cho biết dòng phôi, labo chế tác và thời hạn bảo hành do labo cung cấp. Hướng dẫn từng bước ở bài [kiểm tra răng sứ Ceramill chính hãng](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang).
+
+Nên tra **ngay trong ngày gắn răng**. Nếu thông tin sai, phòng khám và labo sửa lúc này dễ hơn nhiều.
+
+## Yêu cầu bảo hành thế nào?
+
+- Giữ lại răng hoặc mảnh vỡ
+- Chụp ảnh, ghi ngày xảy ra
+- Gọi phòng khám, đọc mã răng sứ
+- Mang giấy tờ theo khi đến khám
+- Hỏi rõ phần nào miễn phí, phần nào phải trả
+- Xin kết luận bằng văn bản nếu bị từ chối
+
+Cách xử lý tạm thời khi răng hỏng có ở bài [răng sứ bị mẻ, vỡ hoặc rơi ra](/bai-viet/rang-su-bi-vo-me-roi-ra).
+
+## Phòng khám đóng cửa thì sao?
+
+Mã và thẻ vẫn cho biết labo và dòng phôi. Bạn có thể mang thông tin này đến phòng khám khác hoặc liên hệ labo để hỏi. Việc bảo hành có được tiếp tục hay không tuỳ điều khoản ban đầu, nên càng cần giữ giấy tờ.
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "chon-nha-khoa-lam-rang-su",
+    title: "Chọn nha khoa làm răng sứ: 10 điều cần kiểm tra",
+    excerpt: "Danh sách 10 điều nên kiểm tra trước khi làm răng sứ: giấy phép, kế hoạch điều trị, vật liệu, labo, báo giá, bảo hành và dấu hiệu nên cân nhắc lại.",
+    cover: "hq",
+    body: `
+Cùng một loại phôi, kết quả vẫn khác nhau tuỳ người làm. Vì vậy chọn đúng phòng khám quan trọng không kém chọn đúng loại sứ. Bạn có thể lưu danh sách này và mang theo khi đi tư vấn.
+
+## 10 điều nên kiểm tra
+
+- **Giấy phép.** Phòng khám có giấy phép hoạt động, bác sĩ có giấy phép hành nghề.
+- **Người trực tiếp làm.** Hỏi rõ bác sĩ nào mài răng và gắn răng cho bạn.
+- **Khám đầy đủ.** Có kiểm tra nướu, khớp cắn, chụp phim khi cần, trước khi báo giá.
+- **Giải thích các lựa chọn.** Có nói đến cách ít xâm lấn hơn, kể cả việc không làm gì.
+- **Nêu rủi ro.** Có nói về ê buốt, khả năng phải chữa tuỷ và việc phải thay về sau.
+- **Tên vật liệu cụ thể.** Ghi rõ hãng và dòng, không chỉ ghi "toàn sứ cao cấp".
+- **Labo.** Biết răng được làm ở đâu.
+- **Báo giá trọn kế hoạch.** Gồm cả răng tạm, chữa tuỷ nếu có, tái khám.
+- **Bảo hành bằng văn bản.** Xem [cách đọc điều khoản](/bai-viet/bao-hanh-rang-su).
+- **Cho thử răng.** Bạn được xem và góp ý trước khi gắn vĩnh viễn.
+
+## Dấu hiệu nên cân nhắc lại
+
+| Bạn nghe thấy | Vì sao nên hỏi kỹ |
+| "Hôm nay cọc mới có giá này" | Tạo áp lực, bạn không có thời gian nghĩ |
+| "Bọc cả hàm cho đều luôn" | Có thể mài nhiều răng khoẻ không cần thiết |
+| "Lấy tuỷ hết cho khỏi ê" | Răng khoẻ thường không cần lấy tuỷ |
+| "Không mài, không đau, dùng vĩnh viễn" | Không điều trị nào chắc chắn như vậy |
+| "Loại nào cũng như nhau" | Các dòng sứ có thông số khác nhau |
+
+Gặp một dấu hiệu chưa có nghĩa là nơi đó làm kém. Nhưng bạn nên hỏi thêm và đừng quyết định ngay.
+
+## Đọc đánh giá trên mạng thế nào?
+
+- Đọc cả đánh giá trung bình và thấp, xem phòng khám phản hồi ra sao.
+- Ưu tiên chia sẻ sau **vài năm sử dụng**, không chỉ ngay sau khi gắn.
+- Ảnh trước và sau có thể khác nhau về ánh sáng, góc chụp.
+- Hỏi người quen đã làm ở đó nếu có thể.
+
+{{hq|Nhà máy của Amann Girrbach tại châu Âu}}
+
+## Câu hỏi nên mang theo
+
+- Răng này có bắt buộc phải bọc không?
+- Tôi dùng dòng phôi nào, vì sao hợp với răng của tôi?
+- Phải mài bao nhiêu, có giữ được tuỷ không?
+- Tổng chi phí và số buổi hẹn là bao nhiêu?
+- Nếu không ưng màu hoặc hình dáng thì xử lý thế nào?
+- Khi nào tôi nhận thẻ và mã?
+
+## So sánh hai báo giá
+
+Đặt hai bản cạnh nhau và so **cùng một dòng phôi, cùng phạm vi điều trị**. Giá thấp hơn có thể do chưa gồm răng tạm hay chữa nướu. Xem [cách đọc báo giá răng sứ](/bai-viet/rang-su-ceramill-gia-bao-nhieu).
+
+## Sau khi làm xong
+
+Trước khi ra về, hãy kiểm tra khớp cắn, nhận phiếu ghi vật liệu và [tra mã răng sứ](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang). Đặt luôn lịch tái khám đầu tiên.
+
+## Có nên làm răng ở xa nhà?
+
+Có thể, nhưng hãy tính đến việc quay lại chỉnh khớp cắn, tái khám và bảo hành. Nếu làm nhiều răng, chọn nơi bạn đến được dễ dàng sẽ đỡ vất vả hơn về lâu dài.
+`,
+  },
+  {
+    slug: "rang-su-zirconia-la-gi",
+    title: "Răng sứ zirconia là gì? Phân biệt 3Y, 4Y và 5Y",
+    excerpt: "Zirconia nha khoa có nhiều thế hệ: 3Y bền nhất, 5Y trong nhất, 4Y ở giữa. Hiểu ký hiệu này để chọn đúng răng sứ cho răng cửa, răng hàm và cầu răng.",
+    cover: "bion",
+    body: `
+**Răng sứ zirconia** làm từ zirconium dioxide, một loại gốm kỹ thuật màu trắng, rất cứng và không có kim loại dạng sườn. Trên bảng giá, nhiều loại răng cùng ghi "zirconia" nhưng khác nhau khá xa. Ký hiệu **3Y, 4Y, 5Y** giải thích vì sao.
+
+## 3Y, 4Y, 5Y nghĩa là gì?
+
+Chữ Y là yttria, chất được thêm vào để ổn định zirconia. Con số cho biết lượng yttria nhiều hay ít. Thêm yttria làm sứ trong hơn nhưng giảm độ bền.
+
+| Loại | Độ bền | Độ trong | Thường dùng cho |
+| 3Y | Cao nhất | Thấp nhất | Sườn, cầu dài, che màu |
+| 4Y | Cao | Khá | Răng hàm, cầu răng, nhiều vị trí |
+| 5Y | Thấp hơn | Cao nhất | Răng cửa, cầu ngắn |
+
+## Nghiên cứu độc lập cho thấy gì?
+
+Một [tổng quan năm 2026](${pubmed(40738693)}) ghi nhận độ bền trung bình khoảng 803 MPa với 4Y và 570 MPa với 5Y. Các tác giả ủng hộ dùng 4Y cho cầu 3 đơn vị, còn 5Y cho cầu 3 đơn vị ở vùng răng cửa.
+
+Số liệu này có thể khác số của từng hãng, vì mỗi nghiên cứu dùng mẫu và cách đo riêng.
+
+## Phôi nhiều lớp là gì?
+
+Phôi nhiều lớp có màu, hoặc cả độ trong, thay đổi từ cổ răng đến rìa cắn. Có hai kiểu:
+
+- **Cùng một loại zirconia**, chỉ chuyển màu
+- **Ghép hai loại**, ví dụ 4Y ở thân và 5Y ở rìa cắn, để vừa bền vừa trong
+
+## Ceramill Zolid thuộc nhóm nào?
+
+| Dòng | Loại zirconia |
+| Zolid ZI | 3Y |
+| Zolid HT+ White, HT+ Preshades | 4Y |
+| Zolid DRS | 4Y nhiều lớp |
+| Zolid Lunaris | Nhiều lớp, 3Y và 4Y |
+| Zolid Bion | Nhiều lớp, 4Y và 5Y |
+| Zolid FX Multilayer | 5Y |
+
+Thông tin theo [danh mục của Amann Girrbach](${MAKER}). Thông số chi tiết ở bài [so sánh 7 dòng Ceramill Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+{{bion|Phôi Zolid Bion}}
+
+## Nguyên khối hay đắp sứ?
+
+- **Nguyên khối:** cả chiếc răng phay từ một khối, ít mẻ hơn.
+- **Đắp sứ:** sườn zirconia phủ thêm sứ bên ngoài. Có thể đẹp hơn ở ca khó, nhưng lớp sứ có thể mẻ.
+
+Một [phân tích gộp năm 2023](${pubmed(37626273)}) cho thấy zirconia nguyên khối ít biến chứng hơn loại đắp sứ.
+
+## Zirconia có an toàn không?
+
+Zirconia được dùng rộng rãi trong nha khoa nhờ [tính tương hợp sinh học](${pubmed(27635794)}), và cả trong một số bộ phận y tế khác. Nó không chứa sườn hợp kim nên thường được cân nhắc cho người [dị ứng kim loại](/bai-viet/rang-su-chup-mri-di-ung-kim-loai).
+
+## Zirconia có xuống cấp theo thời gian không?
+
+Môi trường ẩm trong miệng có thể làm bề mặt zirconia biến đổi rất chậm. Mức độ tuỳ loại phôi, cách nung và độ bóng bề mặt. Vì vậy, nung đúng quy trình của hãng và đánh bóng tốt đều có ý nghĩa.
+
+## Chọn nhanh theo vị trí
+
+- **Răng cửa đơn lẻ:** loại trong, nhiều lớp
+- **Răng hàm:** loại bền, nguyên khối
+- **Cầu dài:** dòng được hãng chỉ định cho cầu dài
+- **Cùi răng sẫm:** loại che màu tốt
+
+Bác sĩ quyết định sau khi xem khớp cắn và cùi răng. Khi nhận tư vấn, hãy hỏi thêm một câu: "**Đây là zirconia loại mấy Y, dòng nào?**"
+
+## Câu hỏi thường gặp
+
+### Zirconia có phải là kim loại không?
+
+Zirconium là nguyên tố kim loại, nhưng zirconia là oxit của nó, tức là một loại gốm. Răng zirconia không có sườn kim loại.
+
+### Zirconia và kim cương nhân tạo có giống nhau không?
+
+Đá zirconia làm trang sức cùng gốc hoá học nhưng có cấu trúc khác. Hai loại không dùng thay cho nhau.
+
+### Zirconia có tốt hơn sứ thuỷ tinh không?
+
+Tuỳ vị trí. Zirconia thường bền hơn, sứ thuỷ tinh thường trong hơn. Xem [các loại răng sứ hiện nay](/bai-viet/cac-loai-rang-su-hien-nay).
+
+## Nguồn tham khảo
+
+- [Độ bền của zirconia 4Y và 5Y, J Prosthodont Res 2026](${pubmed(40738693)})
+- [Zirconia nguyên khối và đắp sứ, Clin Oral Investig 2023](${pubmed(37626273)})
+- [Zirconia trong y sinh, Expert Rev Med Devices 2016](${pubmed(27635794)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
 `,
   },
 ];
