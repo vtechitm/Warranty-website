@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { badRequest } from "./errors";
 
 /**
@@ -34,4 +35,27 @@ export async function validateImageFile(f: UploadedFile, maxBytes: number): Prom
     throw badRequest(`Định dạng ảnh “${f.name}” không khớp nội dung tệp`, "UNSUPPORTED_IMAGE");
   }
   return { body, contentType: sniffed, ext: IMAGE_TYPES[sniffed] };
+}
+
+/** Longest side of a stored web picture, and the size up to which a clean WebP is kept as it came. */
+const WEB_MAX_SIDE = 2000;
+const WEB_KEEP_BYTES = 400 * 1024;
+
+/**
+ * Makes an uploaded picture ready for a public page: turned upright, at most 2000 px, re-encoded as WebP (small PNGs,
+ * i.e. logos and tab icons, stay PNG). Re-encoding also drops camera metadata, which can hold the GPS position where
+ * a patient photo was taken. Not for claim photos: those are evidence and are stored untouched.
+ */
+export async function optimiseWebImage(img: ValidatedImage, name: string): Promise<ValidatedImage> {
+  try {
+    const source = sharp(img.body, { limitInputPixels: 80_000_000 });
+    const m = await source.metadata();
+    const side = Math.max(m.width ?? 0, m.height ?? 0);
+    if (m.format === "webp" && side <= WEB_MAX_SIDE && img.body.length <= WEB_KEEP_BYTES && !m.exif && !m.xmp && !m.iptc) return img;
+    const upright = source.rotate().resize({ width: WEB_MAX_SIDE, height: WEB_MAX_SIDE, fit: "inside", withoutEnlargement: true });
+    if (m.format === "png" && side <= 640) return { body: await upright.png({ compressionLevel: 9 }).toBuffer(), contentType: "image/png", ext: "png" };
+    return { body: await upright.webp({ quality: m.format === "png" ? 90 : 82 }).toBuffer(), contentType: "image/webp", ext: "webp" };
+  } catch {
+    throw badRequest(`Ảnh “${name}” bị hỏng hoặc quá lớn, hãy xuất lại ảnh rồi thử lại`, "INVALID_IMAGE");
+  }
 }

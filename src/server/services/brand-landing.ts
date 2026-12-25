@@ -3,7 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "../db";
 import { notFound } from "../errors";
 import { storage } from "../storage";
-import { validateImageFile, type UploadedFile } from "../images";
+import { optimiseWebImage, validateImageFile, type UploadedFile } from "../images";
 import { assertBrandAccess, assertCan, type Actor } from "../auth/permissions";
 import { parseLanding, type LandingContent } from "../landing-schema";
 import { audit } from "./audit";
@@ -39,13 +39,13 @@ export async function updateBrandLanding(actor: Actor, brandId: string, content:
   return content;
 }
 
-/** Stores a brand page image (public once referenced by the page). Returns its URL for the content form. */
+/** Stores a brand page image, resized and compressed for the web (public once referenced by the page). Returns its URL for the content form. */
 export async function uploadBrandAsset(actor: Actor, brandId: string, file: UploadedFile) {
   await brandFor(actor, brandId);
-  const img = await validateImageFile(file, BRAND_ASSET_MAX_BYTES);
+  const img = await optimiseWebImage(await validateImageFile(file, BRAND_ASSET_MAX_BYTES), file.name);
   const name = `${randomUUID()}.${img.ext}`;
   await storage().put(`brands/${brandId}/${name}`, img.body, img.contentType);
-  await audit(actor, { action: "brand.asset_upload", entityType: "Brand", entityId: brandId, metadata: { name, bytes: img.body.length, type: img.contentType } });
+  await audit(actor, { action: "brand.asset_upload", entityType: "Brand", entityId: brandId, metadata: { name, uploadedBytes: file.size, bytes: img.body.length, type: img.contentType } });
   return { url: brandAssetUrl(brandId, name), contentType: img.contentType, bytes: img.body.length };
 }
 

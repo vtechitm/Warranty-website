@@ -7,6 +7,9 @@ import type { CeramillImage } from "./ceramill-landing";
  *  - company history: amanngirrbach.com/en-gb/about-us; Zolid launch in 2012: dental-tribune.com
  *  - clinical statements: Cleveland Clinic and the PubMed reviews linked in each article
  * The factory is named only as Europe (châu Âu), at the brand's request. {{key|caption}} is replaced by a stored picture.
+ * The second group (from "cau-rang-su-hay-implant" on, 2026-12-25) takes its subjects from what dental pages discuss on
+ * Facebook; the facts come from the linked sources, never from the posts. Brands are not compared with each other:
+ * advertising law restricts direct comparison with a competitor's product, so only kinds of material are.
  * Published in array order, the last one newest.
  */
 export type CeramillArticle = { slug: string; title: string; excerpt: string; cover: CeramillImage; body: string };
@@ -14,6 +17,9 @@ export type CeramillArticle = { slug: string; title: string; excerpt: string; co
 const MAKER = "https://www.amanngirrbach.com/en-gb/catalog/zirconia/";
 const ABOUT = "https://www.amanngirrbach.com/en-gb/about-us/";
 const CLINIC = "https://my.clevelandclinic.org/health/treatments/10923-dental-crowns";
+const VENEERS = "https://my.clevelandclinic.org/health/treatments/23522-dental-veneers";
+const BRIDGES = "https://my.clevelandclinic.org/health/treatments/10921-dental-bridges";
+const BREATH = "https://my.clevelandclinic.org/health/symptoms/17771-bad-breath-halitosis";
 const pubmed = (id: number) => `https://pubmed.ncbi.nlm.nih.gov/${id}/`;
 
 export const CERAMILL_ARTICLES: CeramillArticle[] = [
@@ -551,6 +557,455 @@ Sau khi gắn răng, hãy đọc [cách chăm sóc răng bọc sứ](/bai-viet/c
 - [Amann Girrbach, lịch sử công ty](${ABOUT})
 - [Dental Tribune, 10 năm phôi Zolid](https://www.dental-tribune.com/news/zolid-zirconia-turns-10-remains-as-successful-as-ever/)
 - [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "cau-rang-su-hay-implant",
+    title: "Mất một răng: nên làm cầu răng sứ hay cấy implant?",
+    excerpt: "So sánh cầu răng sứ và implant khi mất một răng: phải mài răng không, thời gian, độ bền sau 10 năm theo nghiên cứu, cách vệ sinh và ai hợp với cách nào.",
+    cover: "casePreshades",
+    body: `
+Khi mất một răng, hai cách phục hình cố định phổ biến là **cầu răng sứ** và **implant**. Cả hai đều cho răng cố định, không phải tháo ra lắp vào. Khác biệt lớn nhất nằm ở phần nâng đỡ bên dưới.
+
+## Khác nhau ở điểm nào?
+
+- **Cầu răng sứ** dựa vào hai răng bên cạnh. Bác sĩ mài hai răng này làm trụ rồi gắn một dải răng sứ liền nhau.
+- **Implant** dựa vào một trụ đặt trong xương hàm. Mão sứ gắn lên trụ, không cần đến răng bên cạnh.
+
+| Tiêu chí | Cầu răng sứ | Implant |
+| Răng bên cạnh | Phải mài, không hoàn lại được | Thường không động đến |
+| Phẫu thuật | Không | Có |
+| Thời gian | Thường ngắn hơn | Thường kéo dài vài tháng |
+| Vệ sinh | Phải làm sạch dưới nhịp cầu | Gần giống răng đơn lẻ |
+| Phần mão bên trên | Có thể làm bằng zirconia | Có thể làm bằng zirconia |
+
+## Cách nào dùng được lâu hơn?
+
+Các nguồn không hoàn toàn giống nhau:
+
+- Một [tổng quan năm 2007](${pubmed(17594374)}) ước tính sau 10 năm còn khoảng 89% cầu răng thông thường và 89% mão đơn trên implant. Hai con số gần như bằng nhau.
+- [Cleveland Clinic](${BRIDGES}) nêu tuổi thọ cầu răng khoảng 5 đến 15 năm và cho rằng implant dùng được lâu hơn nhiều.
+
+Điều chắc chắn hơn là kiểu cầu. Trong tổng quan trên, cầu **chỉ tựa vào một phía** còn khoảng 80% sau 10 năm, thấp hơn cầu tựa hai phía. Nếu được tư vấn kiểu cầu này, hãy hỏi kỹ lý do.
+
+{{casePreshades|Cầu răng toàn hàm từ phôi Zolid HT+ Preshades}}
+
+## Khi nào cầu răng hợp lý hơn?
+
+- Hai răng bên cạnh đã vỡ, trám lớn hoặc đã bọc sứ, nên đằng nào cũng cần phục hình
+- Bạn không muốn hoặc không thể phẫu thuật
+- Bạn cần hoàn tất trong thời gian ngắn
+
+## Khi nào nên nghĩ đến implant?
+
+- Hai răng bên cạnh còn nguyên vẹn. Mài răng khoẻ để làm trụ là cái giá đáng cân nhắc.
+- Xương hàm đủ, sức khoẻ cho phép tiểu phẫu
+- Bạn chấp nhận thời gian điều trị dài hơn
+
+Bệnh tiểu đường chưa kiểm soát, hút thuốc nhiều, thuốc loãng xương hoặc xạ trị vùng đầu cổ đều cần báo bác sĩ trước khi bàn đến implant.
+
+## Cầu răng nên dùng dòng sứ nào?
+
+Nhịp cầu càng dài, vật liệu càng phải bền. Trong các dòng Ceramill, Zolid FX Multilayer và Zolid DRS chỉ dùng cho cầu tối đa 3 đơn vị. Những dòng còn lại được hãng chỉ định cho cầu dài hơn. Xem [bảng so sánh các dòng Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Vệ sinh cầu răng thế nào?
+
+Thức ăn dễ đọng dưới nhịp cầu, và trụ răng bên trong vẫn có thể sâu. Mỗi ngày hãy luồn chỉ nha khoa có đầu cứng dưới cầu, hoặc dùng bàn chải kẽ, tăm nước. Cách làm chi tiết ở bài [chăm sóc răng bọc sứ](/bai-viet/cham-soc-rang-boc-su-zirconia).
+
+## Có thể để trống không làm gì?
+
+Đôi khi có thể, ví dụ mất răng trong cùng. Với các vị trí khác, răng hai bên có thể nghiêng dần vào chỗ trống và răng đối diện có thể trồi ra. Để càng lâu, việc phục hình càng phức tạp. Hãy đi khám để được đánh giá thay vì tự quyết định.
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Bridges](${BRIDGES})
+- [So sánh tỉ lệ tồn tại của cầu răng và implant, Clin Oral Implants Res 2007](${pubmed(17594374)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "boc-rang-su-bi-hoi-mieng",
+    title: "Bọc răng sứ bị hôi miệng: nguyên nhân và cách xử lý",
+    excerpt: "Răng sứ không tự gây mùi. Hôi miệng sau khi bọc sứ thường do mảng bám, viêm nướu, viền răng hở hoặc sâu bên trong. Cách tự kiểm tra và khi nào cần đi khám.",
+    cover: "preshades",
+    body: `
+Bản thân sứ không có mùi. Nếu bạn thấy hôi miệng sau khi bọc răng, nguyên nhân thường nằm ở **vi khuẩn tích tụ quanh răng, ở nướu hoặc trên lưỡi**.
+
+Theo một [tổng quan nghiên cứu](${pubmed(35212093)}), 80 đến 90% trường hợp hôi miệng bắt nguồn từ trong miệng. Ba yếu tố chính là lưỡi bám bẩn, bệnh nướu và vệ sinh răng miệng kém.
+
+## Nguyên nhân liên quan đến răng sứ
+
+- **Mảng bám ở viền răng.** Chỗ tiếp giáp giữa sứ và răng thật là nơi dễ sót lại khi chải.
+- **Thức ăn mắc dưới nhịp cầu.** Cầu răng cần dụng cụ làm sạch riêng, bàn chải thường không tới được.
+- **Viền răng không khít.** Khe hở giữ lại thức ăn và vi khuẩn.
+- **Sâu răng bên trong.** Cùi răng thật vẫn có thể sâu dù mão sứ còn nguyên.
+- **Xi măng gắn răng còn sót** dưới nướu, gây viêm kéo dài.
+- **Viêm nướu có từ trước** mà chưa điều trị ổn định khi làm răng.
+
+## Nguyên nhân không liên quan đến răng sứ
+
+[Cleveland Clinic](${BREATH}) liệt kê thêm khô miệng, hút thuốc, sỏi amidan, nhiễm trùng mũi họng, trào ngược dạ dày, tiểu đường, bệnh gan hoặc thận. Vì vậy, răng sứ không phải lúc nào cũng là thủ phạm.
+
+## Tự kiểm tra tại nhà
+
+- Luồn chỉ nha khoa quanh từng răng rồi ngửi. Nếu chỉ một vị trí có mùi, vấn đề có thể nằm ở đúng răng đó.
+- Quan sát nướu quanh răng sứ: có đỏ, sưng hay chảy máu không?
+- Để ý thức ăn có hay mắc ở cùng một kẽ răng không.
+- Nhìn mặt lưng của lưỡi: có lớp màu trắng hoặc vàng không?
+
+Kết quả này chỉ giúp bạn mô tả rõ hơn cho bác sĩ, không thay cho việc khám.
+
+{{white|Phôi Zolid HT+ White}}
+
+## Cách xử lý
+
+- Chải răng 2 lần một ngày, chú ý đường viền nướu.
+- Dùng chỉ nha khoa hoặc bàn chải kẽ mỗi ngày.
+- Cạo lưỡi nhẹ nhàng từ trong ra ngoài.
+- Uống đủ nước, hạn chế thuốc lá.
+- Lấy cao răng định kỳ.
+
+Nước súc miệng chỉ che mùi tạm thời nếu nguyên nhân vẫn còn. Đừng dùng nó để trì hoãn việc đi khám.
+
+## Khi nào phải quay lại nha khoa?
+
+- Mùi kéo dài dù đã vệ sinh kỹ
+- Mùi hoặc vị lạ xuất phát từ đúng một răng
+- Nướu chảy máu, sưng, có mủ
+- Răng sứ lung lay hoặc thấy khe hở
+
+Bác sĩ sẽ kiểm tra độ khít, tình trạng nướu và chụp phim khi cần. Nếu viền hở hoặc có sâu bên trong, thường phải tháo mão cũ, điều trị rồi làm lại.
+
+## Răng zirconia có ít hôi miệng hơn không?
+
+Không nên kỳ vọng vật liệu tự giải quyết việc này. Bề mặt đánh bóng tốt giúp dễ làm sạch hơn, nhưng **độ khít và thói quen vệ sinh** quan trọng hơn tên loại sứ.
+
+## Phòng ngừa ngay từ đầu
+
+- Điều trị viêm nướu ổn định trước khi lấy dấu răng.
+- Thử răng kỹ trước khi gắn vĩnh viễn. Hỏi bác sĩ về độ khít ở viền.
+- Hỏi cách làm sạch cho đúng loại phục hình của bạn.
+- Giữ thẻ có [mã răng sứ](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang) để dùng khi cần bảo hành.
+
+Đọc thêm: [chăm sóc răng bọc sứ để dùng được lâu](/bai-viet/cham-soc-rang-boc-su-zirconia).
+
+## Nguồn tham khảo
+
+- [Tổng quan về nguyên nhân hôi miệng, Oral Diseases 2023](${pubmed(35212093)})
+- [Cleveland Clinic, Bad Breath (Halitosis)](${BREATH})
+`,
+  },
+  {
+    slug: "den-vien-nuou-khi-boc-rang-su",
+    title: "Đen viền nướu khi bọc răng sứ: vì sao và xử lý thế nào?",
+    excerpt: "Viền đen ở chân răng sứ có thể do sườn kim loại lộ ra, chân răng sẫm màu hoặc cao răng. Cách phân biệt, hướng xử lý và cách phòng tránh khi làm răng mới.",
+    cover: "zi",
+    body: `
+Viền sẫm ở chân răng sứ là chuyện hay gặp, nhất là với răng sứ kim loại đã dùng nhiều năm. Nhưng không phải viền đen nào cũng do kim loại, và cách xử lý tuỳ vào nguyên nhân.
+
+## Bốn nguyên nhân thường gặp
+
+### Sườn kim loại lộ ra
+
+Răng sứ kim loại có lớp sườn kim loại nằm dưới lớp sứ. Khi nướu tụt xuống, phần viền kim loại vốn được che nay lộ ra thành một đường xám hoặc đen.
+
+### Chân răng thật sẫm màu
+
+Răng đã chữa tuỷ thường ngả màu theo thời gian. Khi nướu tụt, chân răng sẫm lộ ra. Trường hợp này **có thể gặp cả với răng toàn sứ**.
+
+### Cao răng hoặc sâu ở viền
+
+Cao răng dưới nướu có màu nâu đen. Lỗ sâu ở chỗ tiếp giáp cũng có màu sẫm. Đây là nhóm cần khám sớm.
+
+### Màu nướu tự nhiên
+
+Một số người có sắc tố nướu sẫm bẩm sinh, hoặc nướu sẫm hơn do hút thuốc. Nướu mỏng cũng để lộ màu bên dưới nhiều hơn.
+
+## Phân biệt thế nào?
+
+| Dấu hiệu | Có thể là |
+| Đường xám đều, răng sứ kim loại cũ | Viền kim loại lộ |
+| Vùng nâu ở một răng đã chữa tuỷ | Chân răng đổi màu |
+| Mảng nâu đen, sần, nướu dễ chảy máu | Cao răng |
+| Chấm hoặc hố đen, có thể ê | Sâu răng ở viền |
+| Sẫm đều nhiều răng, kể cả răng thật | Sắc tố nướu |
+
+Bảng này chỉ để tham khảo. Bác sĩ cần khám và có thể chụp phim để kết luận.
+
+## Vì sao nướu bị tụt?
+
+- Viêm nướu, viêm nha chu
+- Chải răng quá mạnh, bàn chải cứng
+- Nướu mỏng sẵn
+- Viền răng sứ đặt sâu dưới nướu, hoặc bờ răng dư gây kích thích
+
+Một [tổng quan năm 2021](${pubmed(33210761)}) ghi nhận viền phục hình nằm dưới nướu đi kèm với nướu viêm và chảy máu nhiều hơn. Vị trí đặt viền răng vì thế nên được bàn kỹ, nhất là ở răng cửa.
+
+## Xử lý ra sao?
+
+- **Do cao răng:** làm sạch tại nha khoa.
+- **Do sâu răng:** thường phải tháo mão, điều trị rồi làm lại.
+- **Do viền kim loại lộ:** nếu nướu khoẻ và bạn không ngại về thẩm mỹ, có thể theo dõi. Nếu muốn khắc phục, cách thường dùng là thay mão mới.
+- **Do nướu tụt:** điều trị nguyên nhân trước. Một số trường hợp có thể ghép nướu.
+
+Đừng tự mài, cạo hoặc dùng chất tẩy lên vùng này.
+
+{{zi|Phôi Zolid ZI, độ trong 35%, dùng khi cần che màu}}
+
+## Răng toàn sứ zirconia có bị đen viền không?
+
+Zirconia không có sườn kim loại nên **không có viền kim loại để lộ ra**. Tuy vậy, nếu nướu tụt và chân răng thật sẫm màu, bạn vẫn có thể thấy vùng tối. Lời quảng cáo "không bao giờ đen viền nướu" vì thế chưa đầy đủ.
+
+Với cùi răng sẫm màu, bác sĩ có thể chọn dòng phôi che màu tốt hơn. Trong các dòng Ceramill, Zolid ZI có độ trong thấp nhất nên che màu tốt nhất. Xem [so sánh 7 dòng Ceramill Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Phòng tránh khi làm răng mới
+
+- Điều trị nướu ổn định trước khi lấy dấu.
+- Hỏi bác sĩ viền răng sẽ đặt ở đâu so với nướu.
+- Báo trước nếu răng đã chữa tuỷ hoặc đổi màu.
+- Chải răng nhẹ bằng bàn chải lông mềm.
+- Khám định kỳ để phát hiện tụt nướu sớm.
+
+Đang cân nhắc thay răng sứ kim loại cũ? Đọc [ưu điểm và giới hạn của răng sứ Ceramill](/bai-viet/rang-su-ceramill-co-tot-khong).
+
+## Nguồn tham khảo
+
+- [Phục hình cố định và mô nha chu, J Prosthodont 2021](${pubmed(33210761)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "rang-boc-su-bi-e-buot",
+    title: "Răng bọc sứ bị ê buốt: bao lâu thì hết, khi nào đáng lo?",
+    excerpt: "Ê nhẹ vài tuần đầu sau khi bọc răng sứ là thường gặp. Phân biệt ê buốt bình thường với cộm khớp cắn, viêm tuỷ, viền hở và những dấu hiệu cần đi khám ngay.",
+    cover: "drs",
+    body: `
+Ê nhẹ khi ăn nóng, lạnh trong **vài tuần đầu** sau khi bọc răng sứ là chuyện thường gặp, theo [Cleveland Clinic](${CLINIC}). Điều quan trọng là xu hướng: ê giảm dần thì yên tâm hơn, còn tăng dần thì cần đi khám.
+
+## Vì sao răng bị ê?
+
+Để bọc sứ, bác sĩ phải mài đi lớp ngoài của răng. Phần ngà bên dưới nhạy cảm hơn men. Quá trình mài, lấy dấu và gắn răng cũng có thể kích thích tuỷ trong một thời gian.
+
+Răng đã lấy tuỷ thường không còn ê với nóng, lạnh. Nếu răng này vẫn đau, nguyên nhân có thể nằm ở nướu, khớp cắn, chân răng hoặc răng bên cạnh.
+
+## Bình thường hay đáng lo?
+
+| Biểu hiện | Gợi ý |
+| Ê thoáng qua khi uống lạnh, giảm dần | Thường gặp, theo dõi |
+| Đau nhói khi cắn xuống | Có thể cộm khớp cắn, cần chỉnh |
+| Ê kéo dài nhiều phút sau khi hết lạnh | Tuỷ có thể bị viêm |
+| Đau tự nhiên, đau về đêm | Cần khám sớm |
+| Đang ổn, vài tháng sau mới ê lại | Có thể sâu, hở viền hoặc nứt |
+| Sưng, sốt, có mủ | Đi khám ngay |
+
+## Cộm khớp cắn: lỗi dễ sửa
+
+Nếu răng sứ cao hơn một chút, nó sẽ chạm trước khi bạn cắn lại. Răng đó phải chịu lực liên tục và đau khi nhai. Việc chỉnh thường nhanh, làm tại ghế. Sau khi mài chỉnh, răng cần được đánh bóng lại để không làm mòn răng đối diện.
+
+Đừng cố chịu cho quen. Để lâu có thể đau thêm răng đối diện và mỏi hàm.
+
+## Bọc răng sứ có phải lấy tuỷ không?
+
+**Không phải lúc nào cũng cần.** Răng sống, tuỷ khoẻ vẫn có thể bọc sứ mà giữ tuỷ. Bác sĩ thường chỉ định chữa tuỷ khi tuỷ đã viêm, răng sâu sát tuỷ hoặc vỡ lớn.
+
+Nếu được đề nghị lấy tuỷ hàng loạt răng khoẻ chỉ để "khỏi ê" hoặc để nắn răng cho đều, hãy hỏi kỹ lý do và cân nhắc thêm ý kiến thứ hai.
+
+Mài răng sống cũng có rủi ro: một phần răng có thể cần chữa tuỷ về sau. Bạn nên được giải thích điều này trước khi ký đồng ý.
+
+{{caseDrs|Mão sứ từ phôi Zolid DRS}}
+
+## Làm gì cho bớt ê?
+
+- Tránh đồ quá nóng, quá lạnh, quá chua trong những ngày đầu.
+- Dùng kem đánh răng cho răng nhạy cảm, chải nhẹ.
+- Nhai bên còn lại nếu răng còn đau.
+- Hỏi bác sĩ hoặc dược sĩ trước khi dùng thuốc giảm đau, nhất là khi bạn có bệnh nền hoặc đang mang thai.
+
+## Khi nào phải đi khám?
+
+- Ê không giảm sau vài tuần
+- Đau làm mất ngủ
+- Cắn thấy vướng, cộm
+- Răng sứ lung lay, nứt hoặc rơi ra
+- Sưng nướu, sưng má, sốt
+
+Nếu răng sứ rơi ra, hãy giữ lại và mang theo. Đừng tự dán bằng keo.
+
+## Loại sứ có ảnh hưởng đến ê buốt không?
+
+Có thể có một phần. Dòng sứ quyết định bác sĩ cần mài bao nhiêu để đủ độ dày. Nhưng tình trạng tuỷ trước khi làm, kỹ thuật mài và độ khít thường quan trọng hơn. Tham khảo [các dòng Ceramill Zolid](/bai-viet/cac-dong-rang-su-ceramill-zolid) và hỏi bác sĩ dòng nào hợp với răng của bạn.
+
+Đọc thêm: [chăm sóc răng bọc sứ](/bai-viet/cham-soc-rang-boc-su-zirconia) và [bọc răng sứ bị hôi miệng](/bai-viet/boc-rang-su-bi-hoi-mieng).
+
+## Nguồn tham khảo
+
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+- [Độ mòn răng đối diện zirconia, Int J Prosthodont 2021](${pubmed(33616572)})
+`,
+  },
+  {
+    slug: "dan-su-veneer-hay-boc-rang-su",
+    title: "Dán sứ veneer hay bọc răng sứ: khác nhau thế nào?",
+    excerpt: "Dán sứ veneer mài ít răng hơn, bọc răng sứ bảo vệ được răng yếu. So sánh lượng răng phải mài, độ bền, chỉ định và câu hỏi nên hỏi trước khi quyết định.",
+    cover: "fx",
+    body: `
+**Veneer** là lớp sứ mỏng dán lên mặt ngoài của răng. **Bọc răng sứ** là chụp sứ ôm trọn cả răng. Veneer chủ yếu để đẹp hơn, còn bọc sứ vừa phục hồi hình dáng vừa bảo vệ răng đã yếu.
+
+## So sánh nhanh
+
+| Tiêu chí | Dán sứ veneer | Bọc răng sứ |
+| Phần được che | Mặt ngoài | Toàn bộ thân răng |
+| Lượng răng phải mài | Khoảng 3 đến 30% | Khoảng 63 đến 72% |
+| Phù hợp | Răng còn khoẻ, muốn sửa màu, hình dáng | Răng vỡ lớn, đã chữa tuỷ, trám lớn |
+| Vị trí | Chủ yếu răng cửa | Răng cửa và răng hàm |
+| Tuổi thọ trung bình | 10 đến 15 năm | 5 đến 15 năm |
+
+Lượng răng phải mài lấy từ [một nghiên cứu trên răng cửa](${pubmed(12070513)}), tính theo khối lượng thân răng. Tuổi thọ lấy từ Cleveland Clinic, trang về [veneer](${VENEERS}) và [mão răng](${CLINIC}). Hai con số tuổi thọ không so trực tiếp với nhau được, vì răng cần bọc thường đã yếu hơn từ đầu.
+
+## Khi nào veneer hợp lý?
+
+- Răng ngả màu mà tẩy trắng không đủ
+- Mẻ nhỏ ở rìa cắn
+- Kẽ thưa nhỏ, hình dáng răng chưa đều
+- Răng còn nhiều men để dán
+
+Veneer không phải lựa chọn tốt khi răng sâu nhiều hoặc đang có bệnh nướu. Những vấn đề đó cần chữa trước.
+
+## Khi nào nên bọc sứ?
+
+- Răng vỡ lớn hoặc miếng trám chiếm phần lớn thân răng
+- Răng hàm đã chữa tuỷ
+- Răng làm trụ cho cầu răng
+- Thay mão răng cũ đã hỏng
+
+## "Veneer không mài răng" có đúng không?
+
+Đúng trong một số ít trường hợp. Phần lớn veneer sứ vẫn cần mài một lớp men mỏng. Cleveland Clinic cho biết ngay cả loại không mài cũng thường phải lấy đi một ít men. Nếu dán thêm lên răng vốn đã đầy đặn, răng có thể trông dày.
+
+Men răng không mọc lại. Vì vậy phần lớn veneer là lựa chọn lâu dài, không phải thứ thử rồi bỏ.
+
+{{caseLunaris|Mão sứ răng cửa từ phôi Zolid Lunaris}}
+
+## Răng lệch lạc có nên bọc sứ cho đều?
+
+Bọc sứ có thể che được răng lệch nhẹ, nhưng phải mài răng khoẻ. Với răng lệch rõ, **niềng răng** giữ được răng thật. Hãy hỏi về niềng trước, dù mất nhiều thời gian hơn.
+
+## Độ bền của veneer
+
+Một [phân tích gộp năm 2025](${pubmed(39523553)}) ghi nhận khoảng 94 đến 97% veneer sứ thuỷ tinh và sứ feldspar còn trên răng sau hơn 10 năm. Đây là kết quả trong nghiên cứu, với bệnh nhân được chọn kỹ. Veneer zirconia mới có dữ liệu ngắn hạn, khoảng 2,6 năm.
+
+Nghiến răng có thể làm tăng nguy cơ hỏng veneer răng cửa. Hãy nói với bác sĩ nếu bạn hay nghiến.
+
+## Ceramill dùng cho veneer hay bọc sứ?
+
+Răng sứ Ceramill Zolid thường được nhắc đến trong bọc sứ và cầu răng. Nếu bạn dự định dán veneer, hãy hỏi bác sĩ sẽ dùng vật liệu nào và vì sao. Với bọc răng cửa, xem [chọn dòng Ceramill cho răng cửa](/bai-viet/rang-su-ceramill-cho-rang-cua).
+
+## 5 câu nên hỏi bác sĩ
+
+- Răng của tôi còn đủ khoẻ để dán veneer không?
+- Phải mài bao nhiêu? Có cách nào mài ít hơn không?
+- Tẩy trắng hoặc niềng răng có giải quyết được không?
+- Nếu bị bong hoặc vỡ thì xử lý thế nào, chi phí ra sao?
+- Tôi có được xem mẫu hoặc thử trước không?
+
+## Nguồn tham khảo
+
+- [Lượng răng phải mài cho từng loại phục hình, J Prosthet Dent 2002](${pubmed(12070513)})
+- [Tỉ lệ tồn tại của veneer sứ, J Esthet Restor Dent 2025](${pubmed(39523553)})
+- [Nghiến răng và phục hình sứ, J Prosthet Dent 2018](${pubmed(28967401)})
+- [Cleveland Clinic, Dental Veneers](${VENEERS})
+- [Cleveland Clinic, Dental Crowns](${CLINIC})
+`,
+  },
+  {
+    slug: "cac-loai-rang-su-hien-nay",
+    title: "Các loại răng sứ hiện nay: kim loại, zirconia, sứ thuỷ tinh",
+    excerpt: "Phân biệt răng sứ kim loại, zirconia và sứ thuỷ tinh lithium disilicate: độ bền, độ trong, tỉ lệ dùng tốt sau 5 năm và loại nào hợp với từng vị trí răng.",
+    cover: "lunaris",
+    body: `
+Trên bảng giá nha khoa có rất nhiều tên răng sứ, nhưng phần lớn thuộc **ba nhóm vật liệu**: sứ kim loại, zirconia và sứ thuỷ tinh. Hiểu ba nhóm này, bạn sẽ đọc báo giá dễ hơn nhiều.
+
+## Tên thương hiệu khác tên vật liệu
+
+Ceramill, Cercon, Lava là tên thương hiệu của các hãng có dòng sứ zirconia. IPS e.max CAD là tên thương hiệu của một loại sứ thuỷ tinh lithium disilicate. Một thương hiệu còn có thể có nhiều dòng khác nhau.
+
+Vì vậy hãy hỏi đủ ba thông tin: **vật liệu gì, hãng nào, dòng nào**.
+
+## So sánh ba nhóm vật liệu
+
+| Tiêu chí | Sứ kim loại | Zirconia | Sứ thuỷ tinh |
+| Cấu tạo | Sườn kim loại phủ sứ | Zirconium dioxide | Lithium disilicate |
+| Độ trong | Thấp, kim loại chặn sáng | Vừa, tuỳ dòng | Cao |
+| Chịu lực | Tốt | Rất tốt | Khá |
+| Che màu cùi răng | Tốt | Tuỳ dòng | Kém hơn |
+| Lộ viền kim loại | Có thể | Không | Không |
+| Cầu răng dài | Dùng được | Dùng được với dòng phù hợp | Hạn chế |
+
+## Loại nào bền hơn trong miệng?
+
+Con số MPa đo trong phòng thí nghiệm, còn điều bạn quan tâm là răng dùng được bao lâu. Một [phân tích gộp năm 2026](${pubmed(41489982)}) ước tính tỉ lệ mão răng đơn còn dùng được sau 5 năm:
+
+- Sứ thuỷ tinh lithium disilicate nguyên khối: 98,5%
+- Sứ kim loại: 97,1%
+- Zirconia nguyên khối: 96,8%
+
+Ba nhóm khá gần nhau. Điều này cho thấy **chỉ định đúng và làm khít** quan trọng không kém loại vật liệu.
+
+{{hero|Phôi Zolid Lunaris trong máy phay}}
+
+## Sứ kim loại: khi nào còn hợp lý?
+
+Loại này có lịch sử dùng lâu và chi phí thường thấp hơn. Nhược điểm là kém trong và có thể [lộ viền sẫm ở nướu](/bai-viet/den-vien-nuou-khi-boc-rang-su). Răng hàm phía trong, ít lộ khi cười, vẫn có thể dùng. Hãy báo bác sĩ nếu bạn từng dị ứng kim loại.
+
+## Zirconia: khi nào nên chọn?
+
+- Răng hàm, răng chịu lực nhai mạnh
+- Cầu răng
+- Cùi răng sẫm màu, cần dòng che màu
+- Răng cửa, nếu dùng dòng nhiều lớp có độ trong cao
+
+Zirconia không phải một loại duy nhất. Ví dụ trong Ceramill Zolid, độ trong từ 35 đến 49% và độ bền từ 700 đến 1.200 MPa tuỳ dòng, theo [công bố của hãng](${MAKER}). Xem [bảng so sánh 7 dòng](/bai-viet/cac-dong-rang-su-ceramill-zolid).
+
+## Sứ thuỷ tinh: khi nào nên chọn?
+
+Độ trong cao giúp loại này hợp với răng cửa đơn lẻ, veneer và răng có cùi sáng màu. Các [nghiên cứu so sánh](${pubmed(29807742)}) cho thấy nó trong hơn zirconia nhưng cơ tính thấp hơn.
+
+## Vì sao không nên chỉ so con số MPa?
+
+Mỗi hãng có thể đo theo một phép thử khác nhau, ví dụ uốn ba điểm hoặc uốn hai trục. Kết quả từ hai phép thử khác nhau không đặt cạnh nhau được. Độ dày sứ và cách gắn răng cũng làm thay đổi sức chịu lực thực tế.
+
+## Chọn theo vị trí răng
+
+| Tình huống | Vật liệu thường được cân nhắc |
+| Một răng cửa, cùi sáng màu | Sứ thuỷ tinh, zirconia nhiều lớp |
+| Nhiều răng cửa liền nhau | Zirconia nhiều lớp, sứ thuỷ tinh |
+| Răng hàm | Zirconia, sứ kim loại |
+| Cầu răng dài | Zirconia dòng bền, sứ kim loại |
+| Cùi răng sẫm màu | Zirconia che màu, sứ kim loại |
+| Sửa nhẹ màu, hình dáng | [Dán sứ veneer](/bai-viet/dan-su-veneer-hay-boc-rang-su) |
+
+Bác sĩ có thể chọn khác tuỳ khớp cắn và lượng răng còn lại.
+
+## Câu hỏi thường gặp
+
+### Toàn sứ và zirconia có phải là một?
+
+Không hẳn. "Toàn sứ" nghĩa là không có kim loại, gồm cả zirconia và sứ thuỷ tinh.
+
+### Loại đắt nhất có phải loại tốt nhất?
+
+Không. Loại tốt nhất là loại hợp với vị trí, khớp cắn và cùi răng của bạn. Xem [cách đọc báo giá răng sứ](/bai-viet/rang-su-ceramill-gia-bao-nhieu).
+
+### Làm sao biết mình được làm đúng loại?
+
+Yêu cầu ghi tên vật liệu, hãng và dòng vào phiếu điều trị. Với răng sứ Ceramill có mã, bạn có thể [tự tra cứu nguồn gốc](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang).
+
+## Nguồn tham khảo
+
+- [Tỉ lệ tồn tại của mão răng theo vật liệu, Int J Prosthodont 2026](${pubmed(41489982)})
+- [So sánh độ bền và độ trong của zirconia và lithium disilicate, J Prosthet Dent 2018](${pubmed(29807742)})
+- [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+- [Ivoclar, IPS e.max CAD](https://www.ivoclar.com/en_gb/ipsemaxcad)
 `,
   },
 ];

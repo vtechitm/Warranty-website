@@ -84,6 +84,7 @@ services:
     volumes:
       - ./backups:/backups
       - ./docker/backup.sh:/backup.sh:ro
+      - uploads:/uploads:ro
     entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /backup.sh; sleep 86400; done"]
 
 volumes:

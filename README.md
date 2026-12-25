@@ -113,8 +113,8 @@ docker compose -f docker-compose.external-proxy.yml --env-file .env.production u
 
 * `app` runs `prisma migrate deploy` on start, then the Next.js standalone server (non-root, healthcheck `/api/health`).
 * `caddy` terminates HTTPS with automatic Let's Encrypt certificates for `PRIMARY_DOMAIN`, and on-demand certificates for configured brand domains only.
-* `db` is not exposed publicly. `backup` writes a nightly `pg_dump` to `./backups` (keep `BACKUP_KEEP_DAYS`) — sync that folder off-site.
-* Claim photos: with `STORAGE_DRIVER=local` they live in the `uploads` Docker volume (back it up too); for anything beyond one server use `STORAGE_DRIVER=s3` with a private bucket (Cloudflare R2, AWS S3, MinIO…). Objects are never public — the app streams them after an access check.
+* `db` is not exposed publicly. `backup` writes a nightly `pg_dump` and an archive of the uploaded pictures to `./backups` (keep `BACKUP_KEEP_DAYS`) — sync that folder off-site.
+* Claim photos: with `STORAGE_DRIVER=local` they live in the `uploads` Docker volume (included in the nightly backup); for anything beyond one server use `STORAGE_DRIVER=s3` with a private bucket (Cloudflare R2, AWS S3, MinIO…). Objects are never public — the app streams them after an access check.
 * Phone OTP is `disabled` by default in production (the console provider is refused there); set `OTP_PROVIDER=zalo|sms` once that provider is implemented.
 * Never run the demo seed in production (it refuses unless `--force`).
 

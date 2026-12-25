@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -6,6 +7,7 @@ import { NextRequest } from "next/server";
 import { prisma } from "@/server/db";
 import { AppError } from "@/server/errors";
 import { LocalStorage, setStorage } from "@/server/storage";
+import { sniffImageType } from "@/server/images";
 import { landingSchema, parseLanding } from "@/server/landing-schema";
 import { getBrandAsset, getBrandLanding, publicBrandPage, updateBrandLanding, uploadBrandAsset } from "@/server/services/brand-landing";
 import { GET as assetRoute } from "@/app/api/v1/brand-assets/[brandId]/[name]/route";
@@ -15,7 +17,7 @@ import { makeUser, resetDb, seedBasics } from "./helpers";
 type Ctx = Awaited<ReturnType<typeof seedBasics>>;
 let ctx: Ctx;
 const storageDir = mkdtempSync(path.join(tmpdir(), "vtech-brand-"));
-const PNG = Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4d00000000049454e44ae426082", "hex");
+const PNG = await sharp({ create: { width: 8, height: 8, channels: 4, background: "#005BA0" } }).png().toBuffer();
 const file = (name: string, body: Buffer, type: string) => new File([new Uint8Array(body)], name, { type });
 
 async function expectAppError(p: Promise<unknown>, code: AppError["code"]) {
@@ -71,12 +73,25 @@ describe("brand page content", () => {
     expect(await publicBrandPage({ slug: "origin" })).toBeNull();
   });
 
+  it("shrinks phone photos, turns them upright and drops their camera data", async () => {
+    const photo = await sharp({ create: { width: 3000, height: 1500, channels: 3, background: "#e9e1d5" } })
+      .withExif({ IFD0: { Make: "Phone" }, IFD3: { GPSLatitudeRef: "N", GPSLatitude: "10/1 46/1 0/1" } })
+      .withMetadata({ orientation: 6 })
+      .jpeg()
+      .toBuffer();
+    expect((await sharp(photo).metadata()).exif).toBeDefined();
+    const { url, contentType } = await uploadBrandAsset(ctx.admin, ctx.brand.id, file("case.jpg", photo, "image/jpeg"));
+    expect(contentType).toBe("image/webp");
+    const m = await sharp((await getBrandAsset(ctx.brand.id, url.split("/").pop()!)).body).metadata();
+    expect([m.width, m.height, m.exif]).toEqual([1000, 2000, undefined]);
+  });
+
   it("uploads images (validated by content) and serves them publicly with immutable caching", async () => {
     const { url } = await uploadBrandAsset(ctx.admin, ctx.brand.id, file("banner.png", PNG, "image/png"));
     expect(url).toMatch(new RegExp(`^/api/v1/brand-assets/${ctx.brand.id}/[0-9a-f-]{36}\\.png$`));
     expect(landingSchema.parse({ hero: { imageUrl: url } }).hero.imageUrl).toBe(url);
     const name = url.split("/").pop()!;
-    expect((await getBrandAsset(ctx.brand.id, name)).body.equals(PNG)).toBe(true);
+    expect(sniffImageType((await getBrandAsset(ctx.brand.id, name)).body)).toBe("image/png");
 
     const res = await assetRoute(new NextRequest(`http://localhost:3000${url}`), { params: Promise.resolve({ brandId: ctx.brand.id, name }) });
     expect(res.status).toBe(200);
@@ -84,6 +99,7 @@ describe("brand page content", () => {
     expect(res.headers.get("content-type")).toBe("image/png");
 
     await expectAppError(uploadBrandAsset(ctx.admin, ctx.brand.id, file("x.svg", Buffer.from("<svg onload=alert(1)>"), "image/svg+xml")), "BAD_REQUEST");
+    await expectAppError(uploadBrandAsset(ctx.admin, ctx.brand.id, file("broken.png", PNG.subarray(0, 40), "image/png")), "BAD_REQUEST");
     await expectAppError(uploadBrandAsset(ctx.labAUser, ctx.brand.id, file("a.png", PNG, "image/png")), "FORBIDDEN");
     await expectAppError(getBrandAsset(ctx.brand.id, "../secret.png"), "NOT_FOUND");
     await expectAppError(getBrandAsset(ctx.brand.id, "0b8a2f62-3c1f-4c3e-9f55-6a1d2e3f4a5b.png"), "NOT_FOUND");
