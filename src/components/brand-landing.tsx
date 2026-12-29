@@ -1,7 +1,8 @@
 import { Download, Plus } from "lucide-react";
 import type { Brand } from "@prisma/client";
-import { DEFAULT_STEPS, isEmbeddable, type LandingContent } from "@/server/landing-schema";
-import { LookupForm } from "@/components/lookup-form";
+import { coversOf, DEFAULT_STEPS, hasMaker as pageHasMaker, isEmbeddable, type LandingContent } from "@/server/landing-schema";
+import { CoverSlides } from "@/components/brand-covers";
+import { LookupDialog } from "@/components/brand-lookup-dialog";
 import type { ArticleSummary } from "@/server/services/brand-articles";
 import { ArticleCards } from "@/components/brand-articles";
 import { MastActions } from "@/components/brand-mast-actions";
@@ -24,7 +25,9 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
   const cases = c.gallery.items.filter((g): g is { imageUrl: string; caption: string | null } => Boolean(g.imageUrl));
   const hasOrigin = Boolean(c.origin.title || c.origin.body || c.origin.highlights.length || c.origin.certificates.length);
   const hasWarranty = Boolean(c.warranty.body || c.care.length);
-  const hasMaker = Boolean(c.maker.title || c.maker.body || c.maker.lookupUrl);
+  const hasMaker = pageHasMaker(c);
+  const covers = coversOf(c);
+  const title = c.hero.title ?? brand.tagline ?? `Răng sứ ${brand.name} chính hãng`;
   const hasStory = Boolean(c.story.title || c.story.body);
   const logo = c.hero.logoUrl ?? brand.logoUrl;
   const paper = brand.accentColor && brand.accentColor.toLowerCase() !== "#f5f5f7" ? brand.accentColor : undefined;
@@ -72,29 +75,33 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <MastActions lookupHref="#tra-cuu" />
+          <MastActions />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Mục trên trang">
           {nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
       </header>
 
-      {/* Hero: the lookup card under the text on wide screens, over the foot of the print on small ones */}
-      <section id="top" className="bp-hero bp-air">
-        <div className="bp-container bp-grid bp-hero__grid">
-          <div className="bp-hero__text">
-            {(() => {
-              const title = c.hero.title ?? brand.tagline ?? `Răng sứ ${brand.name} chính hãng`;
-              // A long slogan steps down one size so it keeps to three lines beside the print.
-              return <h1 className={title.length > 32 ? "bp-hero__title--long" : undefined}>{title}</h1>;
-            })()}
-            <p className="bp-lead">
-              {c.hero.subtitle ?? "Nhập mã trên thẻ để xác thực phôi chính hãng, labo chế tác và thời hạn bảo hành."}
-            </p>
-          </div>
-          <div className={`bp-hero__stage${c.hero.imageUrl ? "" : " bp-hero__stage--solo"}`}>
+      <LookupDialog prefix={brand.codePrefix} makerHref={hasMaker ? "#bao-hanh-phoi" : null} />
+
+      {/* Top of the page: the marketing team's banners, or the title beside the matted print until there are any */}
+      {covers.length > 0 ? (
+        <section id="top">
+          <h1 className="sr-only">{title}</h1>
+          <CoverSlides covers={covers} />
+        </section>
+      ) : (
+        <section id="top" className="bp-hero bp-air">
+          <div className="bp-container bp-grid bp-hero__grid">
+            <div className="bp-hero__text">
+              {/* A long slogan steps down one size so it keeps to three lines beside the print. */}
+              <h1 className={title.length > 32 ? "bp-hero__title--long" : undefined}>{title}</h1>
+              <p className="bp-lead">
+                {c.hero.subtitle ?? "Nhập mã trên thẻ để xác thực phôi chính hãng, labo chế tác và thời hạn bảo hành."}
+              </p>
+            </div>
             {c.hero.imageUrl && (
-              <figure className="bp-print">
+              <figure className="bp-print bp-hero__print">
                 <div className="bp-print__mat">
                   <picture>
                     {c.hero.mobileImageUrl && <source media="(max-width: 767px)" srcSet={c.hero.mobileImageUrl} />}
@@ -108,16 +115,9 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
                 </figcaption>
               </figure>
             )}
-            <div id="tra-cuu" className="bp-stock">
-              <h2>Tra cứu nguồn gốc</h2>
-              <LookupForm variant="paper" prefix={brand.codePrefix} />
-              <p className="bp-stock__note">Mã gồm 2 chữ cái và 8 chữ số, in trên thẻ đi kèm phục hình.</p>
-              {hasMaker && <p className="bp-stock__alt"><a href="#bao-hanh-phoi" className="bp-link">Tra cứu bảo hành của hãng theo mã phôi</a></p>}
-              <p className="bp-stock__alt">Bạn là labo? <a href="/lab" rel="nofollow" className="bp-link">Đăng nhập để kích hoạt thẻ</a></p>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* The range, as a rail */}
       {c.products.length > 0 && (

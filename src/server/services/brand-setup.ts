@@ -1,7 +1,7 @@
 import { prisma } from "../db";
 import { notFound } from "../errors";
 import { assertBrandAccess, assertCan, type Actor } from "../auth/permissions";
-import { parseLanding } from "../landing-schema";
+import { coversOf, parseLanding } from "../landing-schema";
 import { primaryDomain } from "./catalog";
 
 /**
@@ -46,7 +46,7 @@ export async function brandSetup(actor: Actor, brandId: string, opts: { live?: b
     if (Array.isArray(v)) return v.length > 0;
     return Object.values(v as Record<string, unknown>).some((x) => (Array.isArray(x) ? x.length > 0 : !!x));
   });
-  const heroReady = !!landing.hero.title && !!landing.hero.imageUrl;
+  const heroReady = !!landing.hero.title && (!!landing.hero.imageUrl || coversOf(landing).length > 0);
 
   let httpsOk = false;
   if (opts.live && primary) httpsOk = await reachable(`${primaryUrl}/api/health`);
@@ -64,7 +64,7 @@ export async function brandSetup(actor: Actor, brandId: string, opts: { live?: b
     },
     {
       key: "landing", title: "Trang thương hiệu", owner: "Media", done: heroReady && filledSections.length >= 3,
-      detail: `${heroReady ? "Banner đã có tiêu đề + ảnh" : "Banner cần tiêu đề và ảnh"} · ${filledSections.length}/${LANDING_SECTIONS.length} phần nội dung (cần ≥ 3)`,
+      detail: `${heroReady ? "Đầu trang đã có tiêu đề + ảnh" : "Đầu trang cần tiêu đề và ảnh bìa"} · ${filledSections.length}/${LANDING_SECTIONS.length} phần nội dung (cần ≥ 3)`,
       href: `/admin/brands/${brandId}/landing`,
     },
     {

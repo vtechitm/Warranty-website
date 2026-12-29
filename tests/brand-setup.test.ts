@@ -74,6 +74,9 @@ describe("setup checklist", () => {
     const content = landingSchema.parse(DEMO_LANDING);
     await updateBrandLanding(media, ctx.brand.id, { ...content, hero: { ...content.hero, imageUrl: "https://cdn.example.com/banner.jpg" } });
     expect((await step("landing")).done).toBe(true);
+    // Banners alone are enough too.
+    await updateBrandLanding(media, ctx.brand.id, { ...content, hero: { ...content.hero, imageUrl: null, covers: [{ imageUrl: "https://cdn.example.com/cover.jpg", mobileImageUrl: null, alt: null }] } });
+    expect((await step("landing")).done).toBe(true);
 
     const d = await addBrandDomain(media, ctx.brand.id, { hostname: "baohanh.origin.test", isPrimary: false, redirectToPrimary: false });
     expect((await step("domain")).detail).toContain("chờ xác minh");

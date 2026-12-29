@@ -8,7 +8,7 @@ import { prisma } from "@/server/db";
 import { AppError } from "@/server/errors";
 import { LocalStorage, setStorage } from "@/server/storage";
 import { sniffImageType } from "@/server/images";
-import { EMBEDDABLE_HOSTS, isEmbeddable, landingSchema, parseLanding } from "@/server/landing-schema";
+import { coversOf, EMBEDDABLE_HOSTS, isEmbeddable, landingSchema, parseLanding } from "@/server/landing-schema";
 import { getBrandAsset, getBrandLanding, publicBrandPage, updateBrandLanding, uploadBrandAsset } from "@/server/services/brand-landing";
 import { GET as assetRoute } from "@/app/api/v1/brand-assets/[brandId]/[name]/route";
 import { CERAMILL_LANDING } from "../prisma/ceramill-landing";
@@ -53,6 +53,19 @@ describe("brand page content", () => {
     expect(ok.hero.imageUrl).toMatch(/\.webp$/);
     // Corrupt stored JSON never breaks the public page.
     expect(parseLanding({ hero: { title: 42 } }).hero.title).toBeNull();
+  });
+
+  it("banners: up to eight, safe pictures only, the ones without a picture are not shown", () => {
+    // Pages stored before banners existed keep their title and picture.
+    const old = parseLanding({ hero: { title: "x", imageUrl: "https://cdn.example.com/a.jpg" } });
+    expect(old.hero).toMatchObject({ title: "x", imageUrl: "https://cdn.example.com/a.jpg", covers: [] });
+    const cover = { imageUrl: "https://cdn.example.com/a.jpg" };
+    expect(landingSchema.safeParse({ hero: { covers: Array(8).fill(cover) } }).success).toBe(true);
+    expect(landingSchema.safeParse({ hero: { covers: Array(9).fill(cover) } }).success).toBe(false);
+    expect(landingSchema.safeParse({ hero: { covers: [{ imageUrl: "javascript:alert(1)" }] } }).success).toBe(false);
+    expect(landingSchema.safeParse({ hero: { covers: [{ ...cover, mobileImageUrl: "http://a.example/x.jpg" }] } }).success).toBe(false);
+    const c = landingSchema.parse({ hero: { covers: [{ alt: "chưa có ảnh" }, { ...cover, alt: "một" }] } });
+    expect(coversOf(c)).toEqual([{ ...cover, mobileImageUrl: null, alt: "một" }]);
   });
 
   it("the maker's warranty: safe links only, lookup framed only for allowed hosts, documents exist", () => {

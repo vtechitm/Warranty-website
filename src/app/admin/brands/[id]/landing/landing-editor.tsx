@@ -63,13 +63,18 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
         ))}
       </nav>
 
-      <Section n={1} title="Đầu trang" hint="Ảnh chính là ảnh dọc 4:5 (≥ 1200×1500 px), đặt trong khung như một bức tranh; ô tra cứu mã nằm đè lên góc khung. Tiêu đề nên ≤ 7 từ, mô tả 1 câu.">
+      <Section n={1} title="Đầu trang & ảnh bìa" hint={`Tối đa ${LANDING_LIMITS.covers} ảnh bìa, chiếm trọn đầu trang và tự chuyển sau mỗi vài giây. Ảnh máy tính 1920×800 px, ảnh điện thoại 1080×1350 px. Các ảnh nên cùng một kích thước để không bị cắt mép, và chừa trống khoảng 80 px dưới cùng cho nút chuyển ảnh.`}>
         <div className="grid gap-4 md:grid-cols-2">
-          <Text label="Chú thích dưới ảnh chính" max={40} value={c.hero.eyebrow} onChange={(v) => patchObj("hero", { eyebrow: v })} placeholder="Zolid Lunaris, sản xuất tại Áo" />
-          <Text label="Tiêu đề lớn" max={90} value={c.hero.title} onChange={(v) => patchObj("hero", { title: v })} placeholder="Răng sứ Origin — tinh hoa công nghệ Mỹ" />
-          <Text label="Mô tả ngắn" max={220} value={c.hero.subtitle} onChange={(v) => patchObj("hero", { subtitle: v })} area className="md:col-span-2" />
           <ImageField brandId={brandId} label="Logo (PNG nền trong suốt, cao ≥ 120 px)" value={c.hero.logoUrl} onChange={(v) => patchObj("hero", { logoUrl: v })} compact />
-          <div />
+          <Text label="Tiêu đề trang (Google luôn đọc dòng này)" max={90} value={c.hero.title} onChange={(v) => patchObj("hero", { title: v })} placeholder="Răng sứ Origin — tinh hoa công nghệ Mỹ" />
+        </div>
+        <SubTitle>Ảnh bìa</SubTitle>
+        <Covers brandId={brandId} covers={c.hero.covers} onChange={(update) => setC((p) => ({ ...p, hero: { ...p.hero, covers: update(p.hero.covers) } }))} />
+        <SubTitle>Đầu trang khi chưa có ảnh bìa</SubTitle>
+        <p className="mb-3 text-xs text-muted">Các mục dưới đây chỉ hiện khi danh sách ảnh bìa trống: tiêu đề và mô tả bên trái, ảnh đóng khung bên phải.</p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Text label="Mô tả ngắn" max={220} value={c.hero.subtitle} onChange={(v) => patchObj("hero", { subtitle: v })} area />
+          <Text label="Chú thích dưới ảnh chính" max={40} value={c.hero.eyebrow} onChange={(v) => patchObj("hero", { eyebrow: v })} placeholder="Zolid Lunaris, sản xuất tại Áo" />
           <ImageField brandId={brandId} label="Ảnh chính, dọc 4:5 (1200×1500)" value={c.hero.imageUrl} onChange={(v) => patchObj("hero", { imageUrl: v })} />
           <ImageField brandId={brandId} label="Ảnh chính cho điện thoại (tuỳ chọn, 1080×1350)" value={c.hero.mobileImageUrl} onChange={(v) => patchObj("hero", { mobileImageUrl: v })} />
         </div>
@@ -282,10 +287,10 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
   );
 }
 
-const SECTIONS: [number, string][] = [[1, "Đầu trang"], [2, "Các bước xác thực"], [3, "Câu chuyện thương hiệu"], [4, "Nguồn gốc xuất xứ & chứng nhận"], [5, "Dòng sản phẩm"], [6, "Ca phục hình thật"], [7, "Thông tin bảo hành & chăm sóc"], [8, "Bảo hành của hãng phôi"], [9, "Cảm nhận khách hàng"], [10, "Đối tác"], [11, "Hỏi đáp"], [12, "Liên hệ"], [13, "SEO & chia sẻ"]];
+const SECTIONS: [number, string][] = [[1, "Đầu trang & ảnh bìa"], [2, "Các bước xác thực"], [3, "Câu chuyện thương hiệu"], [4, "Nguồn gốc xuất xứ & chứng nhận"], [5, "Dòng sản phẩm"], [6, "Ca phục hình thật"], [7, "Thông tin bảo hành & chăm sóc"], [8, "Bảo hành của hãng phôi"], [9, "Cảm nhận khách hàng"], [10, "Đối tác"], [11, "Hỏi đáp"], [12, "Liên hệ"], [13, "SEO & chia sẻ"]];
 
 const SECTION_LABELS: Record<string, string> = {
-  seo: "SEO", hero: "Banner", story: "Câu chuyện", origin: "Nguồn gốc", products: "Sản phẩm", warranty: "Bảo hành", maker: "Bảo hành của hãng phôi", documents: "Tài liệu", steps: "Các bước",
+  seo: "SEO", hero: "Đầu trang", covers: "Ảnh bìa", story: "Câu chuyện", origin: "Nguồn gốc", products: "Sản phẩm", warranty: "Bảo hành", maker: "Bảo hành của hãng phôi", documents: "Tài liệu", steps: "Các bước",
   care: "Chăm sóc", gallery: "Ca phục hình", range: "Tiêu đề sản phẩm", items: "Ảnh", testimonials: "Cảm nhận", partners: "Đối tác", faq: "Hỏi đáp", contact: "Liên hệ", highlights: "Số liệu", certificates: "Chứng nhận",
 };
 function labelOf(path: string) {
@@ -304,6 +309,42 @@ function Section({ n, title, hint, children }: { n: number; title: string; hint?
       </div>
       {children}
     </section>
+  );
+}
+
+type CoverInput = LandingContent["hero"]["covers"][number];
+
+/** The banners at the top of the page: upload many at once, reorder, add a phone version of each. */
+function Covers({ brandId, covers, onChange }: { brandId: string; covers: CoverInput[]; onChange: (update: (p: CoverInput[]) => CoverInput[]) => void }) {
+  // Width ÷ height of each picture once it has loaded, to point out the ones the first banner's frame would crop.
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const measure = (url: string | null) => (img: HTMLImageElement) => {
+    if (url && img.naturalHeight) setRatios((p) => ({ ...p, [url]: img.naturalWidth / img.naturalHeight }));
+  };
+  const differs = (a: string | null | undefined, b: string | null | undefined) => Boolean(a && b && ratios[a] && ratios[b] && Math.abs(ratios[a] / ratios[b] - 1) > 0.02);
+  const first = covers.find((x) => x.imageUrl);
+  return (
+    <>
+      <BulkUpload
+        brandId={brandId}
+        room={LANDING_LIMITS.covers - covers.length}
+        label="Kéo thả nhiều ảnh bìa vào đây, hoặc bấm để chọn"
+        onUploaded={(urls) => onChange((p) => [...p, ...urls.map((imageUrl) => ({ imageUrl, mobileImageUrl: null, alt: null }))].slice(0, LANDING_LIMITS.covers))}
+      />
+      <List items={covers} max={LANDING_LIMITS.covers} onChange={(v) => onChange(() => v)} empty={{ imageUrl: null, mobileImageUrl: null, alt: null }} addLabel="Thêm ảnh bìa"
+        render={(s, set) => (
+          <div className="space-y-3">
+            <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
+              <ImageField brandId={brandId} label="Ảnh máy tính (1920×800)" value={s.imageUrl} onChange={(v) => set({ ...s, imageUrl: v })} onMeasure={measure(s.imageUrl)} compact />
+              <ImageField brandId={brandId} label="Ảnh điện thoại (1080×1350)" value={s.mobileImageUrl} onChange={(v) => set({ ...s, mobileImageUrl: v })} onMeasure={measure(s.mobileImageUrl)} compact />
+            </div>
+            {differs(s.imageUrl, first?.imageUrl) && <Alert tone="amber">Ảnh máy tính này khác tỉ lệ với ảnh bìa đầu tiên nên sẽ bị cắt mép khi hiển thị.</Alert>}
+            {differs(s.mobileImageUrl, first?.mobileImageUrl) && <Alert tone="amber">Ảnh điện thoại này khác tỉ lệ với ảnh điện thoại đầu tiên nên sẽ bị cắt mép khi hiển thị.</Alert>}
+            {s.imageUrl && !s.mobileImageUrl && <p className="text-xs text-muted">Chưa có ảnh điện thoại: khách xem bằng điện thoại sẽ thấy ảnh máy tính thu nhỏ, chữ trên ảnh có thể khó đọc.</p>}
+            <Text label="Nội dung ảnh (cho Google và người khiếm thị)" max={120} value={s.alt} onChange={(v) => set({ ...s, alt: v })} placeholder="Ưu đãi răng sứ Zolid Lunaris tháng 1" />
+          </div>
+        )} />
+    </>
   );
 }
 
@@ -360,8 +401,11 @@ function List<T>({ items, max, onChange, empty, addLabel, render }: {
   );
 }
 
-export function ImageField({ brandId, label, value, onChange, compact }: { brandId: string; label: string; value: Img; onChange: (v: Img) => void; compact?: boolean }) {
+export function ImageField({ brandId, label, value, onChange, compact, onMeasure }: {
+  brandId: string; label: string; value: Img; onChange: (v: Img) => void; compact?: boolean; onMeasure?: (img: HTMLImageElement) => void;
+}) {
   const input = useRef<HTMLInputElement>(null);
+  const measured = useRef<Img>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function upload(file: File) {
@@ -386,7 +430,14 @@ export function ImageField({ brandId, label, value, onChange, compact }: { brand
         {value ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={value} alt="" className="size-full object-contain" />
+            <img
+              src={value}
+              alt=""
+              className="size-full object-contain"
+              onLoad={(e) => onMeasure?.(e.currentTarget)}
+              // A picture that finished loading before React attached onLoad is measured here.
+              ref={(el) => { if (el?.complete && onMeasure && measured.current !== value) { measured.current = value; onMeasure(el); } }}
+            />
             <button type="button" aria-label="Bỏ ảnh" onClick={() => onChange(null)} className="absolute right-2 top-2 rounded-full bg-black/60 p-1 text-white"><X className="size-3.5" /></button>
           </>
         ) : (

@@ -1,7 +1,8 @@
 import type { Brand, BrandArticle } from "@prisma/client";
-import type { LandingContent } from "@/server/landing-schema";
+import { hasMaker, type LandingContent } from "@/server/landing-schema";
 import type { ArticleSummary } from "@/server/services/brand-articles";
 import { MastActions } from "@/components/brand-mast-actions";
+import { LookupDialog } from "@/components/brand-lookup-dialog";
 import { articleHeadings, parseArticle, parseInline, readingMinutes } from "@/lib/article-markup";
 import "./brand-landing.css";
 
@@ -125,7 +126,7 @@ function ArticleShell({ brand, content: c, base, children }: { brand: Brand; con
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <MastActions lookupHref={`${base}/#tra-cuu`} />
+          <MastActions />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Điều hướng">
           <a href={home}>Trang chủ</a>
@@ -133,6 +134,7 @@ function ArticleShell({ brand, content: c, base, children }: { brand: Brand; con
         </nav>
       </header>
       {children}
+      <LookupDialog prefix={brand.codePrefix} makerHref={hasMaker(c) ? `${base}/#bao-hanh-phoi` : null} />
       <footer className="bp-section--s bp-close">
         <div className="bp-container bp-grid">
           <div className="bp-colophon">
@@ -211,7 +213,7 @@ export function ArticlePage({ brand, content, base, article, others = [] }: {
               <ArticleBody body={article.body} base={base} />
               <p className="bp-article__note">Bài viết cung cấp thông tin tham khảo, không thay cho việc thăm khám. Bác sĩ nha khoa là người chọn vật liệu phù hợp với tình trạng răng của bạn.</p>
               <p className="bp-article__cta">
-                <a href={`${base}/#tra-cuu`} className="bp-btn bp-btn--ink">Tra cứu răng sứ chính hãng</a>
+                <a href="#tra-cuu" className="bp-btn bp-btn--ink">Tra cứu răng sứ chính hãng</a>
               </p>
             </div>
           </div>

@@ -38,7 +38,7 @@ const documentUrl = z
 export const EMBEDDABLE_HOSTS = ["www.amanngirrbach.com"];
 
 export const LANDING_LIMITS = {
-  products: 8, gallery: 12, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12, makerSteps: 5, documents: 4,
+  covers: 8, products: 8, gallery: 12, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12, makerSteps: 5, documents: 4,
 } as const;
 
 export const LANDING_PALETTES = ["atelier", "brand"] as const;
@@ -50,7 +50,18 @@ export const landingSchema = z.object({
   seo: z.object({ title: text(70), description: text(160), ogImageUrl: imageUrl, iconUrl: imageUrl }).default({}),
   /** Heading over the product rail. */
   range: z.object({ title: text(90), lead: text(220) }).default({}),
-  hero: z.object({ logoUrl: imageUrl, eyebrow: text(40), title: text(90), subtitle: text(220), imageUrl, mobileImageUrl: imageUrl }).default({}),
+  hero: z
+    .object({
+      logoUrl: imageUrl,
+      /** Designed banners that fill the top of the page and take turns. Without any, the title, subtitle and `imageUrl` are shown instead. */
+      covers: z.array(z.object({ imageUrl, mobileImageUrl: imageUrl, alt: text(120) })).max(LANDING_LIMITS.covers).default([]),
+      eyebrow: text(40),
+      title: text(90),
+      subtitle: text(220),
+      imageUrl,
+      mobileImageUrl: imageUrl,
+    })
+    .default({}),
   story: z.object({ title: text(90), body: text(1500), imageUrl }).default({}),
   origin: z
     .object({
@@ -106,6 +117,16 @@ export function isEmbeddable(url: string) {
   } catch {
     return false;
   }
+}
+
+/** Whether the page has a section about the blank maker's own warranty (#bao-hanh-phoi). */
+export const hasMaker = ({ maker }: LandingContent) => Boolean(maker.title || maker.body || maker.lookupUrl);
+
+export type Cover = { imageUrl: string; mobileImageUrl: string | null; alt: string | null };
+
+/** The banners that have a picture, in the order visitors see them. */
+export function coversOf(c: LandingContent): Cover[] {
+  return c.hero.covers.filter((x): x is Cover => Boolean(x.imageUrl));
 }
 
 /** Parses stored JSON leniently: invalid or legacy content falls back to empty sections instead of breaking the page. */

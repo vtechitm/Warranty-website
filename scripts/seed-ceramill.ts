@@ -78,7 +78,7 @@ async function main() {
     console.log(`Words refreshed, pictures kept${missing.length ? ` (stored ${missing.length} new: ${missing.join(", ")})` : ""}.`);
     return;
   }
-  if (!force && current.success && current.data.hero.imageUrl) {
+  if (!force && current.success && (current.data.hero.imageUrl || current.data.hero.covers.length)) {
     console.log("The brand page already has content; nothing changed. Run with --force to replace it.");
     return;
   }

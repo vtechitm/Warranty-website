@@ -39,6 +39,13 @@ thông tin thương hiệu chung, cách bàn giao và checklist.
   `EMBEDDABLE_HOSTS` (`landing-schema.ts`) và `frame-src` (`next.config.ts`); hãng khác chỉ hiện link.
   Tệp PDF đi kèm ứng dụng đặt ở `public/tai-lieu/` (địa chỉ `/tai-lieu/<tên>.pdf`).
 
+- **Ảnh bìa** (2026-12-29): đầu trang giờ là dải ảnh bìa tự chuyển sau mỗi 6 giây, tối đa **8** ảnh, media thiết kế trọn cả chữ
+  lẫn hình. Ảnh máy tính **1920×800** (12:5), ảnh điện thoại **1080×1350** (4:5, nên có vì ảnh ngang thu nhỏ rất khó đọc chữ).
+  Các ảnh cùng một kích thước, vì ảnh đầu tiên quyết định chiều cao khung và ảnh khác tỉ lệ sẽ bị cắt mép.
+  Chừa trống khoảng 80 px dưới cùng ảnh máy tính cho nút chuyển ảnh. Mỗi ảnh kèm một câu mô tả nội dung (≤ 120 ký tự).
+  Khi chưa có ảnh bìa, trang vẫn hiện tiêu đề, mô tả và ảnh chính dọc như trước. "Tiêu đề trang" luôn cần có (Google đọc dòng này).
+- Ô **Tra cứu nguồn gốc** không còn nằm ở đầu trang, chỉ mở ra khi khách bấm **Tra cứu mã** hoặc một link tới `/#tra-cuu`.
+
 ## SEO (tự động) và cách viết bài
 
 - Hệ thống tự tạo: địa chỉ chuẩn (canonical) về tên miền chính, `/sitemap.xml`, `/robots.txt`, dữ liệu có cấu trúc
