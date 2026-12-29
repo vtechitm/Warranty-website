@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { NextRequest } from "next/server";
@@ -8,9 +8,10 @@ import { prisma } from "@/server/db";
 import { AppError } from "@/server/errors";
 import { LocalStorage, setStorage } from "@/server/storage";
 import { sniffImageType } from "@/server/images";
-import { landingSchema, parseLanding } from "@/server/landing-schema";
+import { EMBEDDABLE_HOSTS, isEmbeddable, landingSchema, parseLanding } from "@/server/landing-schema";
 import { getBrandAsset, getBrandLanding, publicBrandPage, updateBrandLanding, uploadBrandAsset } from "@/server/services/brand-landing";
 import { GET as assetRoute } from "@/app/api/v1/brand-assets/[brandId]/[name]/route";
+import { CERAMILL_LANDING } from "../prisma/ceramill-landing";
 import { DEMO_LANDING } from "../prisma/demo-landing";
 import { makeUser, resetDb, seedBasics } from "./helpers";
 
@@ -52,6 +53,23 @@ describe("brand page content", () => {
     expect(ok.hero.imageUrl).toMatch(/\.webp$/);
     // Corrupt stored JSON never breaks the public page.
     expect(parseLanding({ hero: { title: 42 } }).hero.title).toBeNull();
+  });
+
+  it("the maker's warranty: safe links only, lookup framed only for allowed hosts, documents exist", () => {
+    // Content stored before this section existed still parses, with the section empty (hidden).
+    expect(parseLanding({ hero: { title: "x" } }).maker).toMatchObject({ title: null, lookupUrl: null, documents: [] });
+    for (const url of ["javascript:alert(1)", "http://a.example/x.pdf", "//evil.example/x.pdf", "/tai-lieu/../admin.pdf", "/admin", ""])
+      expect(landingSchema.safeParse({ maker: { documents: [{ label: "x", url }] } }).success, url).toBe(false);
+    expect(landingSchema.safeParse({ maker: { lookupUrl: "javascript:alert(1)" } }).success).toBe(false);
+
+    const { maker } = landingSchema.parse({ maker: CERAMILL_LANDING.maker });
+    expect(isEmbeddable(maker.lookupUrl!)).toBe(true);
+    expect(isEmbeddable("https://www.amanngirrbach.com.evil.example/")).toBe(false);
+    expect(isEmbeddable("http://www.amanngirrbach.com/")).toBe(false);
+    expect(isEmbeddable("nonsense")).toBe(false);
+    const config = readFileSync("next.config.ts", "utf8");
+    for (const h of EMBEDDABLE_HOSTS) expect(config).toContain(`https://${h}`);
+    for (const d of maker.documents.filter((x) => x.url.startsWith("/"))) expect(existsSync(`public${d.url}`), d.url).toBe(true);
   });
 
   it("super admin and the brand's own admin can edit; other brand admins and labs cannot", async () => {

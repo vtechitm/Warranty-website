@@ -7,7 +7,7 @@
  */
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../src/server/db";
-import { landingSchema, type LandingContent } from "../src/server/landing-schema";
+import { LANDING_LIMITS, landingSchema, type LandingContent } from "../src/server/landing-schema";
 import { articleInputSchema } from "../src/server/services/brand-articles";
 import { CERAMILL_ARTICLES } from "../prisma/ceramill-articles";
 import { CERAMILL_BRAND, CERAMILL_LANDING, type CeramillImage } from "../prisma/ceramill-landing";
@@ -28,6 +28,10 @@ function refreshHome(c: LandingContent) {
   swap(c.seo, "title", "Răng sứ Ceramill Zolid chuẩn châu Âu, tra cứu chính hãng", L.seo?.title);
   swap(c.seo, "description", "Răng sứ zirconia từ phôi Ceramill Zolid, hơn 90 năm kinh nghiệm nha khoa châu Âu. Nhập mã trên thẻ để xác thực răng sứ chính hãng.", L.seo?.description);
   swap(c.contact, "credit", "Ảnh sản phẩm, nhà máy và ca phục hình: Amann Girrbach AG.", L.contact?.credit);
+  // The maker's warranty section and its question, only where the page has none yet.
+  if (L.maker && !c.maker.title && !c.maker.body && !c.maker.lookupUrl) { c.maker = landingSchema.parse({ maker: L.maker }).maker; changed.push("maker"); }
+  const asked = L.faq?.find((f) => f.q.includes("bảo hành toàn cầu"));
+  if (asked && c.faq.length < LANDING_LIMITS.faq && !c.faq.some((f) => f.q === asked.q)) { c.faq.push(asked); changed.push("faq"); }
   return changed;
 }
 

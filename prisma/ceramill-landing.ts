@@ -118,6 +118,31 @@ export const CERAMILL_LANDING: LandingInput = {
     title: "Bảo hành răng sứ",
     body: "Vtech xác nhận nguồn gốc phôi. Labo và phòng khám chịu trách nhiệm về răng sứ đã gắn cho bạn.",
   },
+  // From the maker's flyer AG9019 (Zolid 10-year warranty): the beneficiary is the lab or dentist, never the patient;
+  // section 7 lists 64 countries, Vietnam among them; section 2 lists 8 blanks. Vietnamese copy in public/tai-lieu.
+  maker: {
+    title: "Phôi Zolid được hãng bảo hành 10 năm tại 64 quốc gia",
+    body:
+      "Amann Girrbach, hãng sản xuất phôi Zolid tại châu Âu, có chương trình bảo hành toàn cầu cho răng sứ làm từ phôi chính hãng. Việt Nam nằm trong danh sách áp dụng.\n" +
+      "Nếu răng sứ gãy vỡ do vật liệu sau khi gắn, labo hoặc nha sĩ có thể yêu cầu hãng bồi hoàn hoặc đổi phôi, theo điều kiện của hãng.",
+    highlights: [
+      { value: "10 năm", label: "bảo hành vật liệu từ hãng" },
+      { value: "64", label: "quốc gia, có Việt Nam" },
+      { value: "8", label: "dòng phôi được bảo hành" },
+    ],
+    note: "Bảo hành này dành cho labo và nha sĩ. Bệnh nhân không yêu cầu trực tiếp với hãng: khi răng sứ có vấn đề, hãy liên hệ phòng khám đã gắn răng cho bạn.",
+    lookupTitle: "Tra cứu bảo hành theo mã phôi",
+    lookupUrl: "https://www.amanngirrbach.com/zolid-certificate/",
+    steps: [
+      "Tìm mã HIBC trên nhãn phôi, bắt đầu bằng dấu +. Bệnh nhân có thể hỏi phòng khám hoặc labo.",
+      "Nhập mã vào ô HIBC Code và e-mail của bạn vào ô Email Address.",
+      "Bấm Generate Certificate để tải giấy chứng nhận bảo hành của hãng (PDF).",
+    ],
+    documents: [
+      { label: "Tải điều kiện bảo hành (tiếng Việt)", url: "/tai-lieu/bao-hanh-10-nam-zolid.pdf" },
+      { label: "Bản gốc tiếng Anh của hãng", url: "https://www.amanngirrbach.com/zolid-certificate/wp-content/uploads/sites/2/2026/11/Zolid-10-Jahre-Garantie_Flyer_A4h_AG9019_v01_EN_1026.pdf" },
+    ],
+  },
   care: [
     "Chải răng 2 lần mỗi ngày bằng bàn chải lông mềm và kem đánh răng không chứa hạt mài.",
     "Dùng chỉ nha khoa hoặc tăm nước để làm sạch kẽ răng và chân răng sứ.",
@@ -130,6 +155,7 @@ export const CERAMILL_LANDING: LandingInput = {
     { q: "Răng sứ zirconia có bị đen viền nướu không?", a: "Không. Răng sứ zirconia là sứ toàn phần, không có sườn kim loại nên không gây đen viền nướu như răng sứ kim loại." },
     { q: "Răng sứ Ceramill Zolid có bền không?", a: "Phôi Zolid có độ bền uốn từ 700 đến 1.200 MPa tuỳ dòng, đủ chịu lực nhai cho cả răng cửa và răng hàm khi được chế tác và gắn đúng kỹ thuật." },
     { q: "Mất thẻ thì tra cứu thế nào?", a: "Liên hệ phòng khám đã gắn răng để được cung cấp lại mã của răng sứ." },
+    { q: "Phôi Ceramill Zolid có được bảo hành toàn cầu không?", a: "Có. Amann Girrbach bảo hành vật liệu 10 năm cho răng sứ làm từ phôi Zolid tại 64 quốc gia, có Việt Nam. Người được bảo hành là labo hoặc nha sĩ đã làm răng, không phải bệnh nhân. Khi răng sứ có vấn đề, bạn liên hệ phòng khám đã gắn răng." },
     { q: "Ai chịu trách nhiệm bảo hành?", a: "Labo chế tác cung cấp bảo hành, thời hạn hiển thị khi bạn tra cứu mã. Vtech xác nhận nguồn gốc phôi." },
   ],
   contact: {

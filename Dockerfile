@@ -31,6 +31,7 @@ RUN groupadd --system --gid 1001 app && useradd --system --uid 1001 --gid app ap
 COPY --from=build --chown=app:app /app/.next/standalone ./
 COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/assets ./assets
+COPY --from=build --chown=app:app /app/public ./public
 COPY --from=build --chown=app:app /app/prisma ./prisma
 # Prisma client + query engine (also traced by Next, copied explicitly for scripts/)
 COPY --from=build --chown=app:app /app/node_modules/@prisma ./node_modules/@prisma

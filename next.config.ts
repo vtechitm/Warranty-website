@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
         "connect-src 'self'",
         "media-src 'self' blob:",
         "object-src 'none'",
+        // The blank maker's warranty lookup on the brand page; keep in step with EMBEDDABLE_HOSTS in landing-schema.ts.
+        "frame-src 'self' https://www.amanngirrbach.com",
         "base-uri 'self'",
         "form-action 'self'",
         `frame-ancestors ${frameAncestors}`,

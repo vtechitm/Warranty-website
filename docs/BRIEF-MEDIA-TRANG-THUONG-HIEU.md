@@ -34,6 +34,11 @@ thông tin thương hiệu chung, cách bàn giao và checklist.
   (1500×1000), nội dung ≤ 30.000 ký tự. Trang thương hiệu hiện 3 bài mới nhất; danh sách đầy đủ ở `/bai-viet`
   (tên miền thương hiệu) hoặc `/b/{slug}/bai-viet`. Cách trình bày nội dung: `src/lib/article-markup.ts`.
 
+- Phần mới **Bảo hành của hãng phôi** (giữa Các bước xác thực và Bảo hành): tiêu đề ≤ 90, nội dung ≤ 1.500, lưu ý ≤ 400,
+  tối đa 3 số liệu, 5 bước tra cứu (≤ 200 mỗi bước), 4 tài liệu. Trang tra cứu của hãng chỉ nhúng được khi tên miền có trong
+  `EMBEDDABLE_HOSTS` (`landing-schema.ts`) và `frame-src` (`next.config.ts`); hãng khác chỉ hiện link.
+  Tệp PDF đi kèm ứng dụng đặt ở `public/tai-lieu/` (địa chỉ `/tai-lieu/<tên>.pdf`).
+
 ## SEO (tự động) và cách viết bài
 
 - Hệ thống tự tạo: địa chỉ chuẩn (canonical) về tên miền chính, `/sitemap.xml`, `/robots.txt`, dữ liệu có cấu trúc

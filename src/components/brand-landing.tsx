@@ -1,6 +1,6 @@
-import { Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import type { Brand } from "@prisma/client";
-import { DEFAULT_STEPS, type LandingContent } from "@/server/landing-schema";
+import { DEFAULT_STEPS, isEmbeddable, type LandingContent } from "@/server/landing-schema";
 import { LookupForm } from "@/components/lookup-form";
 import type { ArticleSummary } from "@/server/services/brand-articles";
 import { ArticleCards } from "@/components/brand-articles";
@@ -23,6 +23,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
   const cases = c.gallery.items.filter((g): g is { imageUrl: string; caption: string | null } => Boolean(g.imageUrl));
   const hasOrigin = Boolean(c.origin.title || c.origin.body || c.origin.highlights.length || c.origin.certificates.length);
   const hasWarranty = Boolean(c.warranty.body || c.care.length);
+  const hasMaker = Boolean(c.maker.title || c.maker.body || c.maker.lookupUrl);
   const hasStory = Boolean(c.story.title || c.story.body);
   const logo = c.hero.logoUrl ?? brand.logoUrl;
   const paper = brand.accentColor && brand.accentColor.toLowerCase() !== "#f5f5f7" ? brand.accentColor : undefined;
@@ -31,12 +32,13 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
     cases.length > 0 && ["#ca-phuc-hinh", "Ca phục hình"],
     hasOrigin && ["#nguon-goc", "Nguồn gốc"],
     ["#xac-thuc", "Xác thực"],
+    hasMaker && ["#bao-hanh-phoi", "Bảo hành phôi"],
     hasWarranty && ["#bao-hanh", "Bảo hành"],
     articles.length > 0 && ["#bai-viet", "Bài viết"],
     c.faq.length > 0 && ["#hoi-dap", "Hỏi đáp"],
   ].filter(Boolean) as [string, string][];
   // The bar has room for four; the lookup button beside it already covers "Xác thực".
-  const bar = nav.filter(([href]) => !["#xac-thuc", "#bao-hanh"].includes(href)).slice(0, 4);
+  const bar = nav.filter(([href]) => !["#xac-thuc", "#bao-hanh", "#bao-hanh-phoi"].includes(href)).slice(0, 4);
   const contacts = [
     brand.supportPhone && { label: "Hotline", value: brand.supportPhone, href: `tel:${brand.supportPhone.replace(/\s/g, "")}` },
     c.contact.zaloUrl && { label: "Zalo", value: "Nhắn tin qua Zalo", href: c.contact.zaloUrl, external: true },
@@ -109,6 +111,8 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
               <h2>Tra cứu nguồn gốc</h2>
               <LookupForm variant="paper" prefix={brand.codePrefix} />
               <p className="bp-stock__note">Mã gồm 2 chữ cái và 8 chữ số, in trên thẻ đi kèm phục hình.</p>
+              {hasMaker && <p className="bp-stock__alt"><a href="#bao-hanh-phoi" className="bp-link">Tra cứu bảo hành của hãng theo mã phôi</a></p>}
+              <p className="bp-stock__alt">Bạn là labo? <a href="/lab" rel="nofollow" className="bp-link">Đăng nhập để kích hoạt thẻ</a></p>
             </div>
           </div>
         </div>
@@ -248,6 +252,58 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
         </div>
       </section>
 
+      {/* The blank maker's own warranty, with the maker's lookup page beside it */}
+      {hasMaker && (
+        <section id="bao-hanh-phoi" className="bp-section" aria-labelledby="bp-maker-title">
+          <div className="bp-container bp-grid">
+            <div className={c.maker.lookupUrl ? "bp-maker__text" : "bp-head"}>
+              <h2 id="bp-maker-title">{c.maker.title ?? "Bảo hành của hãng phôi"}</h2>
+              <Paragraphs text={c.maker.body} className="bp-paras" />
+              {c.maker.highlights.length > 0 && (
+                <dl className="bp-maker__figures">
+                  {c.maker.highlights.map((h, i) => <div key={i}><dt>{h.value}</dt><dd>{h.label}</dd></div>)}
+                </dl>
+              )}
+              {c.maker.note && <p className="bp-warranty__note">{c.maker.note}</p>}
+              {c.maker.documents.length > 0 && (
+                <ul className="bp-docs" aria-label="Tài liệu tải về">
+                  {c.maker.documents.map((d, i) => {
+                    const own = d.url.startsWith("/");
+                    return (
+                      <li key={i}>
+                        <a href={d.url} className={i === 0 ? "bp-btn" : "bp-link"} {...(own ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}>
+                          {i === 0 && <Download aria-hidden="true" />}{d.label}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+            {c.maker.lookupUrl && (
+              <div className="bp-maker__lookup">
+                <h3>{c.maker.lookupTitle ?? "Tra cứu theo mã phôi"}</h3>
+                {c.maker.steps.length > 0 && <ol>{c.maker.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>}
+                {isEmbeddable(c.maker.lookupUrl) && (
+                  <iframe
+                    src={c.maker.lookupUrl}
+                    title={c.maker.lookupTitle ?? "Trang tra cứu bảo hành của hãng phôi"}
+                    loading="lazy"
+                    // The height fits the maker's form and its message; without this the maker's page draws two scrollbars.
+                    scrolling="no"
+                    sandbox="allow-scripts allow-forms allow-same-origin allow-downloads allow-popups allow-popups-to-escape-sandbox"
+                  />
+                )}
+                <p className="bp-small">
+                  Thông tin bạn nhập được gửi thẳng tới trang của hãng, website này không lưu.{" "}
+                  <a href={c.maker.lookupUrl} target="_blank" rel="noopener noreferrer" className="bp-link">Mở trang tra cứu của hãng</a>
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Warranty and care */}
       {hasWarranty && (
         <section id="bao-hanh" className="bp-section bp-band" aria-labelledby="bp-warranty-title">
@@ -374,6 +430,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
           <div className="bp-colophon">
             <p>© {new Date().getFullYear()} {brand.name}. Nền tảng truy xuất nguồn gốc xuất xứ bởi Vtech Dental Supply.</p>
             {c.contact.credit && <p>{c.contact.credit}</p>}
+            <p><a href="/lab" rel="nofollow" className="bp-link">Đăng nhập labo</a></p>
           </div>
         </div>
       </footer>

@@ -18,7 +18,7 @@ function Inline({ text, base }: { text: string; base: string }) {
         if (t.type === "b") return <strong key={i}>{t.text}</strong>;
         if (t.type === "a") {
           return t.url.startsWith("/") ? (
-            <a key={i} href={`${base}${t.url}`}>{t.text}</a>
+            <a key={i} href={t.url.startsWith("/tai-lieu/") ? t.url : `${base}${t.url}`}>{t.text}</a>
           ) : (
             <a key={i} href={t.url} target="_blank" rel="noopener noreferrer">{t.text}</a>
           );

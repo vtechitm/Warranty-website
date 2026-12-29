@@ -2136,7 +2136,7 @@ Con số "bảo hành 10 năm" chưa nói lên nhiều điều. Quan trọng hơ
 
 - **Phòng khám** chịu trách nhiệm về điều trị: mài răng, gắn răng, khớp cắn.
 - **Labo** chịu trách nhiệm về chiếc răng sứ đã chế tác.
-- **Hãng làm phôi** chịu trách nhiệm về vật liệu, thường làm việc với labo.
+- **Hãng làm phôi** chịu trách nhiệm về vật liệu, thường làm việc với labo. Xem [bảo hành toàn cầu của phôi Zolid](/bai-viet/bao-hanh-toan-cau-phoi-zolid).
 
 Với bệnh nhân, nơi liên hệ đầu tiên hầu như luôn là phòng khám đã gắn răng.
 
@@ -3907,6 +3907,109 @@ Không. Đó chỉ là thời gian nung khi dùng đúng lò. Răng vẫn cần 
 
 - [Amann Girrbach, Zolid Lunaris](${ZOLID}zolid-lunaris/)
 - [Amann Girrbach, danh mục phôi zirconia](${MAKER})
+`,
+  },
+  {
+    slug: "bao-hanh-toan-cau-phoi-zolid",
+    title: "Phôi Zolid bảo hành toàn cầu 10 năm: hiểu cho đúng",
+    excerpt: "Phôi sứ Ceramill Zolid được Amann Girrbach bảo hành 10 năm tại 64 quốc gia, có Việt Nam. Ai được bảo hành, lỗi nào được nhận và cách tra cứu theo mã phôi.",
+    cover: "material",
+    body: `
+Răng sứ làm từ phôi Ceramill Zolid có thêm một lớp bảo hành từ chính hãng sản xuất phôi. Amann Girrbach **bảo hành vật liệu 10 năm** cho răng sứ Zolid gắn mới từ ngày 1/4/2022, tại 64 quốc gia, **trong đó có Việt Nam**.
+
+Bài này giải thích bảo hành đó dành cho ai, gồm những gì và tra cứu ra sao.
+
+## Ba lớp bảo hành của một chiếc răng sứ
+
+| Ai bảo hành | Cho điều gì | Bạn tra ở đâu |
+| Phòng khám | Việc điều trị và gắn răng | Giấy tờ của phòng khám |
+| Labo | Chiếc răng sứ đã chế tác | [Mã trên thẻ](/#tra-cuu) |
+| Hãng làm phôi | Vật liệu Zolid | [Mã HIBC trên nhãn phôi](/#bao-hanh-phoi) |
+
+Ba lớp này bổ sung cho nhau. Bảo hành của hãng không thay thế bảo hành của phòng khám hay labo.
+
+## Ai được hãng bảo hành?
+
+Theo điều kiện của hãng, người được bảo hành là **labo hoặc nha sĩ** đầu tiên làm ra hoặc gắn chiếc răng sứ. Bệnh nhân không yêu cầu trực tiếp với hãng, và bảo hành này không chuyển sang tên bệnh nhân.
+
+Với bạn, lợi ích là gián tiếp: răng làm từ vật liệu được hãng đứng sau, và phòng khám có nơi để làm việc khi vật liệu có lỗi. Khi răng có vấn đề, nơi đầu tiên cần gọi vẫn là phòng khám đã gắn răng.
+
+## Những dòng phôi nào được bảo hành?
+
+- [Zolid ZI](/bai-viet/rang-su-zolid-zi)
+- [Zolid HT+ White và HT+ Preshades](/bai-viet/rang-su-zolid-ht-preshades-va-white)
+- Zolid Gen-X
+- [Zolid DRS](/bai-viet/rang-su-zolid-drs)
+- [Zolid FX Multilayer](/bai-viet/rang-su-zolid-fx-multilayer)
+- [Zolid Bion](/bai-viet/rang-su-zolid-bion)
+- [Zolid Lunaris](/bai-viet/rang-su-zolid-lunaris)
+
+## Lỗi nào được bảo hành?
+
+Hãng nhận trường hợp răng sứ **gãy vỡ do vật liệu**, hoặc hư hỏng tương tự, sau khi đã gắn vào miệng. Labo hoặc nha sĩ được chọn một trong hai:
+
+- Nhận 100 € cho mỗi đơn vị răng lỗi. Cầu răng 4 đơn vị là 400 €.
+- Đổi miễn phí sản phẩm lỗi.
+
+Mỗi trường hợp chỉ được bảo hành một lần.
+
+## Trường hợp nào không được nhận?
+
+Hãng liệt kê 16 trường hợp loại trừ. Những điều bệnh nhân nên biết:
+
+- Không khám răng định kỳ ít nhất mỗi năm một lần
+- Không chăm sóc, vệ sinh răng sứ
+- Răng vỡ do tai nạn hoặc chịu lực quá mức
+- Sâu răng, viêm nha chu
+- Hao mòn thông thường
+- Răng sứ chỉ gắn tạm
+
+{{lunaris|Phôi Zolid Lunaris, một trong các dòng được hãng bảo hành}}
+
+## Tra cứu bảo hành theo mã phôi thế nào?
+
+Mỗi phôi có mã HIBC trên nhãn, bắt đầu bằng dấu +. Mã này nằm ở labo, khác với mã trên thẻ của bạn.
+
+### Bước 1: Lấy mã
+
+Labo xem trên nhãn phôi. Bệnh nhân có thể hỏi phòng khám.
+
+### Bước 2: Nhập vào trang của hãng
+
+Mở [ô tra cứu theo mã phôi](/#bao-hanh-phoi), nhập mã và e-mail. Thông tin được gửi thẳng tới Amann Girrbach.
+
+### Bước 3: Tải giấy chứng nhận
+
+Hãng tạo giấy chứng nhận bảo hành dạng PDF cho phôi đó.
+
+Nếu bạn chỉ có thẻ của phòng khám, hãy [tra mã trên thẻ](/bai-viet/cach-kiem-tra-rang-su-ceramill-chinh-hang) để xem dòng phôi, labo chế tác và thời hạn bảo hành của labo.
+
+## Labo và nha sĩ cần làm gì khi có lỗi?
+
+- Báo cho Amann Girrbach bằng văn bản hoặc e-mail **trong vòng 6 tháng** kể từ khi biết lỗi
+- Gửi ảnh hoặc các mảnh vỡ, số lô hoặc hoá đơn, tệp thiết kế STL
+- Kèm giấy xác nhận bệnh nhân khám định kỳ, ít nhất 12 tháng một lần
+- Kèm tài liệu cho thấy đã làm đúng hướng dẫn của hãng
+- Gửi sản phẩm lỗi về hãng; labo hoặc nha sĩ chịu phí gửi đi
+
+Vì vậy, labo nên lưu số lô phôi của từng ca, còn phòng khám nên ghi lại các lần tái khám.
+
+## Bệnh nhân nên giữ gì?
+
+- Thẻ có mã tra cứu của răng sứ
+- Hoá đơn và giấy bảo hành của phòng khám
+- Lịch sử khám răng, ít nhất mỗi năm một lần
+
+Xem thêm [cách đọc điều khoản bảo hành răng sứ](/bai-viet/bao-hanh-rang-su).
+
+## Tải điều kiện bảo hành đầy đủ
+
+[Điều kiện bảo hành Zolid 10 năm, bản tiếng Việt (PDF)](/tai-lieu/bao-hanh-10-nam-zolid.pdf). Đây là bản dịch để tham khảo; khi có khác biệt, bản tiếng Anh của hãng được áp dụng.
+
+## Nguồn tham khảo
+
+- [Amann Girrbach, điều kiện bảo hành Zolid 10 năm (tiếng Anh)](https://www.amanngirrbach.com/zolid-certificate/wp-content/uploads/sites/2/2026/11/Zolid-10-Jahre-Garantie_Flyer_A4h_AG9019_v01_EN_1026.pdf)
+- [Amann Girrbach, trang tạo chứng nhận theo mã HIBC](https://www.amanngirrbach.com/zolid-certificate/)
 `,
   },
 ];

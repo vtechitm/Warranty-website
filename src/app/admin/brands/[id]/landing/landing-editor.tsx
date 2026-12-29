@@ -19,7 +19,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
   const [msg, setMsg] = useState<{ tone: "green" | "red"; text: string; details?: string[] } | null>(null);
 
   const patch = <K extends keyof LandingContent>(k: K, v: LandingContent[K]) => setC((p) => ({ ...p, [k]: v }));
-  const patchObj = <K extends "seo" | "hero" | "range" | "story" | "origin" | "gallery" | "warranty" | "contact">(k: K, v: Partial<LandingContent[K]>) =>
+  const patchObj = <K extends "seo" | "hero" | "range" | "story" | "origin" | "gallery" | "warranty" | "maker" | "contact">(k: K, v: Partial<LandingContent[K]>) =>
     setC((p) => ({ ...p, [k]: { ...p[k], ...v } }));
 
   async function save() {
@@ -172,7 +172,40 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
         </div>
       </Section>
 
-      <Section n={8} title="Cảm nhận khách hàng" hint={`Tối đa ${LANDING_LIMITS.testimonials}. Ảnh đại diện vuông 400×400 px — chỉ dùng khi có sự đồng ý của khách hàng.`}>
+      <Section n={8} title="Bảo hành của hãng phôi" hint="Bảo hành của nhà sản xuất phôi, tách riêng với bảo hành của labo. Ghi đúng điều kiện của hãng: ai được bảo hành, áp dụng ở đâu. Để trống tất cả thì mục này ẩn.">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-4">
+            <Text label="Tiêu đề" max={90} value={c.maker.title} onChange={(v) => patchObj("maker", { title: v })} placeholder="Phôi Zolid được hãng bảo hành 10 năm" />
+            <Text label="Nội dung" max={1500} value={c.maker.body} onChange={(v) => patchObj("maker", { body: v })} area rows={7} />
+            <Text label="Lưu ý (ai được yêu cầu bảo hành)" max={400} value={c.maker.note} onChange={(v) => patchObj("maker", { note: v })} area rows={3} />
+          </div>
+          <div className="space-y-4">
+            <Text label="Tiêu đề ô tra cứu" max={90} value={c.maker.lookupTitle} onChange={(v) => patchObj("maker", { lookupTitle: v })} placeholder="Tra cứu theo mã phôi" />
+            <Text label="Trang tra cứu của hãng (https://…)" max={500} value={c.maker.lookupUrl} onChange={(v) => patchObj("maker", { lookupUrl: v })} />
+            <SubTitle>Các bước tra cứu (mỗi dòng một bước)</SubTitle>
+            <List items={c.maker.steps} max={LANDING_LIMITS.makerSteps} onChange={(v) => patchObj("maker", { steps: v })} empty="" addLabel="Thêm bước"
+              render={(t, set) => <Text label="" max={200} value={t} onChange={(v) => set(v ?? "")} />} />
+          </div>
+        </div>
+        <SubTitle>Số liệu nổi bật (tối đa 3 để vừa một hàng)</SubTitle>
+        <List items={c.maker.highlights} max={3} onChange={(v) => patchObj("maker", { highlights: v })} empty={{ value: "", label: "" }} addLabel="Thêm số liệu"
+          render={(h, set) => (
+            <div className="grid gap-3 md:grid-cols-[1fr_3fr]">
+              <Text label="Con số" max={12} value={h.value} onChange={(v) => set({ ...h, value: v ?? "" })} placeholder="10 năm" />
+              <Text label="Ý nghĩa" max={60} value={h.label} onChange={(v) => set({ ...h, label: v ?? "" })} />
+            </div>
+          )} />
+        <SubTitle>Tài liệu tải về (tài liệu đầu tiên hiện thành nút)</SubTitle>
+        <List items={c.maker.documents} max={LANDING_LIMITS.documents} onChange={(v) => patchObj("maker", { documents: v })} empty={{ label: "", url: "" }} addLabel="Thêm tài liệu"
+          render={(d, set) => (
+            <div className="grid gap-3 md:grid-cols-2">
+              <Text label="Tên hiển thị" max={80} value={d.label} onChange={(v) => set({ ...d, label: v ?? "" })} placeholder="Tải điều kiện bảo hành (PDF)" />
+              <Text label="Link tài liệu (https://…)" max={500} value={d.url} onChange={(v) => set({ ...d, url: v ?? "" })} />
+            </div>
+          )} />
+      </Section>
+
+      <Section n={9} title="Cảm nhận khách hàng" hint={`Tối đa ${LANDING_LIMITS.testimonials}. Ảnh đại diện vuông 400×400 px — chỉ dùng khi có sự đồng ý của khách hàng.`}>
         <List items={c.testimonials} max={LANDING_LIMITS.testimonials} onChange={(v) => patch("testimonials", v)} empty={{ quote: "", name: "", meta: null, avatarUrl: null }} addLabel="Thêm cảm nhận"
           render={(t, set) => (
             <div className="grid gap-3 md:grid-cols-[2fr_1fr]">
@@ -188,7 +221,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={9} title="Đối tác" hint={`Tối đa ${LANDING_LIMITS.partners}. Logo PNG nền trong suốt, 400×200 px.`}>
+      <Section n={10} title="Đối tác" hint={`Tối đa ${LANDING_LIMITS.partners}. Logo PNG nền trong suốt, 400×200 px.`}>
         <List items={c.partners} max={LANDING_LIMITS.partners} onChange={(v) => patch("partners", v)} empty={{ name: "", logoUrl: null, url: null }} addLabel="Thêm đối tác"
           render={(p, set) => (
             <div className="grid gap-3 md:grid-cols-3">
@@ -199,7 +232,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={10} title="Hỏi đáp" hint={`Tối đa ${LANDING_LIMITS.faq} câu.`}>
+      <Section n={11} title="Hỏi đáp" hint={`Tối đa ${LANDING_LIMITS.faq} câu.`}>
         <List items={c.faq} max={LANDING_LIMITS.faq} onChange={(v) => patch("faq", v)} empty={{ q: "", a: "" }} addLabel="Thêm câu hỏi"
           render={(f, set) => (
             <div className="space-y-3">
@@ -209,7 +242,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
           )} />
       </Section>
 
-      <Section n={11} title="Liên hệ" hint="Hotline, email, website lấy từ thông tin thương hiệu (nút Sửa ở trang Thương hiệu).">
+      <Section n={12} title="Liên hệ" hint="Hotline, email, website lấy từ thông tin thương hiệu (nút Sửa ở trang Thương hiệu).">
         <div className="grid gap-4 md:grid-cols-2">
           <Text label="Tiêu đề kêu gọi" max={90} value={c.contact.ctaTitle} onChange={(v) => patchObj("contact", { ctaTitle: v })} placeholder="Bạn cần tư vấn thêm về răng sứ?" />
           <Text label="Mô tả" max={200} value={c.contact.ctaBody} onChange={(v) => patchObj("contact", { ctaBody: v })} />
@@ -220,7 +253,7 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
         </div>
       </Section>
 
-      <Section n={12} title="SEO & chia sẻ" hint="Hiển thị trên Google và khi chia sẻ link qua Zalo/Facebook. Ảnh chia sẻ 1200×630 px.">
+      <Section n={13} title="SEO & chia sẻ" hint="Hiển thị trên Google và khi chia sẻ link qua Zalo/Facebook. Ảnh chia sẻ 1200×630 px.">
         <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
           <div className="space-y-4">
             <Text label="Tiêu đề trang" max={70} value={c.seo.title} onChange={(v) => patchObj("seo", { title: v })} />
@@ -249,10 +282,10 @@ export function LandingEditor({ brandId, slug, initial }: { brandId: string; slu
   );
 }
 
-const SECTIONS: [number, string][] = [[1, "Đầu trang"], [2, "Các bước xác thực"], [3, "Câu chuyện thương hiệu"], [4, "Nguồn gốc xuất xứ & chứng nhận"], [5, "Dòng sản phẩm"], [6, "Ca phục hình thật"], [7, "Thông tin bảo hành & chăm sóc"], [8, "Cảm nhận khách hàng"], [9, "Đối tác"], [10, "Hỏi đáp"], [11, "Liên hệ"], [12, "SEO & chia sẻ"]];
+const SECTIONS: [number, string][] = [[1, "Đầu trang"], [2, "Các bước xác thực"], [3, "Câu chuyện thương hiệu"], [4, "Nguồn gốc xuất xứ & chứng nhận"], [5, "Dòng sản phẩm"], [6, "Ca phục hình thật"], [7, "Thông tin bảo hành & chăm sóc"], [8, "Bảo hành của hãng phôi"], [9, "Cảm nhận khách hàng"], [10, "Đối tác"], [11, "Hỏi đáp"], [12, "Liên hệ"], [13, "SEO & chia sẻ"]];
 
 const SECTION_LABELS: Record<string, string> = {
-  seo: "SEO", hero: "Banner", story: "Câu chuyện", origin: "Nguồn gốc", products: "Sản phẩm", warranty: "Bảo hành", steps: "Các bước",
+  seo: "SEO", hero: "Banner", story: "Câu chuyện", origin: "Nguồn gốc", products: "Sản phẩm", warranty: "Bảo hành", maker: "Bảo hành của hãng phôi", documents: "Tài liệu", steps: "Các bước",
   care: "Chăm sóc", gallery: "Ca phục hình", range: "Tiêu đề sản phẩm", items: "Ảnh", testimonials: "Cảm nhận", partners: "Đối tác", faq: "Hỏi đáp", contact: "Liên hệ", highlights: "Số liệu", certificates: "Chứng nhận",
 };
 function labelOf(path: string) {

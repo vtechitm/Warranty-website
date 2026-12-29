@@ -27,8 +27,18 @@ const httpsUrl = z
   .nullable()
   .transform((v) => (v ? v : null));
 
+/** A document visitors download: an https link, or a file shipped with the app in public/tai-lieu. */
+const documentUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((v) => /^https:\/\/\S+$/.test(v) || /^\/tai-lieu\/[a-z0-9-]+\.pdf$/.test(v), "Link phải bắt đầu bằng https://");
+
+/** Makers whose lookup page may be shown inside the brand page; others get a button. Keep in step with frame-src in next.config.ts. */
+export const EMBEDDABLE_HOSTS = ["www.amanngirrbach.com"];
+
 export const LANDING_LIMITS = {
-  products: 8, gallery: 12, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12,
+  products: 8, gallery: 12, highlights: 4, certificates: 8, steps: 6, care: 8, testimonials: 9, partners: 24, faq: 12, makerSteps: 5, documents: 4,
 } as const;
 
 export const LANDING_PALETTES = ["atelier", "brand"] as const;
@@ -56,6 +66,19 @@ export const landingSchema = z.object({
     .object({ title: text(90), items: z.array(z.object({ imageUrl, caption: text(80) })).max(LANDING_LIMITS.gallery).default([]) })
     .default({}),
   warranty: z.object({ title: text(90), body: text(3000) }).default({}),
+  /** The blank maker's own warranty (separate from the lab's): what it is, the maker's lookup page, documents to download. */
+  maker: z
+    .object({
+      title: text(90),
+      body: text(1500),
+      highlights: z.array(z.object({ value: requiredText(12), label: requiredText(60) })).max(3).default([]),
+      lookupTitle: text(90),
+      lookupUrl: httpsUrl,
+      steps: z.array(requiredText(200)).max(LANDING_LIMITS.makerSteps).default([]),
+      note: text(400),
+      documents: z.array(z.object({ label: requiredText(80), url: documentUrl })).max(LANDING_LIMITS.documents).default([]),
+    })
+    .default({}),
   steps: z.array(z.object({ title: requiredText(60), body: text(200) })).max(LANDING_LIMITS.steps).default([]),
   care: z.array(requiredText(200)).max(LANDING_LIMITS.care).default([]),
   testimonials: z.array(z.object({ quote: requiredText(300), name: requiredText(60), meta: text(60), avatarUrl: imageUrl })).max(LANDING_LIMITS.testimonials).default([]),
@@ -74,6 +97,16 @@ export const DEFAULT_STEPS: LandingContent["steps"] = [
   { title: "Xem hồ sơ của bạn", body: "Nhập mã xác thực in trên chứng nhận để xem thông tin phục hình cá nhân." },
   { title: "Liên hệ khi cần bảo hành", body: "Bảo hành do labo chế tác cung cấp — liên hệ phòng khám đã lắp để được hỗ trợ." },
 ];
+
+/** True when the maker's lookup page may be framed on the brand page. */
+export function isEmbeddable(url: string) {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" && EMBEDDABLE_HOSTS.includes(u.host);
+  } catch {
+    return false;
+  }
+}
 
 /** Parses stored JSON leniently: invalid or legacy content falls back to empty sections instead of breaking the page. */
 export function parseLanding(raw: unknown): LandingContent {
