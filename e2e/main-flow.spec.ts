@@ -112,3 +112,37 @@ test("admin generates cards & sells tooth units → lab activates → patient ve
   await expect(patient.getByRole("button", { name: "Gửi yêu cầu bảo hành" })).toHaveCount(0);
   await patientCtx.close();
 });
+
+test("lab scans a new card's QR → signs in → lands on that card's activation form", async ({ browser }) => {
+  // An unused card of a brand the lab is authorized for.
+  const adminCtx = await browser.newContext();
+  const admin = await adminCtx.newPage();
+  await login(admin, ADMIN, /\/admin$/);
+  await admin.goto("/admin/warranties?status=CREATED&q=OR");
+  const code = (await admin.locator("a.mono").first().innerText()).trim();
+  await adminCtx.close();
+
+  // The QR printed on the card opens the public page; its button leads through sign-in to this card's form.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto(`/w/${code}`);
+  await page.getByRole("link", { name: "Kích hoạt thẻ này" }).click();
+  await expect(page).toHaveURL(new RegExp(`/login\\?next=.*${code}$`));
+  await page.getByLabel("Email").fill(LAB.email);
+  await page.getByLabel("Mật khẩu").fill(LAB.password);
+  await page.getByRole("button", { name: "Đăng nhập" }).click();
+  await expect(page).toHaveURL(new RegExp(`/lab/activate/${code}$`));
+  await expect(page.getByPlaceholder("Nguyễn Văn A")).toBeVisible();
+
+  // Already signed in: the next scan goes straight to the form.
+  await page.goto(`/w/${code}`);
+  await page.getByRole("link", { name: "Kích hoạt thẻ này" }).click();
+  await expect(page).toHaveURL(new RegExp(`/lab/activate/${code}$`));
+
+  // The brand page leads to the portal.
+  await page.goto("/b/origin");
+  await expect(page.getByRole("link", { name: "Đăng nhập để kích hoạt thẻ" })).toBeVisible();
+  await page.locator(".bp-mast").getByRole("link", { name: "Đăng nhập labo" }).click();
+  await expect(page).toHaveURL(/\/lab$/);
+  await ctx.close();
+});

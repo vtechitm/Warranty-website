@@ -1,6 +1,7 @@
 import type { Brand, BrandArticle } from "@prisma/client";
 import type { LandingContent } from "@/server/landing-schema";
 import type { ArticleSummary } from "@/server/services/brand-articles";
+import { MastActions } from "@/components/brand-mast-actions";
 import { articleHeadings, parseArticle, parseInline, readingMinutes } from "@/lib/article-markup";
 import "./brand-landing.css";
 
@@ -124,7 +125,7 @@ function ArticleShell({ brand, content: c, base, children }: { brand: Brand; con
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <a href={`${base}/#tra-cuu`} className="bp-btn bp-mast__action">Tra cứu mã</a>
+          <MastActions lookupHref={`${base}/#tra-cuu`} />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Điều hướng">
           <a href={home}>Trang chủ</a>

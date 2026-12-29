@@ -1,4 +1,4 @@
-import { AlertOctagon, BadgeCheck, Building2, CalendarClock, Clock, Download, Factory, Globe, Hash, Hourglass, Mail, Phone, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AlertOctagon, BadgeCheck, Building2, CalendarClock, Clock, Download, Factory, Globe, Hash, Hourglass, Mail, Phone, QrCode, ShieldAlert, ShieldCheck } from "lucide-react";
 import type { PrivatePassport, PublicPassport } from "@/server/services/passport";
 import { fmtDate, fmtDateVN, fmtDuration, lastCoveredDay } from "@/lib/format";
 import { ToothChart } from "@/components/tooth-chart";
@@ -141,6 +141,18 @@ export function PassportView({ passport: p, privateData, options }: { passport: 
             <p className="text-sm text-white/70">
               Nếu bạn đã được lắp phục hình, vui lòng liên hệ phòng khám để labo kích hoạt mã. Sau khi kích hoạt, bạn có thể quét lại chính mã QR này để xem nguồn gốc phôi và bảo hành của labo (mã không thay đổi).
             </p>
+            <div className="mt-5 border-t border-white/10 pt-5">
+              <p className="text-sm font-semibold">Bạn là labo?</p>
+              <p className="mt-1 text-sm text-white/70">Nhập thông tin bệnh nhân và kích hoạt thẻ này bằng tài khoản labo do Vtech cấp.</p>
+              <a
+                href={`/lab/activate/${encodeURIComponent(p.code)}`}
+                rel="nofollow"
+                className="mt-4 flex h-14 items-center justify-center gap-2 rounded-2xl text-base font-bold text-navy-925 shadow-lg transition-opacity hover:opacity-90"
+                style={{ background: `linear-gradient(90deg, ${gold}, var(--color-gold-200))` }}
+              >
+                <QrCode className="size-5" /> Kích hoạt thẻ này
+              </a>
+            </div>
           </Panel>
         )}
 

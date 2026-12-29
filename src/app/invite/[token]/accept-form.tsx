@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/field";
 import { apiFetch } from "@/lib/api-client";
@@ -9,6 +9,9 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Until the page's script runs, the browser would submit the form itself and put the password in the address bar.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   if (done) {
     return (
       <div className="space-y-4">
@@ -45,7 +48,7 @@ export function AcceptInviteForm({ token, email }: { token: string; email: strin
       <Field label="Nhập lại mật khẩu">
         <Input name="confirm" type="password" autoComplete="new-password" minLength={10} required />
       </Field>
-      <Button type="submit" size="lg" className="w-full" loading={loading}>Kích hoạt tài khoản</Button>
+      <Button type="submit" size="lg" className="w-full" disabled={!ready} loading={loading}>Kích hoạt tài khoản</Button>
     </form>
   );
 }

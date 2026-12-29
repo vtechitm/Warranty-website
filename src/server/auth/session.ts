@@ -5,6 +5,7 @@ import type { Role } from "@prisma/client";
 import { actorFromWebToken, WEB_SESSION_COOKIE } from "./auth-service";
 import type { Actor } from "./permissions";
 import { clientIp } from "../http/handler";
+import { RETURN_PATH_HEADER } from "@/lib/return-path";
 
 /** Current actor for Server Components (web cookie session). */
 export async function getActor(): Promise<Actor | null> {
@@ -15,7 +16,10 @@ export async function getActor(): Promise<Actor | null> {
 
 export async function requireActor(roles: Role[], next?: string): Promise<Actor> {
   const actor = await getActor();
-  if (!actor) redirect(`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`);
+  if (!actor) {
+    const back = (await headers()).get(RETURN_PATH_HEADER) ?? next;
+    redirect(`/login${back ? `?next=${encodeURIComponent(back)}` : ""}`);
+  }
   if (!roles.includes(actor.role)) redirect(homeFor(actor.role));
   return actor;
 }

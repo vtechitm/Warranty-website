@@ -4,6 +4,7 @@ import { DEFAULT_STEPS, isEmbeddable, type LandingContent } from "@/server/landi
 import { LookupForm } from "@/components/lookup-form";
 import type { ArticleSummary } from "@/server/services/brand-articles";
 import { ArticleCards } from "@/components/brand-articles";
+import { MastActions } from "@/components/brand-mast-actions";
 import "./brand-landing.css";
 
 /**
@@ -71,7 +72,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <a href="#tra-cuu" className="bp-btn bp-mast__action">Tra cứu mã</a>
+          <MastActions lookupHref="#tra-cuu" />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Mục trên trang">
           {nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}

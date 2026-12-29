@@ -134,7 +134,12 @@
 .bp-mast__mark { justify-self: center; text-decoration: none; display: flex; align-items: center; }
 .bp-mast__mark img { height: 2rem; width: auto; }
 .bp-mast__word { font-family: var(--bp-display); font-weight: 400; font-size: clamp(1.6rem, 1.2rem + 1vw, 2.25rem); color: var(--bp-ink); letter-spacing: -0.01em; line-height: 1; }
-.bp-mast__action { justify-self: end; min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--bp-text-sm); }
+.bp-mast__actions { justify-self: end; display: flex; align-items: center; gap: 1.25rem; white-space: nowrap; }
+.bp-mast__lab { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: var(--bp-text-sm); color: var(--bp-ink); text-decoration: none; transition: color 160ms var(--bp-ease); }
+.bp-mast__lab:hover { color: var(--bp-signal); }
+.bp-mast__lab svg { width: 1.1rem; height: 1.1rem; }
+.bp-mast__lab-short { display: none; }
+.bp-mast__action { min-height: 2.75rem; padding-inline: 1.1rem; font-size: var(--bp-text-sm); }
 .bp-mast__sub { display: none; }
 
 /* ---------- Hero (the lookup sits under the sentence that asks for it, the print stands clear beside them) ---------- */
@@ -507,6 +512,9 @@
   .bp-figures > div { border-bottom: 1px solid var(--bp-rule); padding-bottom: 1.5rem; }
 }
 @media (max-width: 30rem) {
+  .bp-mast__actions { gap: 0.9rem; }
+  .bp-mast__lab-long { display: none; }
+  .bp-mast__lab-short { display: inline; }
   .bp-lookup__row { flex-direction: column; align-items: stretch; }
   .bp-step { grid-template-columns: 3rem minmax(0, 1fr); }
 }
@@ -521,6 +529,7 @@
   .bp-faq__icon,
   .bp-partners img,
   .bp-contacts a,
+  .bp-mast__lab,
   .bp-mast__links a { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {

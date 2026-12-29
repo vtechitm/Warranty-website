@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Alert, Field, Input } from "@/components/ui/field";
 import { apiFetch } from "@/lib/api-client";
+import { safeNext } from "@/lib/safe-next";
 
 type LoginData = { user: { role: string } };
 
@@ -17,6 +18,9 @@ function home(role: string) {
 export function LoginForm({ next }: { next?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  // Until the page's script runs, the browser would submit the form itself and put the password in the address bar.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   return (
     <form
       className="space-y-4"
@@ -28,8 +32,7 @@ export function LoginForm({ next }: { next?: string }) {
         try {
           const r = await apiFetch<LoginData>("/auth/login", { body: { email: f.get("email"), password: f.get("password"), client: "web" } });
           // Only same-site relative redirects are honoured.
-          const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
-          window.location.href = safeNext ?? home(r.user.role);
+          window.location.href = safeNext(next) ?? home(r.user.role);
         } catch (err) {
           setError((err as Error).message);
           setLoading(false);
@@ -43,7 +46,7 @@ export function LoginForm({ next }: { next?: string }) {
       <Field label="Mật khẩu">
         <Input name="password" type="password" autoComplete="current-password" required />
       </Field>
-      <Button type="submit" size="lg" className="w-full" loading={loading}>
+      <Button type="submit" size="lg" className="w-full" disabled={!ready} loading={loading}>
         <LogIn /> Đăng nhập
       </Button>
     </form>
