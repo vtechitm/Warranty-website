@@ -1,4 +1,5 @@
 import { env } from "./env";
+import { ZaloOtpProvider } from "./zalo-otp";
 
 /**
  * Delivery channel for patient one-time codes. Implementations must not log the code in production.
@@ -74,4 +75,25 @@ export function otpProvider(): OtpProvider | null {
 /** Test hook. */
 export function setOtpProvider(p: OtpProvider | null | undefined) {
   instance = p;
+}
+
+// ─────────────── Clinic sign-in codes (separate channel, see CLINIC_OTP_PROVIDER) ───────────────
+
+let clinicInstance: OtpProvider | null | undefined;
+
+/** Channel for clinic sign-in codes, or null when no code can really be delivered (never pretends to send). */
+export function clinicOtpProvider(): OtpProvider | null {
+  if (clinicInstance !== undefined) return clinicInstance;
+  const e = env();
+  clinicInstance = null;
+  if (e.CLINIC_OTP_PROVIDER === "console" && e.NODE_ENV !== "production") clinicInstance = new ConsoleOtpProvider();
+  if (e.CLINIC_OTP_PROVIDER === "zalo" && e.ZALO_APP_ID && e.ZALO_SECRET_KEY && e.ZALO_REFRESH_TOKEN && e.ZALO_OTP_TEMPLATE_ID) {
+    clinicInstance = new ZaloOtpProvider({ appId: e.ZALO_APP_ID, secretKey: e.ZALO_SECRET_KEY, refreshToken: e.ZALO_REFRESH_TOKEN, templateId: e.ZALO_OTP_TEMPLATE_ID, otpParam: e.ZALO_OTP_PARAM });
+  }
+  return clinicInstance;
+}
+
+/** Test hook. */
+export function setClinicOtpProvider(p: OtpProvider | null | undefined) {
+  clinicInstance = p;
 }

@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     "User-agent: *",
     "Allow: /",
     "Allow: /api/v1/brand-assets/",
-    ...["/api/", "/admin", "/lab", "/login", "/invite", "/embed"].map((p) => `Disallow: ${p}`),
+    ...["/api/", "/admin", "/lab", "/login", "/invite", "/embed", "/nha-khoa/cua-toi", "/nha-khoa/dang-nhap"].map((p) => `Disallow: ${p}`),
     ...(page ? ["", `Sitemap: ${page.site}/sitemap.xml`] : []),
   ];
   return new Response(`${lines.join("\n")}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

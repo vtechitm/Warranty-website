@@ -33,6 +33,18 @@ const schema = z.object({
   OTP_PROVIDER: z.enum(["console", "zalo", "sms", "disabled"]).default("console"),
   ZALO_ZNS_ACCESS_TOKEN: z.string().optional(),
   ZALO_ZNS_TEMPLATE_ID: z.string().optional(),
+  /**
+   * Sign-in codes for dental clinics. Separate from OTP_PROVIDER so that turning on Zalo for clinics does not also
+   * change the patient page. `console` logs the code (dev only; refused in production).
+   */
+  CLINIC_OTP_PROVIDER: z.enum(["console", "zalo", "disabled"]).default("console"),
+  /** Zalo OA app used to send the codes. The refresh token is single-use: never share it with another application. */
+  ZALO_APP_ID: z.string().optional(),
+  ZALO_SECRET_KEY: z.string().optional(),
+  ZALO_REFRESH_TOKEN: z.string().optional(),
+  ZALO_OTP_TEMPLATE_ID: z.string().optional(),
+  /** Name of the template parameter that holds the code. */
+  ZALO_OTP_PARAM: z.string().default("otp"),
   SMS_API_URL: z.string().url().optional(),
   SMS_API_KEY: z.string().optional(),
   SMS_BRANDNAME: z.string().optional(),

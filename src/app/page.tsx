@@ -4,6 +4,7 @@ import { ShieldCheck, QrCode, Layers } from "lucide-react";
 import { LookupForm } from "@/components/lookup-form";
 import type { Metadata } from "next";
 import { publicBrand, redirectToPrimaryDomain } from "@/server/services/brand-public";
+import { programRunsFor } from "@/server/services/reward-program";
 import { BrandLanding } from "@/components/brand-landing";
 import { LandingJsonLd } from "@/components/brand-json-ld";
 import { brandMetadata } from "@/lib/brand-metadata";
@@ -26,7 +27,7 @@ export default async function Home() {
     return (
       <>
         <LandingJsonLd brand={page.brand} content={page.content} site={page.site} />
-        <BrandLanding brand={page.brand} content={page.content} articles={articles} />
+        <BrandLanding brand={page.brand} content={page.content} articles={articles} clinics={await programRunsFor(page.brand.id)} />
       </>
     );
   }

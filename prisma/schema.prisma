@@ -222,14 +222,15 @@ model Brand {
   updatedAt      DateTime  @updatedAt
   deletedAt      DateTime?
 
-  domains      BrandDomain[]
-  products     Product[]
-  laboratories LaboratoryBrand[]
-  batches      WarrantyBatch[]
-  codes        WarrantyCode[]
-  admins       UserBrand[]
-  templates    CertificateTemplate[]
-  articles     BrandArticle[]
+  domains       BrandDomain[]
+  products      Product[]
+  laboratories  LaboratoryBrand[]
+  batches       WarrantyBatch[]
+  codes         WarrantyCode[]
+  admins        UserBrand[]
+  templates     CertificateTemplate[]
+  articles      BrandArticle[]
+  rewardProgram RewardProgram?
 }
 
 model BrandDomain {
@@ -273,6 +274,9 @@ model Product {
   units        RestorationUnit[]
   unitBalances UnitBalance[]
   unitEntries  UnitLedgerEntry[]
+  rewardRules  RewardRule[]
+  rewardClaims RewardClaim[]
+  clinicOrders ClinicOrder[]
 
   @@unique([brandId, sku])
   @@index([brandId])
@@ -354,6 +358,9 @@ model Laboratory {
   activations  WarrantyActivation[]
   unitBalances UnitBalance[]
   unitEntries  UnitLedgerEntry[]
+  rewardClaims RewardClaim[]
+  clinicOrders ClinicOrder[]
+  orderSetting LabOrderSetting?
 }
 
 model LaboratoryBrand {
@@ -442,6 +449,9 @@ model WarrantyCode {
   claims             WarrantyClaim[]
   verifications      PatientAccessVerification[]
   otpChallenges      PatientOtpChallenge[]
+  rewardClaims       RewardClaim[]
+  rewardDisputes     RewardDispute[]
+  clinicOrder        ClinicOrder?
 
   @@unique([batchId, serial])
   @@index([assignedLaboratoryId, activationStatus])
@@ -560,6 +570,7 @@ model RestorationCase {
   units        RestorationUnit[]
   links        PatientWarrantyLink[]
   claims       WarrantyClaim[]
+  rewardClaims RewardClaim[]
 
   @@index([laboratoryId, createdAt])
   @@index([clinicId])
@@ -711,23 +722,27 @@ model WarrantyClaimEvent {
 
 /// Append-only audit trail of every activation and administrative change.
 model AuditLog {
-  id           String   @id @default(uuid()) @db.Uuid
-  actorId      String?  @db.Uuid
-  actorRole    Role?
-  action       String
-  entityType   String
-  entityId     String?
-  laboratoryId String?  @db.Uuid
-  metadata     Json     @default("{}")
-  ip           String?
-  userAgent    String?
-  createdAt    DateTime @default(now())
-  actor        User?    @relation(fields: [actorId], references: [id])
+  id              String         @id @default(uuid()) @db.Uuid
+  actorId         String?        @db.Uuid
+  actorRole       Role?
+  action          String
+  entityType      String
+  entityId        String?
+  laboratoryId    String?        @db.Uuid
+  metadata        Json           @default("{}")
+  ip              String?
+  userAgent       String?
+  createdAt       DateTime       @default(now())
+  /// Set instead of actorId when a dental clinic (ClinicAccount) did it.
+  clinicAccountId String?        @db.Uuid
+  actor           User?          @relation(fields: [actorId], references: [id])
+  clinicAccount   ClinicAccount? @relation(fields: [clinicAccountId], references: [id])
 
   @@index([entityType, entityId])
   @@index([actorId, createdAt])
   @@index([createdAt])
   @@index([action])
+  @@index([clinicAccountId, createdAt])
 }
 
 /// Brand page articles (news, patient guides), written by the brand's marketing team.
@@ -752,4 +767,397 @@ model BrandArticle {
 
   @@unique([brandId, slug])
   @@index([brandId, status, publishedAt])
+}
+
+// ─────────────────────────────── Clinic rewards (Tích điểm nha khoa) ───────────────────────────────
+
+enum ClinicAccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum RewardEntryKind {
+  EARN // points of a card (+)
+  REVERSE // card revoked or claim rejected (−)
+  REDEEM // spent on a gift (−)
+  REFUND // redemption cancelled (+)
+  ADJUST // tooth count corrected, or manual correction by Vtech (±)
+  EXPIRE // unspent points past their expiry date (−)
+}
+
+enum RewardClaimSource {
+  SCAN
+  ORDER
+  DISPUTE
+}
+
+enum RewardClaimStatus {
+  ACTIVE
+  REJECTED
+}
+
+enum RewardDisputeStatus {
+  OPEN
+  UPHELD
+  DISMISSED
+}
+
+enum RedemptionStatus {
+  PENDING
+  SHIPPING
+  RECEIVED
+  CANCELLED
+}
+
+enum ClinicOrderStatus {
+  SENT
+  ACCEPTED
+  IN_PROGRESS
+  DELIVERED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+/// A dental clinic that signs in with its phone number (OTP). Separate from `User` (staff, email + password) and from
+/// `Clinic` (free-text list owned by each laboratory). Points belong to this account.
+model ClinicAccount {
+  id              String              @id @default(uuid()) @db.Uuid
+  clinicName      String
+  contactName     String
+  /// AES-256-GCM encrypted login phone, and its keyed hash for sign-in lookup.
+  phoneEnc        String
+  phoneHash       String              @unique
+  /// Delivery address for gifts.
+  address         String
+  status          ClinicAccountStatus @default(ACTIVE)
+  suspendedAt     DateTime?
+  suspendedReason String?
+  termsAcceptedAt DateTime
+  termsVersion    String
+  lastLoginAt     DateTime?
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  sessions     ClinicSession[]
+  scanAttempts ClinicScanAttempt[]
+  balance      RewardBalance?
+  entries      RewardLedgerEntry[]
+  claims       RewardClaim[]
+  disputes     RewardDispute[]
+  redemptions  RewardRedemption[]
+  orders       ClinicOrder[]
+  auditLogs    AuditLog[]
+
+  @@index([createdAt])
+}
+
+model ClinicSession {
+  id         String        @id @default(uuid()) @db.Uuid
+  accountId  String        @db.Uuid
+  tokenHash  String        @unique
+  userAgent  String?
+  ip         String?
+  expiresAt  DateTime
+  lastUsedAt DateTime      @default(now())
+  revokedAt  DateTime?
+  createdAt  DateTime      @default(now())
+  account    ClinicAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+}
+
+/// One-time sign-in codes. The phone may not have an account yet, so challenges are keyed by the phone's hash.
+model ClinicOtpChallenge {
+  id         String    @id @default(uuid()) @db.Uuid
+  phoneHash  String
+  codeHash   String
+  provider   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  ip         String?
+  createdAt  DateTime  @default(now())
+
+  @@index([phoneHash, createdAt])
+}
+
+/// Card codes a clinic typed or scanned that do not exist (persisted limit against guessing codes).
+model ClinicScanAttempt {
+  id        String        @id @default(uuid()) @db.Uuid
+  accountId String        @db.Uuid
+  ip        String?
+  createdAt DateTime      @default(now())
+  account   ClinicAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId, createdAt])
+  @@index([ip, createdAt])
+}
+
+/// Programme switch and parameters. No row, or enabled = false, means the feature does not exist for clinics and labs.
+model RewardProgram {
+  brandId         String    @id @db.Uuid
+  enabled         Boolean   @default(false)
+  /// Only cards activated on or after this day (Vietnam time) earn points.
+  claimFrom       DateTime? @db.Date
+  /// Days before earned points can be spent.
+  waitDays        Int       @default(30)
+  /// Months points stay valid once spendable; null = never expire.
+  expiryMonths    Int?
+  /// Points one clinic can earn per calendar month; null = no cap.
+  monthlyCap      Int?
+  termsVersion    String    @default("")
+  termsBody       String    @default("")
+  /// Review flags (shown to Vtech, never block): N cards within H hours, N different clinic names.
+  flagScanCount   Int       @default(10)
+  flagScanHours   Int       @default(24)
+  flagClinicNames Int       @default(3)
+  updatedAt       DateTime  @updatedAt
+  brand           Brand     @relation(fields: [brandId], references: [id])
+}
+
+/// Points per tooth of a product from a given day. Rules are never edited: a new one takes over from its day.
+model RewardRule {
+  id             String        @id @default(uuid()) @db.Uuid
+  productId      String        @db.Uuid
+  pointsPerTooth Int
+  effectiveFrom  DateTime      @db.Date
+  createdById    String?       @db.Uuid
+  createdAt      DateTime      @default(now())
+  product        Product       @relation(fields: [productId], references: [id])
+  claims         RewardClaim[]
+
+  @@unique([productId, effectiveFrom])
+}
+
+/// A clinic's claim on one card.
+model RewardClaim {
+  id                String            @id @default(uuid()) @db.Uuid
+  accountId         String            @db.Uuid
+  warrantyCodeId    String            @db.Uuid
+  /// = warrantyCodeId while the claim is in force, null once rejected. UNIQUE: a card can only ever have one claim in
+  /// force, whichever way it came in.
+  activeCodeId      String?           @unique @db.Uuid
+  restorationCaseId String            @db.Uuid
+  productId         String            @db.Uuid
+  laboratoryId      String            @db.Uuid
+  source            RewardClaimSource
+  status            RewardClaimStatus @default(ACTIVE)
+  ruleId            String            @db.Uuid
+  pointsPerTooth    Int
+  /// Points this card currently contributes = sum of its ledger entries.
+  points            Int               @default(0)
+  claimedAt         DateTime          @default(now())
+  availableAt       DateTime
+  expiresAt         DateTime?
+  /// Set while the card's warranty is suspended and the points were still pending.
+  heldAt            DateTime?
+  /// Expiry was applied; `keptPoints` is the part that had been spent by then.
+  expiredAt         DateTime?
+  keptPoints        Int?
+  rejectedAt        DateTime?
+  rejectedById      String?           @db.Uuid
+  rejectReason      String?
+  updatedAt         DateTime          @updatedAt
+
+  account         ClinicAccount       @relation(fields: [accountId], references: [id])
+  warrantyCode    WarrantyCode        @relation(fields: [warrantyCodeId], references: [id])
+  restorationCase RestorationCase     @relation(fields: [restorationCaseId], references: [id])
+  product         Product             @relation(fields: [productId], references: [id])
+  laboratory      Laboratory          @relation(fields: [laboratoryId], references: [id])
+  rule            RewardRule          @relation(fields: [ruleId], references: [id])
+  entries         RewardLedgerEntry[]
+
+  @@unique([accountId, warrantyCodeId])
+  @@index([accountId, claimedAt])
+  @@index([warrantyCodeId])
+  @@index([restorationCaseId])
+}
+
+/// Current points of a clinic (pending included). May go below zero when points already spent are taken back.
+/// The row is locked for every movement, which serializes them per clinic.
+model RewardBalance {
+  accountId String        @id @db.Uuid
+  balance   Int           @default(0)
+  updatedAt DateTime      @updatedAt
+  account   ClinicAccount @relation(fields: [accountId], references: [id])
+}
+
+/// Append-only history of every point movement (a database trigger refuses UPDATE and DELETE).
+model RewardLedgerEntry {
+  id             String            @id @default(uuid()) @db.Uuid
+  accountId      String            @db.Uuid
+  kind           RewardEntryKind
+  delta          Int
+  balanceAfter   Int
+  claimId        String?           @db.Uuid
+  redemptionId   String?           @db.Uuid
+  /// Rule applied, copied so the entry explains itself.
+  ruleId         String?           @db.Uuid
+  pointsPerTooth Int?
+  unitCount      Int?
+  idempotencyKey String            @unique
+  reason         String?
+  actorId        String?           @db.Uuid
+  createdAt      DateTime          @default(now())
+  account        ClinicAccount     @relation(fields: [accountId], references: [id])
+  claim          RewardClaim?      @relation(fields: [claimId], references: [id])
+  redemption     RewardRedemption? @relation(fields: [redemptionId], references: [id])
+
+  @@index([accountId, createdAt])
+  @@index([claimId])
+  @@index([redemptionId])
+}
+
+model RewardDispute {
+  id             String              @id @default(uuid()) @db.Uuid
+  accountId      String              @db.Uuid
+  warrantyCodeId String              @db.Uuid
+  /// "account:code" while open, null afterwards: one open dispute per clinic and card.
+  openKey        String?             @unique
+  message        String
+  status         RewardDisputeStatus @default(OPEN)
+  resolutionNote String?
+  resolvedById   String?             @db.Uuid
+  resolvedAt     DateTime?
+  createdAt      DateTime            @default(now())
+  account        ClinicAccount       @relation(fields: [accountId], references: [id])
+  warrantyCode   WarrantyCode        @relation(fields: [warrantyCodeId], references: [id])
+
+  @@index([status, createdAt])
+  @@index([warrantyCodeId])
+}
+
+model RewardGift {
+  id          String             @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+  imageUrl    String?
+  pointsCost  Int
+  stock       Int                @default(0)
+  isActive    Boolean            @default(true)
+  sortOrder   Int                @default(0)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  redemptions RewardRedemption[]
+
+  @@index([isActive, sortOrder])
+}
+
+model RewardRedemption {
+  id            String                  @id @default(uuid()) @db.Uuid
+  number        String                  @unique
+  accountId     String                  @db.Uuid
+  giftId        String                  @db.Uuid
+  /// Client-generated id of the request: sending it twice never spends twice.
+  requestId     String                  @db.Uuid
+  /// Frozen at the time of the request.
+  giftName      String
+  pointsCost    Int
+  recipientName String
+  address       String
+  note          String?
+  status        RedemptionStatus        @default(PENDING)
+  /// Carrier / tracking number entered by Vtech, or the reason of a cancellation.
+  statusNote    String?
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  account       ClinicAccount           @relation(fields: [accountId], references: [id])
+  gift          RewardGift              @relation(fields: [giftId], references: [id])
+  entries       RewardLedgerEntry[]
+  events        RewardRedemptionEvent[]
+
+  @@unique([accountId, requestId])
+  @@index([status, createdAt])
+}
+
+model RewardRedemptionEvent {
+  id           String            @id @default(uuid()) @db.Uuid
+  redemptionId String            @db.Uuid
+  fromStatus   RedemptionStatus?
+  toStatus     RedemptionStatus
+  note         String?
+  /// Vtech user; null when the clinic did it.
+  actorId      String?           @db.Uuid
+  createdAt    DateTime          @default(now())
+  redemption   RewardRedemption  @relation(fields: [redemptionId], references: [id], onDelete: Cascade)
+
+  @@index([redemptionId, createdAt])
+}
+
+// ─────────────────────────────── Clinic orders (Đặt răng) ───────────────────────────────
+
+/// A laboratory's agreement to be listed to clinics and receive their orders. No row = not listed.
+model LabOrderSetting {
+  laboratoryId  String     @id @db.Uuid
+  acceptsOrders Boolean    @default(false)
+  /// Shown to clinics next to the lab's name, e.g. delivery area.
+  publicNote    String?
+  consentAt     DateTime?
+  consentById   String?    @db.Uuid
+  updatedAt     DateTime   @updatedAt
+  laboratory    Laboratory @relation(fields: [laboratoryId], references: [id])
+}
+
+/// One order = one case = one card. It carries no patient data.
+model ClinicOrder {
+  id              String            @id @default(uuid()) @db.Uuid
+  orderNumber     String            @unique
+  accountId       String            @db.Uuid
+  laboratoryId    String            @db.Uuid
+  productId       String            @db.Uuid
+  /// Card activated for this order. While set, only the ordering clinic can earn its points.
+  warrantyCodeId  String?           @unique @db.Uuid
+  /// Vtech rejected this clinic's claim on the card, so other clinics may scan it again.
+  cardReleasedAt  DateTime?
+  status          ClinicOrderStatus @default(SENT)
+  restorationType String
+  /// FDI tooth numbers.
+  teeth           Int[]
+  shade           String?
+  caseRef         String?
+  dentistName     String?
+  neededBy        DateTime?         @db.Date
+  note            String?
+  /// Clinic details as sent, so the lab's copy does not change afterwards.
+  clinicName      String
+  contactName     String
+  phoneEnc        String
+  address         String
+  closeReason     String?
+  /// The clinic confirmed it received the work.
+  receivedAt      DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  account      ClinicAccount      @relation(fields: [accountId], references: [id])
+  laboratory   Laboratory         @relation(fields: [laboratoryId], references: [id])
+  product      Product            @relation(fields: [productId], references: [id])
+  warrantyCode WarrantyCode?      @relation(fields: [warrantyCodeId], references: [id])
+  events       ClinicOrderEvent[]
+
+  @@index([accountId, createdAt])
+  @@index([laboratoryId, status, createdAt])
+}
+
+model ClinicOrderEvent {
+  id         String             @id @default(uuid()) @db.Uuid
+  orderId    String             @db.Uuid
+  fromStatus ClinicOrderStatus?
+  toStatus   ClinicOrderStatus
+  note       String?
+  /// Lab or Vtech user; null when the clinic (or the system on its behalf) did it.
+  actorId    String?            @db.Uuid
+  createdAt  DateTime           @default(now())
+  order      ClinicOrder        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
+}
+
+/// Small server-side state (encrypted), e.g. the rotating Zalo OA token.
+model SystemSetting {
+  key       String   @id
+  valueEnc  String
+  updatedAt DateTime @updatedAt
 }

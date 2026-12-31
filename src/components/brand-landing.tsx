@@ -13,13 +13,15 @@ import "./brand-landing.css";
  * hairlines, one signal colour taken from the brand. Every word and picture comes from `Brand.landingConfig`, which
  * the marketing team edits in Admin › Thương hiệu › Trang thương hiệu; sections with no content are hidden.
  */
-export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
+export function BrandLanding({ brand, content: c, articles = [], base = "", clinics = false }: {
   brand: Brand;
   content: LandingContent;
   /** Latest published articles (up to 3 are shown). */
   articles?: ArticleSummary[];
   /** Path prefix of this brand's pages: "" on the brand's own domain, "/b/{slug}" otherwise. */
   base?: string;
+  /** The clinic rewards programme is running for this brand. */
+  clinics?: boolean;
 }) {
   const steps = c.steps.length ? c.steps : DEFAULT_STEPS;
   const cases = c.gallery.items.filter((g): g is { imageUrl: string; caption: string | null } => Boolean(g.imageUrl));
@@ -75,7 +77,7 @@ export function BrandLanding({ brand, content: c, articles = [], base = "" }: {
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <MastActions />
+          <MastActions clinics={clinics} />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Mục trên trang">
           {nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}

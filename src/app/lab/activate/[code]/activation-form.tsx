@@ -50,6 +50,12 @@ type Draft = {
   consent: boolean;
 };
 
+/** Clinic order the card is activated for: pre-fills the case. The patient is still entered by the lab. */
+type OrderPrefill = {
+  id: string; orderNumber: string; restorationType: string; teeth: number[]; shade: string | null; caseRef: string | null;
+  dentistName: string | null; clinicName: string; clinicPhone: string | null;
+};
+
 type Result = {
   code: string;
   url: string;
@@ -84,9 +90,16 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
-export function ActivationForm({ checked, restorationTypes }: { checked: Checked; restorationTypes: string[] }) {
-  const draftKey = `vt-draft-${checked.code}`;
-  const emptyDraft = (t: string) => blankDraft(t, checked.policy.suggestedMonths);
+export function ActivationForm({ checked, restorationTypes, order }: { checked: Checked; restorationTypes: string[]; order?: OrderPrefill | null }) {
+  const draftKey = `vt-draft-${checked.code}${order ? `-${order.id}` : ""}`;
+  const emptyDraft = (t: string): Draft => {
+    const blank = blankDraft(t, checked.policy.suggestedMonths);
+    if (!order) return blank;
+    return {
+      ...blank, clinicName: order.clinicName, clinicPhone: order.clinicPhone ?? "", dentistName: order.dentistName ?? "", externalRef: order.caseRef ?? "",
+      restorationType: order.restorationType, teeth: order.teeth, units: String(order.teeth.length), shade: order.shade ?? "",
+    };
+  };
   const [d, setD] = useState<Draft>(() => emptyDraft(restorationTypes[0]));
   const [restored, setRestored] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -163,6 +176,7 @@ export function ActivationForm({ checked, restorationTypes }: { checked: Checked
             materialLotNumber: d.lotNumber || null,
             notes: d.notes || null,
           },
+          ...(order ? { orderId: order.id } : {}),
         },
       });
       try {
@@ -199,6 +213,8 @@ export function ActivationForm({ checked, restorationTypes }: { checked: Checked
           </div>
         </div>
       </section>
+
+      {order && <div className="mt-4"><Alert tone="blue">Đơn đặt răng <b>{order.orderNumber}</b> của {order.clinicName}. Đã điền sẵn phòng khám, bác sĩ và răng; labo nhập thông tin bệnh nhân.</Alert></div>}
 
       {restored && (
         <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-blue-50 px-4 py-2.5 text-sm text-blue-800 ring-1 ring-blue-200">
@@ -245,7 +261,7 @@ export function ActivationForm({ checked, restorationTypes }: { checked: Checked
 
       <Step n={3} title="Phục hình" icon={<Stethoscope />}>
         <div className="flex flex-wrap gap-2">
-          {restorationTypes.map((t) => (
+          {[...new Set([...restorationTypes, ...(order ? [order.restorationType] : [])])].map((t) => (
             <button key={t} type="button" onClick={() => set("restorationType", t)} className={cn("rounded-full border px-3 py-1.5 text-sm font-medium", d.restorationType === t ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink")}>
               {t}
             </button>

@@ -67,6 +67,17 @@ The seed prints sample QR URLs for every state (active, pending installation, ex
 * **Claim photos (dormant)** — object storage (`STORAGE_DRIVER=local|s3`) and content-validated photo handling are implemented in `services/claim-images.ts` but have no HTTP/UI entry point while claims are disabled.
 * **Phone OTP verification** — `OTP_PROVIDER=console` (dev, logs the code), `zalo` / `sms` (stubs to finish in `src/server/otp.ts`), `disabled`. The patient types the registered phone, receives a 6-digit code (5 min, single use, 5 tries), then verifies.
 
+### Clinic rewards ("Tích điểm nha khoa Ceramill")
+
+Off until a super admin switches it on; while off, the clinic pages, the lab's order pages and their APIs answer 404.
+
+1. `/admin/rewards` (super admin): points per tooth per product, the date from which activated cards count, waiting days, expiry, monthly cap, terms, then the switch (asks to confirm legal approval). `/admin/rewards/gifts`: gifts and stock.
+2. `/nha-khoa` (or `/b/ceramill/nha-khoa`): public page; a clinic signs in with its phone number and a code (dev: printed in the server log).
+3. The clinic scans an activated card, or orders teeth from a lab that opted in at `/lab/orders`. The lab activates the card from the order; the clinic confirms receipt; the points are credited once.
+4. Gift requests, disputes, clinic accounts, orders and the Excel export are under `/admin/rewards`.
+
+Sending real codes needs `CLINIC_OTP_PROVIDER=zalo` and the `ZALO_*` values. Without them nothing is sent, and the sign-in page says so.
+
 ## Tests
 
 Tests run against a **separate** database (`TEST_DATABASE_URL`, wiped on every run):
@@ -88,6 +99,8 @@ npm run test:e2e
 ```
 
 Uses its own database (`E2E_DATABASE_URL`, default `warranty_e2e` next to the test DB — emptied and re-seeded with the demo seed on every run) and starts its own dev server on port `E2E_PORT` (default 3200, build dir `.next-e2e`), so it can run while a normal dev server is up. The spec (`e2e/main-flow.spec.ts`) covers: admin logs in → generates a 5-code batch → assigns it to Labo Răng Sứ Sài Gòn → lab logs in → enters a code manually → fills patient / clinic / FDI teeth / dates / consent → **KÍCH HOẠT** → anonymous patient opens `/w/{code}`, sees the ACTIVE certificate without personal data, verifies with the access code from the success screen and sees the private record.
+
+`e2e/rewards.spec.ts` covers the clinic rewards on 360 px phones, from switch-off to a delivered gift and an upheld dispute (`e2e/rewards-seed.ts` adds a Ceramill brand to that database).
 
 ## API
 
@@ -116,6 +129,7 @@ docker compose -f docker-compose.external-proxy.yml --env-file .env.production u
 * `db` is not exposed publicly. `backup` writes a nightly `pg_dump` and an archive of the uploaded pictures to `./backups` (keep `BACKUP_KEEP_DAYS`) — sync that folder off-site.
 * Claim photos: with `STORAGE_DRIVER=local` they live in the `uploads` Docker volume (included in the nightly backup); for anything beyond one server use `STORAGE_DRIVER=s3` with a private bucket (Cloudflare R2, AWS S3, MinIO…). Objects are never public — the app streams them after an access check.
 * Phone OTP is `disabled` by default in production (the console provider is refused there); set `OTP_PROVIDER=zalo|sms` once that provider is implemented.
+* Clinic sign-in codes (`CLINIC_OTP_PROVIDER`) are `disabled` by default in production as well; set `zalo` with the `ZALO_*` values before switching the rewards programme on.
 * Never run the demo seed in production (it refuses unless `--force`).
 
 First super admin on a fresh production database:

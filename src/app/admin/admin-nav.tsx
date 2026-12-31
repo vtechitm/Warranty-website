@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Layers, Building2, ClipboardCheck, FileClock, LayoutDashboard, Package, ShieldCheck, Tags, Users } from "lucide-react";
+import { Boxes, Gift, Layers, Building2, ClipboardCheck, FileClock, LayoutDashboard, Package, ShieldCheck, Tags, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const ITEMS = [
@@ -13,6 +13,7 @@ const ITEMS = [
   { href: "/admin/laboratories", label: "Labo", icon: Building2, superOnly: false },
   { href: "/admin/brands", label: "Thương hiệu", icon: Tags, superOnly: false },
   { href: "/admin/products", label: "Sản phẩm (phôi)", icon: Package, superOnly: false },
+  { href: "/admin/rewards", label: "Tích điểm nha khoa", icon: Gift, superOnly: true },
   { href: "/admin/users", label: "Người dùng", icon: Users, superOnly: true },
   { href: "/admin/audit", label: "Nhật ký kiểm toán", icon: FileClock, superOnly: true },
   { href: "/api/v1/openapi.json", label: "API (OpenAPI)", icon: ClipboardCheck, superOnly: true },
