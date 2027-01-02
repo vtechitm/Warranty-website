@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/client", "exceljs", "pdf-lib", "@pdf-lib/fontkit"],
   outputFileTracingIncludes: {
     "/api/**/*": ["./assets/fonts/**/*"],
+    // Packages under exceljs have a "module-sync" export (require.mjs) that file tracing does not follow; without it,
+    // every page or route that loads exceljs answers 500 in the standalone image.
+    "/**/*": ["./node_modules/*/require.mjs", "./node_modules/*/index.mjs"],
   },
   async headers() {
     const csp = (frameAncestors: string) =>
