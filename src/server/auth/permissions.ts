@@ -40,6 +40,16 @@ export const PERMISSIONS = {
   "user:manage": ["SUPER_ADMIN"],
   "audit:read": ["SUPER_ADMIN"],
   "patient-portal": ["PATIENT"],
+  /** Clinic rewards: see accounts, claims, points, gifts, redemptions, disputes and orders. */
+  "rewards:read": ["SUPER_ADMIN"],
+  /** Programme switch and parameters, points per tooth, gifts. */
+  "rewards:manage": ["SUPER_ADMIN"],
+  /** Handle redemptions, disputes, claims and clinic accounts. */
+  "rewards:review": ["SUPER_ADMIN"],
+  /** Orders placed by clinics with the user's own laboratory. */
+  "clinic-orders:handle": ["LAB_ADMIN", "LAB_STAFF"],
+  /** Agree (on behalf of the laboratory) to be listed to clinics and receive orders. */
+  "clinic-orders:settings": ["LAB_ADMIN"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -56,6 +66,16 @@ export type Actor = {
   laboratoryId: string | null;
   clinicId: string | null;
   brandIds: string[];
+  sessionId: string;
+  ip?: string | null;
+  userAgent?: string | null;
+};
+
+/** A signed-in dental clinic (ClinicAccount). Not a `User`: it has no role and can never pass `assertCan`. */
+export type ClinicActor = {
+  clinicAccountId: string;
+  clinicName: string;
+  contactName: string;
   sessionId: string;
   ip?: string | null;
   userAgent?: string | null;

@@ -1,5 +1,16 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành — Tích điểm nha khoa Ceramill
+
+Nha khoa tích điểm từ ca răng Ceramill và đổi quà. Chương trình **mặc định tắt**; khi tắt, các trang và API liên quan trả về 404, còn luồng labo và bệnh nhân giữ nguyên.
+
+- **Nha khoa** (`/nha-khoa`): nút "Đăng nhập nha khoa" cạnh "Đăng nhập labo" trên trang thương hiệu Ceramill; đăng ký bằng số điện thoại, quét thẻ, đặt răng, theo dõi đơn, đổi quà, lịch sử điểm.
+- **Labo** (`/lab/orders`): tự bật nhận đơn, xử lý đơn, kích hoạt thẻ từ đơn với thông tin điền sẵn.
+- **Vtech** (`/admin/rewards`): cấu hình, điểm mỗi răng, quà, duyệt đổi quà, khiếu nại, tài khoản, đơn, xuất Excel.
+- Thu hồi, khôi phục, sửa số răng và tạm ngưng thẻ tự điều chỉnh điểm.
+- **Biến môi trường mới**: `CLINIC_OTP_PROVIDER` và `ZALO_APP_ID`, `ZALO_SECRET_KEY`, `ZALO_REFRESH_TOKEN`, `ZALO_OTP_TEMPLATE_ID`, `ZALO_OTP_PARAM`. Chưa có đủ thì nha khoa chưa đăng nhập được.
+- **Sửa lỗi**: chữ trên nút nền tối ở trang bài viết bị chìm vào nền.
+
 ## v1.0.0 — Quản lý theo đơn vị răng (2026-10-30)
 
 Labo không còn được "cấp mã". Vtech in thẻ hàng loạt và phát tự do; labo **mua phôi** và được cấp **đơn vị răng theo từng loại phôi**. Mỗi lần kích hoạt thẻ cho bệnh nhân, hệ thống trừ đúng số răng của ca. Hết đơn vị thì không kích hoạt được thẻ của phôi đó.

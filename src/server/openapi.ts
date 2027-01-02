@@ -5,7 +5,7 @@
 type Op = {
   summary: string;
   tag: string;
-  auth?: "session" | "none" | "patient";
+  auth?: "session" | "none" | "patient" | "clinic";
   roles?: string;
   body?: string;
   query?: Record<string, string>;
@@ -75,6 +75,47 @@ export const API_PATHS: Record<string, Record<string, Op>> = {
   "/passports/{code}/otp": { post: P("Gửi mã OTP tới SĐT đã đăng ký (sau đó xác thực PHONE_OTP)", "Passports", { auth: "none" }) },
   "/passports/{code}/private": { get: P("Thông tin phục hình riêng tư (sau xác thực)", "Passports", { auth: "patient" }) },
   "/passports/{code}/certificate": { get: P("PDF chứng nhận cho bệnh nhân", "Passports", { auth: "none", binary: "application/pdf" }) },
+
+  "/clinic/auth/otp": { post: P("Gửi mã đăng nhập tới số điện thoại nha khoa", "Clinic", { auth: "none" }) },
+  "/clinic/auth/verify": { post: P("Xác thực mã: đăng nhập, hoặc trả registrationToken nếu số chưa có tài khoản", "Clinic", { auth: "none" }) },
+  "/clinic/auth/register": { post: P("Tạo tài khoản nha khoa và đăng nhập", "Clinic", { auth: "none" }) },
+  "/clinic/auth/logout": { post: P("Đăng xuất nha khoa", "Clinic", { auth: "clinic" }) },
+  "/clinic/me": { get: P("Tài khoản và số dư điểm", "Clinic", { auth: "clinic" }), patch: P("Sửa thông tin nha khoa", "Clinic", { auth: "clinic" }) },
+  "/clinic/ledger": { get: P("Lịch sử điểm", "Clinic", { auth: "clinic", query: { page: "int", pageSize: "int" } }) },
+  "/clinic/cards/check": { post: P("Xem thẻ trước khi tích điểm", "Clinic", { auth: "clinic" }) },
+  "/clinic/cards/claim": { post: P("Tích điểm một thẻ (mỗi thẻ một lần)", "Clinic", { auth: "clinic" }) },
+  "/clinic/disputes": { post: P("Khiếu nại thẻ đã được tích điểm", "Clinic", { auth: "clinic" }) },
+  "/clinic/gifts": { get: P("Danh sách quà và số điểm", "Clinic", { auth: "clinic" }) },
+  "/clinic/redemptions": { get: P("Yêu cầu đổi quà của nha khoa", "Clinic", { auth: "clinic", query: { page: "int", pageSize: "int" } }), post: P("Đổi quà (trừ điểm và tồn kho cùng lúc)", "Clinic", { auth: "clinic" }) },
+  "/clinic/redemptions/{id}/cancel": { post: P("Hủy yêu cầu chưa duyệt", "Clinic", { auth: "clinic" }) },
+  "/clinic/redemptions/{id}/received": { post: P("Xác nhận đã nhận quà", "Clinic", { auth: "clinic" }) },
+  "/clinic/order-options": { get: P("Labo và sản phẩm có thể đặt", "Clinic", { auth: "clinic" }) },
+  "/clinic/orders": { get: P("Đơn đặt răng của nha khoa", "Clinic", { auth: "clinic", query: { page: "int", pageSize: "int" } }), post: P("Đặt răng", "Clinic", { auth: "clinic" }) },
+  "/clinic/orders/{id}": { get: P("Chi tiết đơn", "Clinic", { auth: "clinic" }) },
+  "/clinic/orders/{id}/cancel": { post: P("Hủy đơn khi labo chưa làm", "Clinic", { auth: "clinic" }) },
+  "/clinic/orders/{id}/received": { post: P("Xác nhận đã nhận răng", "Clinic", { auth: "clinic" }) },
+  "/lab-orders": { get: P("Đơn đặt răng gửi tới labo", "Lab orders", { roles: "LAB_ADMIN, LAB_STAFF", query: { status: "string", open: "1", page: "int", pageSize: "int" } }) },
+  "/lab-orders/settings": { get: P("Cài đặt nhận đơn của labo", "Lab orders", { roles: "LAB_ADMIN, LAB_STAFF" }), put: P("Đồng ý / ngừng nhận đơn", "Lab orders", { roles: "LAB_ADMIN" }) },
+  "/lab-orders/{id}": { get: P("Chi tiết đơn đặt răng", "Lab orders", { roles: "LAB_ADMIN, LAB_STAFF" }) },
+  "/lab-orders/{id}/status": { post: P("Nhận / bắt đầu làm / giao / từ chối / hủy đơn", "Lab orders", { roles: "LAB_ADMIN, LAB_STAFF" }) },
+  "/lab-orders/{id}/card": { post: P("Gắn thẻ đã kích hoạt vào đơn", "Lab orders", { roles: "LAB_ADMIN, LAB_STAFF" }) },
+  "/rewards/program": { get: P("Cấu hình chương trình tích điểm", "Rewards", { roles: "SUPER_ADMIN" }), put: P("Cập nhật cấu hình / bật tắt chương trình", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/rules": { post: P("Thêm mức điểm mỗi răng (có ngày hiệu lực)", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/rules/{id}": { delete: P("Xóa mức điểm chưa dùng", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/gifts": { get: P("Danh sách quà (quản trị)", "Rewards", { roles: "SUPER_ADMIN" }), post: P("Thêm quà", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/gifts/{id}": { patch: P("Sửa quà / tồn kho", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/redemptions": { get: P("Yêu cầu đổi quà", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/redemptions/{id}": { get: P("Duyệt quà: yêu cầu, thẻ đã tích, cờ cảnh báo", "Rewards", { roles: "SUPER_ADMIN" }), post: P("Chuyển trạng thái yêu cầu đổi quà", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/disputes": { get: P("Khiếu nại", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/disputes/{id}": { post: P("Xử lý khiếu nại", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/claims/{id}/reject": { post: P("Từ chối một lượt tích điểm", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/claims/{id}/restore": { post: P("Khôi phục lượt tích đã từ chối", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/accounts": { get: P("Tài khoản nha khoa", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/accounts/{id}": { get: P("Chi tiết tài khoản nha khoa", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/accounts/{id}/status": { post: P("Khóa / mở tài khoản nha khoa", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/accounts/{id}/adjust": { post: P("Điều chỉnh điểm bằng bút toán", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/orders": { get: P("Tất cả đơn đặt răng", "Rewards", { roles: "SUPER_ADMIN" }) },
+  "/rewards/export": { get: P("Xuất Excel tài khoản, sổ điểm, đổi quà, đơn", "Rewards", { roles: "SUPER_ADMIN", binary: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }) },
 
   "/clinics": { get: P("Tìm phòng khám (danh sách của labo)", "Clinics") },
   "/dashboard/admin": { get: P("Thống kê quản trị", "Dashboard") },
@@ -167,7 +208,7 @@ export function openApiSpec() {
     const params = [...path.matchAll(/\{(\w+)\}/g)].map((m) => ({ name: m[1], in: "path", required: true, schema: { type: "string" } }));
     paths[`/api/v1${path}`] = {};
     for (const [method, op] of Object.entries(ops)) {
-      const security = op.auth === "none" ? [] : op.auth === "patient" ? [{ patientAccess: [] }, { patientCookie: [] }] : [{ bearer: [] }, { sessionCookie: [] }];
+      const security = op.auth === "none" ? [] : op.auth === "patient" ? [{ patientAccess: [] }, { patientCookie: [] }] : op.auth === "clinic" ? [{ clinicCookie: [] }] : [{ bearer: [] }, { sessionCookie: [] }];
       const ok = op.binary
         ? { description: "File", content: { [op.binary]: { schema: { type: "string", format: "binary" } } } }
         : { description: "OK", content: { "application/json": { schema: { type: "object", properties: { data: op.response ? { $ref: `#/components/schemas/${op.response}` } : {} } } } } };
@@ -210,6 +251,7 @@ export function openApiSpec() {
         sessionCookie: { type: "apiKey", in: "cookie", name: "vt_session" },
         patientAccess: { type: "apiKey", in: "header", name: "X-Patient-Access", description: "Token from /passports/{code}/verify" },
         patientCookie: { type: "apiKey", in: "cookie", name: "vt_pa" },
+        clinicCookie: { type: "apiKey", in: "cookie", name: "vt_clinic", description: "Phiên đăng nhập nha khoa; mọi đường dẫn trả 404 khi chương trình tắt" },
       },
       schemas,
     },

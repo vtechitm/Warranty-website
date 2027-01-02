@@ -17,7 +17,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
         <input name="action" defaultValue={sp.action} placeholder="Hành động, VD: warranty.activate" className="field max-w-xs" />
         <select name="entityType" defaultValue={sp.entityType ?? ""} className="field max-w-xs">
           <option value="">Mọi đối tượng</option>
-          {["WarrantyCode", "WarrantyBatch", "RestorationCase", "Laboratory", "Brand", "BrandDomain", "Product", "WarrantyPolicy", "User"].map((t) => <option key={t}>{t}</option>)}
+          {["WarrantyCode", "WarrantyBatch", "RestorationCase", "Laboratory", "Brand", "BrandDomain", "Product", "WarrantyPolicy", "User", "ClinicAccount", "ClinicOrder", "RewardProgram", "RewardRule", "RewardClaim", "RewardDispute", "RewardGift", "RewardRedemption"].map((t) => <option key={t}>{t}</option>)}
         </select>
         <button className="rounded-xl bg-navy-900 px-5 text-sm font-semibold text-white">Lọc</button>
       </form>
@@ -29,7 +29,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               {items.map((l) => (
                 <tr key={l.id}>
                   <td className="whitespace-nowrap text-sm">{fmtDateTimeVN(l.createdAt)}</td>
-                  <td className="text-sm">{l.actor?.name ?? "Hệ thống / công khai"}<div className="text-xs text-muted">{l.actorRole ? ROLE_LABEL[l.actorRole] : ""}</div></td>
+                  <td className="text-sm">{l.actor?.name ?? l.clinicAccount?.clinicName ?? "Hệ thống / công khai"}<div className="text-xs text-muted">{l.actorRole ? ROLE_LABEL[l.actorRole] : ""}</div></td>
                   <td><span className="font-mono text-xs font-semibold">{l.action}</span></td>
                   <td className="text-xs text-muted">{l.entityType}<div className="font-mono">{l.entityId?.slice(0, 8)}</div></td>
                   <td className="max-w-md truncate font-mono text-xs text-muted" title={JSON.stringify(l.metadata)}>{JSON.stringify(l.metadata)}</td>

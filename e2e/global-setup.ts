@@ -20,4 +20,5 @@ export default async function globalSetup() {
     await prisma.$disconnect();
   }
   execSync("npx tsx --env-file=.env prisma/seed.ts", { stdio: "inherit", env });
+  execSync("npx tsx --env-file=.env e2e/rewards-seed.ts", { stdio: "inherit", env });
 }

@@ -9,6 +9,8 @@ import { normalizeCode } from "./warranty-codes";
 import { computePublicState, computeValidity, todayVN, warrantyEndDate } from "./validity";
 import { warrantyUrl } from "./qr";
 import { consumeForActivation, insufficientUnits, labBalance, settleCaseUnits } from "./units";
+import { holdCaseRewards, settleCaseRewards } from "./reward-ledger";
+import { attachCardToOrder, lockOrderForCard } from "./clinic-orders";
 
 export const CONSENT_VERSION = "2026-10";
 
@@ -140,6 +142,8 @@ export async function activateWarranty(actor: Actor, rawCode: string, input: Act
         data: { activationStatus: "ACTIVATED", activatedAt: now },
       });
       if (claimed.count !== 1) throw new AppError("CONFLICT", reasons.ALREADY_ACTIVATED, { code: wc.code }, "ALREADY_ACTIVATED");
+      // Activating from a clinic's order: the order must be this lab's, open, and for this product.
+      const order = input.orderId ? await lockOrderForCard(tx, labId, input.orderId, wc.productId) : null;
 
       const policy = await tx.warrantyPolicy.findFirst({ where: { productId: wc.productId, isCurrent: true }, orderBy: { version: "desc" } });
       if (!policy) throw new AppError("CONFLICT", reasons.NO_POLICY, undefined, "NO_POLICY");
@@ -238,6 +242,8 @@ export async function activateWarranty(actor: Actor, rawCode: string, input: Act
           policyVersion: policy.version, ip: actor.ip ?? null, userAgent: actor.userAgent?.slice(0, 300) ?? null, activatedAt: now,
         },
       });
+
+      if (order) await attachCardToOrder(tx, actor, order, { warrantyCodeId: wc.id, code: wc.code });
 
       await audit(actor, {
         action: "warranty.activate", entityType: "WarrantyCode", entityId: wc.id, laboratoryId: labId,
@@ -424,6 +430,7 @@ export async function correctWarranty(
       }
     }
     await tx.restorationCase.update({ where: { id: rc.id }, data: caseData });
+    if (caseData.unitCount !== undefined) await settleCaseRewards(tx, rc.id, { event: "correct", reason: `Sửa số răng thẻ ${wc.code}: ${rc.unitCount} → ${patch.units}`, actorId: actor.userId });
     if (patch.patientName !== undefined || patch.patientPhone !== undefined) {
       await tx.patient.update({
         where: { id: rc.patientId },
@@ -446,6 +453,7 @@ export async function setSuspension(actor: Actor, code: string, suspended: boole
   const { wc, rc } = await caseForChange(actor, code);
   await prisma.$transaction(async (tx) => {
     await tx.restorationCase.update({ where: { id: rc.id }, data: suspended ? { suspendedAt: new Date(), suspendedReason: reason } : { suspendedAt: null, suspendedReason: null } });
+    await holdCaseRewards(tx, rc.id, suspended);
     await audit(actor, { action: suspended ? "warranty.suspend" : "warranty.unsuspend", entityType: "RestorationCase", entityId: rc.id, laboratoryId: rc.laboratoryId, metadata: { code: wc.code, reason } }, tx);
   });
 }

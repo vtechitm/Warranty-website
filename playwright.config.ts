@@ -18,6 +18,7 @@ export const E2E_ENV = {
   TRUSTED_ORIGINS: baseURL,
   NEXT_DIST_DIR: ".next-e2e",
   OTP_PROVIDER: "console",
+  CLINIC_OTP_PROVIDER: "console",
   STORAGE_LOCAL_DIR: "./storage/e2e-uploads",
 };
 process.env.E2E_DATABASE_URL_RESOLVED = databaseUrl;

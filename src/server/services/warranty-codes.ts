@@ -11,6 +11,7 @@ import { primaryDomain, requireCurrentPolicy } from "./catalog";
 import { warrantyUrl } from "./qr";
 import { lifecycleStatus } from "./validity";
 import { settleCaseUnits } from "./units";
+import { settleCaseRewards } from "./reward-ledger";
 
 /** Random digits after the 2-letter brand prefix: OR48291037. */
 export const CODE_DIGITS = 8;
@@ -282,6 +283,8 @@ export async function revokeCode(actor: Actor, code: string, reason: string) {
     const rc = await tx.restorationCase.findUnique({ where: { warrantyCodeId: wc.id } });
     // An activated card gives its tooth units back to the lab that used them.
     const refund = rc ? await settleCaseUnits(tx, { caseId: rc.id, laboratoryId: rc.laboratoryId, productId: rc.productId }, 0, actor.userId, `Thu hồi ${code}`) : null;
+    // …and the clinic that earned points with it loses them.
+    if (rc) await settleCaseRewards(tx, rc.id, { event: "revoke", reason: `Thu hồi thẻ ${code}`, actorId: actor.userId });
     await audit(actor, { action: "code.revoke", entityType: "WarrantyCode", entityId: wc.id, laboratoryId: rc?.laboratoryId ?? null, metadata: { code, reason, unitsRefunded: refund?.delta ?? 0 } }, tx);
     return updated;
   });
@@ -297,6 +300,7 @@ export async function reinstateCode(actor: Actor, code: string, note: string) {
     const rc = await tx.restorationCase.findUnique({ where: { warrantyCodeId: wc.id } });
     // Reinstating an activated card takes its units again (fails if the lab no longer has enough).
     if (rc) await settleCaseUnits(tx, { caseId: rc.id, laboratoryId: rc.laboratoryId, productId: rc.productId }, rc.unitCount, actor.userId, `Khôi phục ${code}`);
+    if (rc) await settleCaseRewards(tx, rc.id, { event: "reinstate", reason: `Khôi phục thẻ ${code}`, actorId: actor.userId });
     await audit(actor, { action: "code.reinstate", entityType: "WarrantyCode", entityId: wc.id, metadata: { code, note, previousReason: wc.revokedReason } }, tx);
     return updated;
   });

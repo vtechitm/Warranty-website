@@ -3,7 +3,9 @@ import { ZodError, type ZodTypeAny, type z } from "zod";
 import { Prisma } from "@prisma/client";
 import { AppError } from "../errors";
 import { actorFromBearer, actorFromWebToken, WEB_SESSION_COOKIE } from "../auth/auth-service";
-import { assertCan, type Actor, type Permission } from "../auth/permissions";
+import { assertCan, type Actor, type ClinicActor, type Permission } from "../auth/permissions";
+import { clinicFromToken, CLINIC_SESSION_COOKIE } from "../services/clinic-accounts";
+import { requireProgram } from "../services/reward-program";
 import { env } from "../env";
 
 export const API_VERSION = "1";
@@ -22,7 +24,10 @@ type Ctx<P> = {
 
 type AuthedCtx<P> = Omit<Ctx<P>, "actor"> & { actor: Actor };
 
-type Options = { auth?: "required" | "optional" | "none"; permission?: Permission };
+type ClinicCtx<P> = Omit<Ctx<P>, "actor"> & { clinic: ClinicActor };
+
+/** `clinic`: a signed-in dental clinic (its own cookie, never a staff session); 404 while the rewards programme is off. */
+type Options = { auth?: "required" | "optional" | "none" | "clinic"; permission?: Permission };
 
 export function clientIp(headers: Headers) {
   // The reverse proxy (docker/Caddyfile) overwrites X-Real-IP with the socket peer address, so it
@@ -86,6 +91,7 @@ export function errorResponse(e: unknown) {
 }
 
 export function api<P = Record<string, string>>(opts: Options & { auth: "required" }, handler: (ctx: AuthedCtx<P>) => Promise<unknown>): (req: NextRequest, ctx: { params: Promise<P> }) => Promise<Response>;
+export function api<P = Record<string, string>>(opts: { auth: "clinic" }, handler: (ctx: ClinicCtx<P>) => Promise<unknown>): (req: NextRequest, ctx: { params: Promise<P> }) => Promise<Response>;
 export function api<P = Record<string, string>>(opts: Options, handler: (ctx: Ctx<P>) => Promise<unknown>): (req: NextRequest, ctx: { params: Promise<P> }) => Promise<Response>;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function api<P>(opts: Options, handler: (ctx: any) => Promise<unknown>) {
@@ -93,14 +99,21 @@ export function api<P>(opts: Options, handler: (ctx: any) => Promise<unknown>) {
     try {
       const authMode = opts.auth ?? "required";
       let actor: Actor | null = null;
-      if (authMode !== "none") {
+      let clinic: ClinicActor | null = null;
+      if (authMode === "clinic") {
+        await requireProgram();
+        clinic = await clinicFromToken(req.cookies.get(CLINIC_SESSION_COOKIE)?.value, { ip: clientIp(req.headers), userAgent: req.headers.get("user-agent") });
+        if (!clinic) throw new AppError("UNAUTHENTICATED", "Vui lòng đăng nhập tài khoản nha khoa");
+        if (!SAFE_METHODS.has(req.method)) assertSameOrigin(req);
+      } else if (authMode !== "none") {
         const resolved = await resolveActor(req);
         actor = resolved.actor;
         if (authMode === "required" && !actor) throw new AppError("UNAUTHENTICATED", "Vui lòng đăng nhập");
         if (resolved.viaCookie && !SAFE_METHODS.has(req.method)) assertSameOrigin(req);
         if (opts.permission && actor) assertCan(actor, opts.permission);
       }
-      const ctx: Ctx<P> = {
+      const ctx: Ctx<P> & { clinic: ClinicActor | null } = {
+        clinic,
         req,
         params: (await routeCtx?.params) ?? ({} as P),
         actor,

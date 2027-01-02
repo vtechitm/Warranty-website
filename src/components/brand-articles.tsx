@@ -106,8 +106,8 @@ function shellStyle(brand: Brand) {
   };
 }
 
-/** Masthead and footer around the article pages, matching the brand page. */
-function ArticleShell({ brand, content: c, base, children }: { brand: Brand; content: LandingContent; base: string; children: React.ReactNode }) {
+/** Masthead and footer around the article pages and the clinics' page, matching the brand page. */
+export function ArticleShell({ brand, content: c, base, clinics = false, children }: { brand: Brand; content: LandingContent; base: string; clinics?: boolean; children: React.ReactNode }) {
   const home = base || "/";
   const logo = c.hero.logoUrl ?? brand.logoUrl;
   return (
@@ -126,7 +126,7 @@ function ArticleShell({ brand, content: c, base, children }: { brand: Brand; con
               <span className="bp-mast__word">{brand.name}</span>
             )}
           </a>
-          <MastActions />
+          <MastActions clinics={clinics} />
         </div>
         <nav className="bp-container bp-mast__sub" aria-label="Điều hướng">
           <a href={home}>Trang chủ</a>
@@ -147,9 +147,9 @@ function ArticleShell({ brand, content: c, base, children }: { brand: Brand; con
   );
 }
 
-export function ArticleListPage({ brand, content, base, articles }: { brand: Brand; content: LandingContent; base: string; articles: ArticleSummary[] }) {
+export function ArticleListPage({ brand, content, base, articles, clinics }: { brand: Brand; content: LandingContent; base: string; articles: ArticleSummary[]; clinics?: boolean }) {
   return (
-    <ArticleShell brand={brand} content={content} base={base}>
+    <ArticleShell brand={brand} content={content} base={base} clinics={clinics}>
       <section className="bp-section" aria-labelledby="bp-posts-title">
         <div className="bp-container">
           <div className="bp-grid">
@@ -165,19 +165,20 @@ export function ArticleListPage({ brand, content, base, articles }: { brand: Bra
   );
 }
 
-export function ArticlePage({ brand, content, base, article, others = [] }: {
+export function ArticlePage({ brand, content, base, article, others = [], clinics }: {
   brand: Brand;
   content: LandingContent;
   base: string;
   article: BrandArticle;
   /** Other published articles, shown under this one. */
   others?: ArticleSummary[];
+  clinics?: boolean;
 }) {
   const date = articleDate(article.publishedAt);
   const updated = articleDate(article.updatedAt);
   const headings = articleHeadings(parseArticle(article.body));
   return (
-    <ArticleShell brand={brand} content={content} base={base}>
+    <ArticleShell brand={brand} content={content} base={base} clinics={clinics}>
       <article className="bp-section bp-article">
         <div className="bp-container">
           <header className="bp-article__head">

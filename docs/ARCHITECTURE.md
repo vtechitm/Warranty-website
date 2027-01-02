@@ -72,7 +72,8 @@ Codes: `WarrantyBatch`, `WarrantyCode`, `WarrantyAssignment` (history).
 Cases: `Patient` (per lab, never auto-merged), `RestorationCase`, `RestorationUnit` (FDI teeth), `WarrantyActivation`.
 Patient app: `PatientAccount`, `PatientWarrantyLink` (verified links only), `PatientAccessVerification` (attempt log / lockout), `PatientOtpChallenge` (phone OTP: HMAC of the code, expiry, attempts, single use).
 Claims: `WarrantyClaim` (`imageUrls` = private object-storage keys, exposed to clients only as `/api/v1/claims/{id}/images/{name}` URLs), `WarrantyClaimEvent` (full status history).
-Audit: `AuditLog` (append-only).
+Clinic rewards: `ClinicAccount`, `ClinicSession`, `ClinicOtpChallenge`, `ClinicScanAttempt`; `RewardProgram` (switch, dates, limits, terms), `RewardRule` (points per tooth, dated), `RewardClaim`, `RewardBalance`, `RewardLedgerEntry` (append-only, enforced by a trigger), `RewardDispute`, `RewardGift`, `RewardRedemption` (+ events), `LabOrderSetting`, `ClinicOrder` (+ events), `SystemSetting` (rotating Zalo token, encrypted).
+Audit: `AuditLog` (append-only; `clinicAccountId` when a clinic acted).
 
 Soft deletion (`deletedAt`) on business entities; audit rows are never deleted.
 Key indexes: `WarrantyCode(code) UNIQUE`, `(batchId, serial) UNIQUE`, `(assignedLaboratoryId, activationStatus)`, `(brandId, activationStatus)`, `activatedAt`; `RestorationCase(laboratoryId, createdAt)`, `warrantyEndDate`; `AuditLog(entityType, entityId)`, `(createdAt)`.
@@ -101,6 +102,10 @@ Key indexes: `WarrantyCode(code) UNIQUE`, `(batchId, serial) UNIQUE`, `(assigned
 | Submit / manage claims | — disabled in v3 (service layer kept, no endpoints) | | | | | |
 | Export reports | ✅ | own brands | own lab (warranty list) | | | |
 | Audit log / system users | ✅ | | | | | |
+| Clinic rewards: configure, review gifts & disputes | ✅ | | | | | |
+| Clinic orders: process / opt in | | | own lab | own lab (process only) | | |
+
+Dental clinics are not `User` rows: `ClinicActor` comes from its own session cookie (`vt_clinic`, `api({ auth: "clinic" })`) and never passes `assertCan()`; every clinic service filters by `clinicAccountId`.
 
 `CLINIC_USER` and `PATIENT` are fully modelled and enforced in services/APIs, but Phase 1 has no UI to issue those accounts yet.
 
@@ -119,6 +124,7 @@ Enforcement: `assertCan()` per operation + scope checks inside every service (`r
 * **Excel/CSV import** (`services/assignment-import.ts`): parse (exceljs / RFC 4180 CSV) → preview (read-only) → confirm re-validates every row and refuses if any is invalid, then calls `assignCodes()` per laboratory (each group atomic; groups are applied sequentially).
 * **Enumeration**: 30⁸ code space, format check before DB lookup, 120 lookups/min/IP.
 * **Concurrency**: activation = conditional update + unique constraint inside one transaction (tested with parallel requests).
+* **Clinic sign-in** (`services/clinic-accounts.ts`): phone + 6-digit code, same storage and limits as the patient OTP, separate provider (`CLINIC_OTP_PROVIDER`). Wrong card codes are counted per account and per IP in the database. Suspending an account revokes its sessions.
 * **Consent**: activation requires confirming the patient was informed (Nghị định 13/2023/NĐ-CP); `consentAt` + `consentVersion` stored.
 * **Domains**: Host header is trusted for branding only if it matches a *verified* `BrandDomain` (DNS TXT `_vtech-verify.<host>`). Caddy issues TLS certificates only for configured brand domains (`/api/tls-check`).
 * **Backups**: nightly `pg_dump` container; copy off-site.
@@ -133,7 +139,21 @@ Enforcement: `assertCan()` per operation + scope checks inside every service (`r
 
 `Brand.landingConfig` (JSON) holds the public brand page, validated by `landingSchema` (`src/server/landing-schema.ts`: 11 sections, per-field length limits, max items per list, image URLs restricted to uploaded assets or https). Rendered by `components/brand-landing.tsx` on a verified brand domain's `/` and on `/b/{slug}`; stored JSON is parsed leniently so bad content never breaks the page. Editing needs `brand:content` (SUPER_ADMIN, BRAND_ADMIN for own brands; audited). Assets: `POST /brands/{id}/assets` → object storage `brands/{brandId}/{uuid}.{ext}` → public `GET /brand-assets/{brandId}/{name}` (immutable, 1-year cache, `nosniff` + sandbox CSP). Media brief: `docs/BRIEF-MEDIA-TRANG-THUONG-HIEU.md`.
 
-## 7. Phases
+## 7. Clinic rewards
+
+Services: `reward-program`, `reward-ledger`, `reward-claims`, `reward-redemptions`, `reward-admin`, `clinic-orders`, `clinic-accounts`.
+
+* **Switch**: `requireProgram()` answers 404 while `RewardProgram.enabled` is false. The hooks below keep running, so points stay right while the programme is off. Admins can always open `/admin/rewards`.
+* **One credit per card**: `RewardClaim.activeCodeId` is unique and set only while the claim is `ACTIVE`, so the database allows one live claim per card, whether it came from a scan, an order or a dispute. A card bound to a `ClinicOrder` only credits the clinic that ordered.
+* **Settle to target**: `settleClaim()` computes what a claim should be worth now (rejected or revoked = 0, else current teeth × the rate stored on the claim) and posts the difference. `revokeCode`, `reinstateCode` and `correctWarranty` call it; `setSuspension` holds pending points. Repeating a call posts nothing.
+* **Balance**: `balance` = sum of the ledger, `available = balance − pending`, may go negative after a reversal, which blocks gifts. Expiry (oldest first) is applied lazily when a balance is read or used: there is no scheduled job.
+* **Lock order**: `WarrantyCode` → `RestorationCase` → `ClinicOrder` → `RewardBalance` → `RewardGift`. Keep it in any new code.
+* **Gifts**: points and stock move in one transaction; stock is a conditional update backed by a CHECK.
+* **Fraud hints** on the review screen (lab phone, burst of scans, many clinic names) never block by themselves.
+* **Patients**: `/w/{code}` shows a "Tích điểm thẻ này" bar only to a browser with a clinic session. Clinic and review DTOs are built field by field and hold no patient data.
+* **Rollback**: the previous app version runs with the new tables in place. `down.sql` beside the migration removes them, with all clinic data; take a dump first.
+
+## 8. Phases
 
 **Phase 1 (implemented)**: schema & migrations, auth + RBAC, admin dashboard, brands/domains, products, versioned policies, laboratories + invitations + staff, bulk generation (background for large batches), QR PNG/SVG/ZIP, Excel export, printable label PDFs, assignment (next-N / serial range / list), lab activation with FDI multi-tooth chart, pending-installation workflow, public passport (all states), patient verification, certificate PDFs, corrections/suspension/revocation with audit, claims (submit + status workflow), audit log viewer, REST v1 + OpenAPI, tests, Docker.
 

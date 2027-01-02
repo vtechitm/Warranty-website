@@ -212,6 +212,8 @@ export const activationSchema = z
       materialLotNumber: optionalText(60),
       notes: optionalText(2000),
     }),
+    /** Clinic order this card is activated for (the lab's own order, same product). */
+    orderId: z.string().uuid().optional().nullable(),
   })
   .superRefine((v, ctx) => {
     const seen = new Set<number>();
@@ -275,4 +277,86 @@ export const warrantySearchSchema = paginationSchema.extend({
   activatedTo: dateOnly.optional(),
   /** "1" = only activated cases waiting for installation-date confirmation */
   pending: z.enum(["1"]).optional(),
+});
+
+// ─────────────── Clinic rewards and clinic orders ───────────────
+
+const requiredPhone = z.string().trim().min(8, "Số điện thoại không hợp lệ").max(20).regex(/^[0-9+\s().-]+$/, "Số điện thoại không hợp lệ");
+const need = (label: string, max = 200) => z.string().trim().min(1, `Vui lòng nhập ${label}`).max(max);
+
+export const clinicOtpSchema = z.object({ phone: requiredPhone });
+export const clinicVerifySchema = z.object({ phone: requiredPhone, code: z.string().trim().regex(/^\d{6}$/, "Mã xác thực gồm 6 chữ số") });
+export const clinicProfileSchema = z.object({ clinicName: need("tên nha khoa"), contactName: need("người liên hệ", 120), address: need("địa chỉ nhận quà", 400) });
+export const clinicRegisterSchema = clinicProfileSchema.extend({
+  registrationToken: z.string().min(20).max(1000),
+  termsVersion: z.string().min(1).max(40),
+  acceptTerms: z.literal(true, { errorMap: () => ({ message: "Vui lòng đồng ý điều khoản chương trình" }) }),
+});
+export const cardCodeSchema = z.object({ code: z.string().trim().min(4).max(300) });
+export const disputeSchema = cardCodeSchema.extend({ message: need("nội dung khiếu nại", 1000) });
+export const redeemSchema = z.object({
+  giftId: z.string().uuid(),
+  /** Generated once per attempt by the client; resending it returns the same redemption. */
+  requestId: z.string().uuid(),
+  /** Points shown to the clinic; refused when the price has changed since. */
+  pointsCost: z.number().int().positive(),
+  recipientName: need("người nhận", 120),
+  address: need("địa chỉ nhận quà", 400),
+  note: optionalText(500),
+});
+export const reasonSchema = z.object({ reason: need("lý do", 500) });
+export const clinicOrderSchema = z.object({
+  laboratoryId: z.string().uuid("Vui lòng chọn labo"),
+  productId: z.string().uuid("Vui lòng chọn sản phẩm"),
+  restorationType: need("loại phục hình", 100),
+  teeth: z
+    .array(z.number().int().refine((n) => FDI_TEETH.includes(n) || FDI_PRIMARY_TEETH.includes(n), "Số răng không hợp lệ"))
+    .min(1, "Vui lòng chọn ít nhất một răng").max(32)
+    .refine((t) => new Set(t).size === t.length, "Răng bị chọn trùng"),
+  shade: optionalText(30),
+  caseRef: optionalText(60),
+  dentistName: optionalText(150),
+  neededBy: dateOnly.optional().nullable(),
+  note: optionalText(1000),
+});
+export const labOrderActionSchema = z.object({ action: z.enum(["accept", "start", "deliver", "reject", "cancel"]), reason: optionalText(500) });
+export const labOrderSettingSchema = z.object({ acceptsOrders: z.boolean(), publicNote: optionalText(200) });
+const CLINIC_ORDER_STATUSES = ["SENT", "ACCEPTED", "IN_PROGRESS", "DELIVERED", "COMPLETED", "REJECTED", "CANCELLED"] as const;
+
+const points = z.number().int().min(0).max(1_000_000);
+export const rewardProgramSchema = z.object({
+  enabled: z.boolean(),
+  /** Must be true when the programme is switched on: the lawyer has agreed. */
+  legalConfirmed: z.boolean().default(false),
+  claimFrom: dateOnly.nullable(),
+  waitDays: z.number().int().min(0).max(365),
+  expiryMonths: z.number().int().min(1).max(120).nullable(),
+  monthlyCap: points.min(1).nullable(),
+  termsVersion: z.string().trim().max(40),
+  termsBody: z.string().trim().max(50_000),
+  flagScanCount: z.number().int().min(2).max(1000),
+  flagScanHours: z.number().int().min(1).max(720),
+  flagClinicNames: z.number().int().min(2).max(100),
+});
+export const rewardRuleSchema = z.object({ productId: z.string().uuid(), pointsPerTooth: points, effectiveFrom: dateOnly });
+export const rewardGiftSchema = z.object({
+  name: need("tên quà", 150),
+  description: optionalText(1000),
+  imageUrl: z.string().trim().max(500).regex(/^\/api\/v1\/brand-assets\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp)$/, "Ảnh phải được tải lên từ trang này").nullable().default(null),
+  pointsCost: points.min(1, "Số điểm phải lớn hơn 0"),
+  stock: z.number().int().min(0).max(1_000_000),
+  isActive: z.boolean().default(true),
+  sortOrder: z.number().int().min(0).max(10_000).default(0),
+});
+/** Stock is changed by a difference, so an edit never undoes a redemption made meanwhile. */
+export const rewardGiftUpdateSchema = rewardGiftSchema.omit({ stock: true }).partial().extend({ stockChange: z.number().int().min(-1_000_000).max(1_000_000).optional() });
+export const redemptionStatusSchema = z.object({ status: z.enum(["SHIPPING", "RECEIVED", "CANCELLED"]), note: optionalText(500) });
+export const disputeResolveSchema = z.object({ decision: z.enum(["UPHELD", "DISMISSED"]), note: need("ghi chú xử lý", 500) });
+export const clinicAccountStatusSchema = z.object({ status: z.enum(["ACTIVE", "SUSPENDED"]), reason: optionalText(500) });
+export const pointAdjustSchema = z.object({ delta: z.number().int().min(-1_000_000).max(1_000_000).refine((n) => n !== 0, "Số điểm phải khác 0"), reason: need("lý do", 500), requestId: z.string().uuid() });
+export const clinicPageSchema = z.object({ page: z.coerce.number().int().min(1).default(1), pageSize: z.coerce.number().int().min(1).max(50).default(20) });
+export const labOrderFilterSchema = clinicPageSchema.extend({ status: z.enum(CLINIC_ORDER_STATUSES).optional(), open: z.enum(["1"]).optional() });
+export const rewardAdminFilterSchema = clinicPageSchema.extend({
+  q: z.string().trim().max(100).optional(),
+  status: z.string().trim().max(20).optional(),
 });

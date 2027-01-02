@@ -5,6 +5,8 @@ import { getPrivatePassport, getPublicPassport, PATIENT_ACCESS_COOKIE, phoneOtpE
 import { primaryDomain, resolveBrandByHost } from "@/server/services/catalog";
 import { clientIp } from "@/server/http/handler";
 import { AppError } from "@/server/errors";
+import { getClinic } from "@/server/auth/clinic-session";
+import { REWARD_BRAND_SLUG } from "@/server/services/reward-program";
 import { PassportView } from "./passport-view";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +45,19 @@ export default async function WarrantyPage({ params }: Props) {
   const verified = passport.state !== "NOT_ACTIVATED" && passport.state !== "REVOKED" && (await readPatientAccessToken(token, passport.code));
   const privateData = verified ? await getPrivatePassport(passport.code) : null;
 
-  return <PassportView passport={passport} privateData={privateData} options={{ otpEnabled: phoneOtpEnabled() }} />;
+  const view = <PassportView passport={passport} privateData={privateData} options={{ otpEnabled: phoneOtpEnabled() }} />;
+  // Only a browser where a clinic is signed in shows the way to its points; patients never see it.
+  const clinic = passport.brand.slug === REWARD_BRAND_SLUG ? await getClinic() : null;
+  if (!clinic) return view;
+  return (
+    <>
+      <a href={`/nha-khoa/cua-toi/quet?code=${encodeURIComponent(passport.code)}`} className="no-print flex items-center justify-between gap-3 bg-navy-900 px-4 py-3 text-sm text-white">
+        <span className="min-w-0 truncate">{clinic.clinicName}</span>
+        <span className="shrink-0 rounded-lg bg-white px-3 py-1.5 font-semibold text-navy-900">Tích điểm thẻ này</span>
+      </a>
+      {view}
+    </>
+  );
 }
 
 function Message({ title, body }: { title: string; body: string }) {

@@ -56,6 +56,13 @@ services:
       OTP_PROVIDER: ${OTP_PROVIDER:-disabled}
       ZALO_ZNS_ACCESS_TOKEN: ${ZALO_ZNS_ACCESS_TOKEN:-}
       ZALO_ZNS_TEMPLATE_ID: ${ZALO_ZNS_TEMPLATE_ID:-}
+      # Dental clinics' sign-in codes: zalo | disabled ("console" is refused in production).
+      CLINIC_OTP_PROVIDER: ${CLINIC_OTP_PROVIDER:-disabled}
+      ZALO_APP_ID: ${ZALO_APP_ID:-}
+      ZALO_SECRET_KEY: ${ZALO_SECRET_KEY:-}
+      ZALO_REFRESH_TOKEN: ${ZALO_REFRESH_TOKEN:-}
+      ZALO_OTP_TEMPLATE_ID: ${ZALO_OTP_TEMPLATE_ID:-}
+      ZALO_OTP_PARAM: ${ZALO_OTP_PARAM:-otp}
       SMS_API_URL: ${SMS_API_URL:-}
       SMS_API_KEY: ${SMS_API_KEY:-}
       SMS_BRANDNAME: ${SMS_BRANDNAME:-}

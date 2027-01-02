@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { prisma, type Tx } from "../db";
-import type { Actor } from "../auth/permissions";
+import type { Actor, ClinicActor } from "../auth/permissions";
 
 export type AuditInput = {
   action: string;
@@ -11,18 +11,21 @@ export type AuditInput = {
 };
 
 /** Append an audit record. Pass `tx` to make it part of the same transaction as the change. */
-export async function audit(actor: Actor | null, input: AuditInput, tx: Tx = prisma) {
+export async function audit(who: Actor | ClinicActor | null, input: AuditInput, tx: Tx = prisma) {
+  const clinic = who && "clinicAccountId" in who ? who : null;
+  const actor = who && !("clinicAccountId" in who) ? who : null;
   await tx.auditLog.create({
     data: {
       actorId: actor?.userId ?? null,
-      actorRole: actor?.role ?? null,
+      actorRole: actor?.role ?? (clinic ? "CLINIC_USER" : null),
+      clinicAccountId: clinic?.clinicAccountId ?? null,
       action: input.action,
       entityType: input.entityType,
       entityId: input.entityId ?? null,
       laboratoryId: input.laboratoryId ?? actor?.laboratoryId ?? null,
       metadata: input.metadata ?? {},
-      ip: actor?.ip ?? null,
-      userAgent: actor?.userAgent?.slice(0, 300) ?? null,
+      ip: who?.ip ?? null,
+      userAgent: who?.userAgent?.slice(0, 300) ?? null,
     },
   });
 }
@@ -39,7 +42,7 @@ export async function listAuditLogs(params: { page: number; pageSize: number; en
       orderBy: { createdAt: "desc" },
       skip: (params.page - 1) * params.pageSize,
       take: params.pageSize,
-      include: { actor: { select: { name: true, email: true } } },
+      include: { actor: { select: { name: true, email: true } }, clinicAccount: { select: { clinicName: true } } },
     }),
     prisma.auditLog.count({ where }),
   ]);

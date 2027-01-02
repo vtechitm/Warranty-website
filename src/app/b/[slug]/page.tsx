@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { publicBrand } from "@/server/services/brand-public";
+import { programRunsFor } from "@/server/services/reward-program";
 import { BrandLanding } from "@/components/brand-landing";
 import { LandingJsonLd } from "@/components/brand-json-ld";
 import { brandMetadata } from "@/lib/brand-metadata";
@@ -23,7 +24,7 @@ export default async function BrandPage({ params }: Props) {
   return (
     <>
       <LandingJsonLd brand={page.brand} content={page.content} site={page.site} />
-      <BrandLanding brand={page.brand} content={page.content} articles={articles} base={page.base} />
+      <BrandLanding brand={page.brand} content={page.content} articles={articles} base={page.base} clinics={await programRunsFor(page.brand.id)} />
     </>
   );
 }

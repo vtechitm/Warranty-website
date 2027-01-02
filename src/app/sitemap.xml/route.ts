@@ -1,4 +1,5 @@
 import { publicBrand } from "@/server/services/brand-public";
+import { programRunsFor } from "@/server/services/reward-program";
 import { publicBrandArticles } from "@/server/services/brand-articles";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export async function GET(req: Request) {
   const urls: { loc: string; lastmod?: Date | null; image?: string | null }[] = [
     { loc: `${site}/`, lastmod: page.brand.updatedAt },
     ...(articles.length ? [{ loc: `${site}/bai-viet`, lastmod: newest }] : []),
+    ...((await programRunsFor(page.brand.id)) ? [{ loc: `${site}/nha-khoa` }] : []),
     ...articles.map((a) => ({ loc: `${site}/bai-viet/${a.slug}`, lastmod: a.updatedAt, image: a.coverUrl })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

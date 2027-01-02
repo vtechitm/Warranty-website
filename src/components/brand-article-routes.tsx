@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { publicBrand, redirectToPrimaryDomain } from "@/server/services/brand-public";
 import { publicBrandArticle, publicBrandArticles } from "@/server/services/brand-articles";
+import { programRunsFor } from "@/server/services/reward-program";
 import { brandPageMetadata } from "@/lib/brand-metadata";
 import { ArticleListPage, ArticlePage } from "@/components/brand-articles";
 import { ArticleJsonLd, ArticleListJsonLd } from "@/components/brand-json-ld";
@@ -32,7 +33,7 @@ export async function renderArticleList(slug?: string) {
   return (
     <>
       <ArticleListJsonLd brand={page.brand} site={page.site} articles={articles} />
-      <ArticleListPage brand={page.brand} content={page.content} base={page.base} articles={articles} />
+      <ArticleListPage brand={page.brand} content={page.content} base={page.base} articles={articles} clinics={await programRunsFor(page.brand.id)} />
     </>
   );
 }
@@ -61,7 +62,7 @@ export async function renderArticle(articleSlug: string, slug?: string) {
   return (
     <>
       <ArticleJsonLd brand={page.brand} site={page.site} article={article} />
-      <ArticlePage brand={page.brand} content={page.content} base={page.base} article={article} others={others} />
+      <ArticlePage brand={page.brand} content={page.content} base={page.base} article={article} others={others} clinics={await programRunsFor(page.brand.id)} />
     </>
   );
 }
